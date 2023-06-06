@@ -6,4 +6,4 @@ targets:
           input_folder: 'lib/api/generated/swaggers'
           output_folder: 'lib/api/generated/code'
           input_urls:
-            - http://localhost:9000/swagger/v1/swagger.json
+            - http://localhost:9009/swagger/v1/swagger.json
