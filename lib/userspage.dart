@@ -1,29 +1,30 @@
 import "package:flutter/material.dart";
 class UsersPage extends StatelessWidget{
   String UserListItemWidgetName="Guru";
+  
   Widget build(BuildContext context){
     return Scaffold(
       body:Container(
         child: Column(
           children: [
             Container(height:70),
-              Center(
-                child: Text("Users", textScaleFactor: 2,),
-              ),
-              Container(height:0), 
               Row(
                 children: [
                   Container(width:20),
                   CircleAvatar(foregroundImage: NetworkImage("https://avatars.githubusercontent.com/u/1361391?v=4"),),
-                  Container(width:10),
-                 
-                  Container(width:280),
+                  Container(width:115),
+                 Text("Users", textScaleFactor: 2,),
+                  Container(width:110),
                   IconButton(onPressed:(){}, icon:Icon(Icons.search)),
 
                 ],
               ),
               Container(height:20),
               Container(width:430, height:1, color:Colors.grey),
+              SizedBox(
+                height: 670,
+                child: ListView(
+                  children: [
               Container(height:20),
               UserListItemWidget("James Rock", "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?cs=srgb&dl=pexels-simon-robben-614810.jpg&fm=jpg", true), 
               Container(height:20),
@@ -47,6 +48,9 @@ class UsersPage extends StatelessWidget{
               Container(height:20),
               UserListItemWidget("Jeremy Fletcher", "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?cs=srgb&dl=pexels-simon-robben-614810.jpg&fm=jpg", true ), 
               
+                  ],
+                ),
+              )
 
               
               

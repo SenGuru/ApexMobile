@@ -21,11 +21,17 @@ class OrdersList extends StatelessWidget{
               ),
               Container(height:20),
               Container(width:430, height:1, color:Colors.grey),
-             Container(height:30),
-             OrdersListItemWidget()
-              
-              
-              
+             SizedBox(
+              height:703,
+              child: ListView(
+                children: [OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023, 07:45 PM", "WQ05-HLYS-7M", "00:46"),
+             OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023, 07:45 PM", "WQ05-HLYS-7M", "00:46"),
+             OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023, 07:45 PM", "WQ05-HLYS-7M", "00:46"),
+             OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023, 07:45 PM", "WQ05-HLYS-7M", "00:46"),
+             ],
+              ),
+             )
+             
           ],
           crossAxisAlignment: CrossAxisAlignment.center,
         ),
@@ -36,9 +42,24 @@ class OrdersList extends StatelessWidget{
 
 
 class OrdersListItemWidget extends StatelessWidget{
-  
+  String jobName=""; 
+  String serviceName=""; 
+  String productName="";
+  String apexReceivedDate="";
+  String customerPKC="";
+  String prepaidMinutes="";
+  OrdersListItemWidget(String jobName, String serviceName, String productName, String apexReceivedDate, String customerPKC, String prepaidMinutes){
+    this.jobName=jobName;
+    this.serviceName=serviceName;
+    this.productName=productName;
+    this.apexReceivedDate=apexReceivedDate;
+    this.customerPKC=customerPKC;
+    this.prepaidMinutes=prepaidMinutes;
+  }
   Widget build(BuildContext context){
-    return Container(
+    return Column(
+      children: [
+        Container(
       decoration: BoxDecoration(
         color:Color.fromARGB(193, 221, 223, 225),
         borderRadius: BorderRadius.circular(20)
@@ -53,7 +74,7 @@ class OrdersListItemWidget extends StatelessWidget{
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(height:30),
-              Text("ASIO Rec Only", textScaleFactor: 1.6,),
+              Text("$jobName", textScaleFactor: 1.6,),
               Container(height:10),
               Row(
                 children: [
@@ -64,7 +85,7 @@ class OrdersListItemWidget extends StatelessWidget{
                   color:Colors.amber, 
                   borderRadius: BorderRadius.circular(12)
                 ),
-                child:Text("AutoTranscript")
+                child:Text("$serviceName")
               ),
               Container(width:10),
               Container(
@@ -73,12 +94,12 @@ class OrdersListItemWidget extends StatelessWidget{
                   color:Colors.blue, 
                   borderRadius: BorderRadius.circular(12)
                 ),
-                child: Text("MaxScribe"),
+                child: Text("$productName"),
               )],
               ),
               Container(height:10),
-              Text("06/01/2023, 07:45 PM", textScaleFactor: 1.3, style:TextStyle(color:Colors.red)),
-              Text("PKC# WQ05-HLYS-7M", textScaleFactor: 1.3)
+              Text("$apexReceivedDate", textScaleFactor: 1.3, style:TextStyle(color:Colors.red)),
+              Text("PKC# $customerPKC", textScaleFactor: 1.3)
             ]
           ),
           Container(width:50),
@@ -86,11 +107,14 @@ class OrdersListItemWidget extends StatelessWidget{
             children: [
               Container(height:100),
               Icon(TablerIcons.clock_hour_8, color:Colors.grey),
-              Text("00:46 mins", textScaleFactor: 1.1,)
+              Text("$prepaidMinutes mins", textScaleFactor: 1.1,)
             ],
           )
         ],
       ),
+    ),
+    Container(height:30),
+      ],
     );
   }
 }

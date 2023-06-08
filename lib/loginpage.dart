@@ -1,5 +1,5 @@
 import "package:flutter/material.dart";
-class MyApp extends StatelessWidget{
+class LoginPage extends StatelessWidget{
   Widget build(BuildContext context){
     return Scaffold(
       body:Container(
@@ -49,7 +49,7 @@ class MyApp extends StatelessWidget{
               SizedBox(
                 height:60, 
                 width:370, 
-                child: ElevatedButton(onPressed: (){} ,child: Text("Hello", textScaleFactor: 1.6,),),
+                child: ElevatedButton(onPressed: (){} ,child: Text("Sign In", textScaleFactor: 1.6,),),
               )
             ],
         ),
