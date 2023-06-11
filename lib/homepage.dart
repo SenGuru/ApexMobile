@@ -30,26 +30,29 @@ class HomePage extends StatelessWidget{
                 ],
               ),
               Container(height:30),
-              Center(child: Container(height:100, width:370, decoration: BoxDecoration(color:Color.fromARGB(255, 0, 62, 248), borderRadius:BorderRadius.circular(10)), child: Row(
+              Center(child: Container(height:130, width:400, decoration: BoxDecoration(color:Color.fromARGB(255, 38, 114, 255), borderRadius:BorderRadius.circular(20)), child: Row(
+               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Container(width:40),
+                   
                     Column(
                       children: [
-                        Container(height:20),
-                        Text("Orders", textScaleFactor: 1.7, style: TextStyle(color:Colors.white),),
-                        Text("525", textScaleFactor: 1.7, style:TextStyle(color:Colors.white))
+                        Container(height:30),
+                        Text("525", textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
+                        Container(height:5),
+                        Text("Orders", textScaleFactor: 1.3, style:TextStyle(color:Colors.white))
                       ],
                     ),
-                    Container(width:120),
+                    Container(width:50),
                     Column(
                       
                       children: [
-                        Container(height:20),
-                        Text("Minutes", textScaleFactor: 1.7, style: TextStyle(color:Colors.white),),
-                        Text("7260.0", textScaleFactor: 1.7, style:TextStyle(color:Colors.white))
+                        Container(height:30),
+                        Text("7260.0", textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
+                        Container(height:5),
+                        Text("Total Minutes", textScaleFactor: 1.3, style:TextStyle(color:Colors.white, ))
                       ],
                     ),
                     
@@ -76,7 +79,7 @@ class HomePage extends StatelessWidget{
               Container(
                 height:30
               ),
-              eee("WQ05-HLYS-7M", "06/01/2023", "test1@gmail.com", "500:00", "00:01", true ),
+              eee("WQ05-HLYS-7M", "06 Jan, 2023", "test1@gmail.com", "500:00", "00:01", true ),
               Container(height:0 ),
               Row(
                 children: [
@@ -85,10 +88,10 @@ class HomePage extends StatelessWidget{
                 ],
               ),
               SizedBox(
-                height:223,
+                height:163,
                 child: ListView(
                   children: [
-                    OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023 07:45 PM", "WQ05-HLYS-7M", "00:46"),
+                    OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06 Jan, 2023|07:45 PM", "WQ05-HLYS-7M", "00:46"),
                     OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023 07:45 PM", "WQ05-HLYS-7M", "00:46")
         
                   ],
@@ -130,11 +133,11 @@ class eee extends StatelessWidget{
       children: [
         Container(
       decoration: BoxDecoration(
-        color:Color.fromARGB(255, 0, 62, 248),
+        color:Color.fromARGB(255, 38, 114, 255),
         borderRadius: BorderRadius.circular(20)
       ),
-      width:420,
-      height:130,
+      width:400,
+      height:160,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -142,39 +145,47 @@ class eee extends StatelessWidget{
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(height:20),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Container(width:227),
+                   Container(child:Text("$auto", style:TextStyle(color:Colors.white), ), padding:EdgeInsets.all(3), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.circular(10)))
+     
+                ],
+              ),
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Text("PKC#$customerPKC", textScaleFactor: 1.3,style:TextStyle(color:Colors.white)),
+                  Text("PKC#$customerPKC", textScaleFactor: 1.6,style:TextStyle(color:Colors.white, fontWeight:FontWeight.w800)),
                   Container(width:30), 
-                  Container(child:Text("$auto", style:TextStyle(color:Colors.white), ), padding:EdgeInsets.all(3), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.circular(20) ))
-     
+                 
            ],
               ),
-              Container(height:2),
-              Text("Last Renewal On: $lastRenewal", textScaleFactor: 1.25, style:TextStyle(color:Colors.white)),
               Container(height:5),
+              Text("Last Renewal On: $lastRenewal", textScaleFactor: 1.25, style:TextStyle(color:Colors.white)),
+              Container(height:20),
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   Column(
                     children: [
                       Text("Notification Email:", style:TextStyle(color:Colors.white)),
-                      Text("$notificationEmail mins", style:TextStyle(color:Colors.white))
+                      Text("$notificationEmail", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900))
                     ],
                   ),
                   Container(width:20),
                   Column(
                     children: [
                       Text("AVL PP Mins:", style:TextStyle(color:Colors.white)),
-                      Text("$avlppmins mins", style:TextStyle(color:Colors.white))
+                      Text("$avlppmins mins", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900))
                     ],
                   ),
                   Container(width:20),
                   Column(
                     children: [
                       Text("Auto Renewal QT:", style:TextStyle(color:Colors.white)),
-                      Text("$autorenewalqt mins", style:TextStyle(color:Colors.white))
+                      Text("$autorenewalqt mins", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900))
                     ],
                   )
                 ],

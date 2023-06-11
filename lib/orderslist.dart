@@ -4,10 +4,10 @@ class OrdersList extends StatelessWidget{
   Widget build(BuildContext context){
     return Scaffold(
       body:Container(
+        color:Color.fromARGB(255, 232, 232, 232),
         child: Column(
           children: [
             Container(height:70),
-              Container(height:0), 
               Row(
                 children: [
                   Container(width:20),
@@ -22,7 +22,7 @@ class OrdersList extends StatelessWidget{
               Container(height:20),
               Container(width:430, height:1, color:Colors.grey),
              SizedBox(
-              height:703,
+              height:500,
               child: ListView(
                 children: [OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023, 07:45 PM", "WQ05-HLYS-7M", "00:46"),
              OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023, 07:45 PM", "WQ05-HLYS-7M", "00:46"),
@@ -61,7 +61,7 @@ class OrdersListItemWidget extends StatelessWidget{
       children: [
         Container(
       decoration: BoxDecoration(
-        color:Color.fromARGB(193, 221, 223, 225),
+        color:Color.fromARGB(193, 255, 255, 255),
         borderRadius: BorderRadius.circular(20)
       ),
       width:400,
@@ -74,40 +74,54 @@ class OrdersListItemWidget extends StatelessWidget{
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(height:30),
-              Text("$jobName", textScaleFactor: 1.6,),
-              Container(height:10),
               Row(
                 children: [
-                  Container(width:0),
+              Text("$jobName", textScaleFactor: 1.5 , style: TextStyle(fontWeight: FontWeight.w500),),
+
+                  Container(width:20),
                   Container(
                 padding:EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color:Colors.amber, 
+                  color:Color.fromARGB(255, 0, 59, 118), 
                   borderRadius: BorderRadius.circular(12)
                 ),
-                child:Text("$serviceName")
+                child:Text("$serviceName", style:TextStyle(color:Colors.white))
               ),
               Container(width:10),
               Container(
                 padding:EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color:Colors.blue, 
+                  color:Color.fromARGB(255, 0, 59, 118), 
                   borderRadius: BorderRadius.circular(12)
                 ),
-                child: Text("$productName"),
-              )],
-              ),
+                child: Text("$productName", style: TextStyle(color:Colors.white),),
+              )
+                ]),
               Container(height:10),
-              Text("$apexReceivedDate", textScaleFactor: 1.3, style:TextStyle(color:Colors.red)),
-              Text("PKC# $customerPKC", textScaleFactor: 1.3)
+              Text("$apexReceivedDate", textScaleFactor: 1.3, style:TextStyle(color:Colors.grey)),
+              Container(height:15),
+              Row(
+                children: [
+                  Container(width:280),
+                  Text("Time Left", style:TextStyle(color:Colors.grey), textScaleFactor: 1.1,)
+                ],
+              ),
+              Row(
+                children: [
+                  Text("PKC# $customerPKC", textScaleFactor: 1.3),
+                  Container(width:55),
+                  Text("$prepaidMinutes mins", textScaleFactor: 1.3,)
+                ],
+              )
             ]
           ),
-          Container(width:50),
+                 
+            
+          Container(width:0),
           Column(
             children: [
               Container(height:100),
-              Icon(TablerIcons.clock_hour_8, color:Colors.grey),
-              Text("$prepaidMinutes mins", textScaleFactor: 1.1,)
+             
             ],
           )
         ],
