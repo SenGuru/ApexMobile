@@ -1,4 +1,6 @@
 import "package:flutter/material.dart";
+import "package:steno/main.dart";
+import "package:steno/mainpages.dart/homepage.dart";
 class LoginPage extends StatelessWidget{
   Widget build(BuildContext context){
     return Scaffold(
@@ -49,7 +51,12 @@ class LoginPage extends StatelessWidget{
               SizedBox(
                 height:60, 
                 width:370, 
-                child: ElevatedButton(onPressed: (){} ,child: Text("Sign In", textScaleFactor: 1.6,),),
+                child: ElevatedButton(onPressed: (){
+                  Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => AppsAreCool()),
+            );
+                } ,child: Text("Sign In", textScaleFactor: 1.6,),),
               )
             ],
         ),

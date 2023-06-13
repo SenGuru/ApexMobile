@@ -7,7 +7,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import "package:steno/loginpage.dart";
+import 'package:steno/mainpages.dart/loginpage.dart';
 import 'package:steno/main.dart';
 
 void main() {

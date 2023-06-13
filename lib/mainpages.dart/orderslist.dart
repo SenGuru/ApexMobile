@@ -15,14 +15,14 @@ class OrdersList extends StatelessWidget{
                   Container(width:120),
                   Text("Orders", textScaleFactor: 2,),
                   Container(width:100),
-                  IconButton(onPressed:(){}, icon:Icon(Icons.search)),
+                  IconButton(onPressed:(){}, icon:Icon(TablerIcons.adjustments_alt)),
 
                 ],
               ),
               Container(height:20),
               Container(width:430, height:1, color:Colors.grey),
              SizedBox(
-              height:500,
+              height:703,
               child: ListView(
                 children: [OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023, 07:45 PM", "WQ05-HLYS-7M", "00:46"),
              OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023, 07:45 PM", "WQ05-HLYS-7M", "00:46"),
@@ -62,7 +62,8 @@ class OrdersListItemWidget extends StatelessWidget{
         Container(
       decoration: BoxDecoration(
         color:Color.fromARGB(193, 255, 255, 255),
-        borderRadius: BorderRadius.circular(20)
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: []
       ),
       width:400,
       height:160,

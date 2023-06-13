@@ -1,5 +1,5 @@
 import "package:flutter/material.dart";
-import "package:steno/orderslist.dart";
+import 'package:steno/mainpages.dart/orderslist.dart';
 class HomePage extends StatelessWidget{
   String userName="Guru";
   Widget build(BuildContext context){
@@ -22,14 +22,14 @@ class HomePage extends StatelessWidget{
 
                 ],
               ),
-              Container(height:50 ),
+              Container(height:20 ),
               Row(
                 children: [
                   Container(width:30),
                   Text("Sales Information", textScaleFactor: 1.6,)
                 ],
               ),
-              Container(height:30),
+              Container(height:20),
               Center(child: Container(height:130, width:400, decoration: BoxDecoration(color:Color.fromARGB(255, 38, 114, 255), borderRadius:BorderRadius.circular(20)), child: Row(
                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
@@ -68,7 +68,7 @@ class HomePage extends StatelessWidget{
                Container(
                 
                ),
-               Container(height:50 ),
+               Container(height:30 ),
               Row(
                 children: [
                   Container(width:30),
@@ -84,11 +84,16 @@ class HomePage extends StatelessWidget{
               Row(
                 children: [
                   Container(width:30),
-                  Text("Sales Information", textScaleFactor: 1.6,),
+                  Text("Recent Orders", textScaleFactor: 1.6,),
                 ],
               ),
-              SizedBox(
+              Container(height:20),
+              Container(
                 height:163,
+                width:400,
+                decoration: BoxDecoration(
+                  borderRadius:BorderRadius.circular(20)
+                ),
                 child: ListView(
                   children: [
                     OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06 Jan, 2023|07:45 PM", "WQ05-HLYS-7M", "00:46"),
@@ -148,8 +153,8 @@ class eee extends StatelessWidget{
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Container(width:227),
-                   Container(child:Text("$auto", style:TextStyle(color:Colors.white), ), padding:EdgeInsets.all(3), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.circular(10)))
+                  Container(width:225),
+                   Container(child:Text("$auto", style:TextStyle(color:Colors.white), ), padding:EdgeInsets.all(4), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.only(topRight: Radius.circular(20))),)
      
                 ],
               ),
