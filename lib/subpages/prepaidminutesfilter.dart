@@ -1,0 +1,121 @@
+import "package:datepicker_dropdown/datepicker_dropdown.dart";
+import "package:flutter/material.dart";
+import "package:steno/pages/orderspage.dart";
+class PrepaidMinutesFilter extends StatefulWidget{
+@override
+  State<StatefulWidget> createState()=>PrepaidMinutesFilterState();
+}
+String dropdownValue="";
+class PrepaidMinutesFilterState extends State{
+  Widget build(BuildContext context){
+    return Scaffold(
+      body:Container(
+          child:Column(
+            children: [
+              Container(height:60),
+              Row(
+                children: [
+                  Container(width:30),
+                  IconButton(        
+                    onPressed:(){
+                      Navigator.pop(context);
+                    } ,
+                    icon:Icon(Icons.arrow_back_ios)
+                  ),
+                  Container(width:55),
+                  Text("Prepaid Filter", textScaleFactor: 2,),
+                   Container(width:30),
+                   TextButton(onPressed: (){
+                    Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => PrepaidMinutesFilter()),
+            );
+                   }, child: Text("Reset", style:TextStyle(color:Colors.grey)))
+                ],
+              ),
+              Container(height:30),
+              Container(width:470, height:1, color:Colors.grey),
+              Container(height:40),
+              Row(
+                
+                children: [
+                  Container(width:60),
+                  Text("Filter By", textScaleFactor: 1.8,)
+                  ],
+              ),
+              Container(height:50),
+              Row(
+                children: [
+                  Container(width:60),
+                  Text("Search Text", style:TextStyle(color:Color.fromARGB(255, 5, 28, 99) ))
+                ],
+              ),
+              Container(height:30),
+              Row(
+                children: [
+                  Container(width:15),
+                  SizedBox(
+                width:400,
+                child: TextField(
+                  decoration: InputDecoration(
+                    border:OutlineInputBorder(),
+                    labelText: "Search Text"
+                  ),
+                )
+              )
+                ],
+              ),
+              Container(height:50),
+              Row(
+                children: [
+                  Container(width:60),
+                  Text("Start Date", style:TextStyle(color:Color.fromARGB(255, 5, 28, 99)))
+                ],
+              ),
+              Container(height:00),
+              Center(
+                child: SizedBox(
+                height:100,
+                width:400,
+                child: DropdownDatePicker(
+                startYear: 2001,
+                boxDecoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              ),
+              ),
+              Container(height:30),
+              Row(
+                children: [
+                  Container(width:60),
+                  Text("Start Date", style:TextStyle(color:Color.fromARGB(255, 5, 28, 99)))
+                ],
+              ),
+              Container(height:00),
+              Center(
+                child: SizedBox(
+                height:100,
+                width:400,
+                child: DropdownDatePicker(
+                startYear: 2001,
+                boxDecoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              ),
+              ),
+  
+  
+                   ],
+            crossAxisAlignment: CrossAxisAlignment.start,
+          )
+      )
+    )
+    ;
+  }
+}
+List getBilledStatus(String one, String two){
+  List<String> billedStatusItems=[one, two];
+return ["ord1", "ord2"]; 
+}

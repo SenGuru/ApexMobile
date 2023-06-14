@@ -1,6 +1,6 @@
 import "package:flutter/material.dart";
 import "package:steno/main.dart";
-import "package:steno/mainpages.dart/homepage.dart";
+import 'package:steno/pages/homepage.dart';
 class LoginPage extends StatelessWidget{
   Widget build(BuildContext context){
     return Scaffold(

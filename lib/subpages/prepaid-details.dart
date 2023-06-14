@@ -41,7 +41,9 @@ class PrePaidDetails extends StatelessWidget{
              SizedBox(
               height:50, 
               width:400,
-              child: ElevatedButton(onPressed: (){}, child: Text("Back"),),
+              child: ElevatedButton(onPressed: (){
+                Navigator.pop(context);
+              }, child: Text("Back"),),
              )
 
                 

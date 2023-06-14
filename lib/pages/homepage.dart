@@ -1,5 +1,5 @@
 import "package:flutter/material.dart";
-import 'package:steno/mainpages.dart/orderslist.dart';
+import 'package:steno/pages/orderspage.dart';
 class HomePage extends StatelessWidget{
   String userName="Guru";
   Widget build(BuildContext context){

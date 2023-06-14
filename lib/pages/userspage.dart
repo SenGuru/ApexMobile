@@ -15,7 +15,6 @@ class UsersPage extends StatelessWidget{
                   Container(width:115),
                  Text("Users", textScaleFactor: 2,),
                   Container(width:110),
-                  IconButton(onPressed:(){}, icon:Icon(Icons.search)),
 
                 ],
               ),

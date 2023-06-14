@@ -1,4 +1,6 @@
 import "package:flutter/material.dart";
+import "package:steno/pages/prepaidpage.dart";
+import "package:steno/subpages/prepaid-details.dart";
 class PrePaidOrderListItems extends StatelessWidget{
   String customerPKC="";
   bool autoExpiration=false;
@@ -27,17 +29,21 @@ class PrePaidOrderListItems extends StatelessWidget{
   Widget build(BuildContext context){
     return Column(
       children: [
-        Container(
-      decoration: BoxDecoration(
-        color:Color.fromARGB(193, 221, 223, 225),
-        borderRadius: BorderRadius.circular(20)
-      ),
-      width:400,
-      height:140,
-      child: Row(
+        SizedBox(
+          height:140,
+          width:400,
+          child: ElevatedButton(
+            style:ElevatedButton.styleFrom(
+              backgroundColor: Colors.white,
+              shape:RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+                
+              ),
+            ),
+            child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(width:20),
+          Container(width:5),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -45,8 +51,8 @@ class PrePaidOrderListItems extends StatelessWidget{
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Text("PKC#$customerPKC", textScaleFactor: 1.3,),
-                  Container(width:30), 
+                  Text("PKC#$customerPKC", textScaleFactor: 1.3, style:TextStyle(color:Colors.black)),
+                  Container(width:10), 
                   Container(child:Text("$auto", style:TextStyle(color:Colors.white), ), padding:EdgeInsets.all(3), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.circular(20) ))
      
            ],
@@ -58,22 +64,22 @@ class PrePaidOrderListItems extends StatelessWidget{
                 children: [
                   Column(
                     children: [
-                      Text("Transaction Qty:"),
-                      Text("$transactionQuantity mins")
+                      Text("Transaction Qty:",style:TextStyle(color:Colors.black)),
+                      Text("$transactionQuantity mins", style:TextStyle(color:Colors.grey))
                     ],
                   ),
                   Container(width:20),
                   Column(
                     children: [
-                      Text("Applied Qty:"),
-                      Text("$appliedQuantity mins")
+                      Text("Applied Qty:", style:TextStyle(color:Colors.black)),
+                      Text("$appliedQuantity mins", style:TextStyle(color:Colors.grey))
                     ],
                   ),
                   Container(width:20),
                   Column(
                     children: [
-                      Text("Expired Qty:"),
-                      Text("$expiredQuantity mins")
+                      Text("Expired Qty:", style:TextStyle(color:Colors.black)),
+                      Text("$expiredQuantity mins", style:TextStyle(color:Colors.grey))
                     ],
                   )
                 ],
@@ -84,7 +90,15 @@ class PrePaidOrderListItems extends StatelessWidget{
           
         ],
       ),
-    ),
+    onPressed: (){
+       Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => PrePaidDetails()),
+            );
+    },
+        ),
+        ),
+        
     Container(height:30),
       ],
     );

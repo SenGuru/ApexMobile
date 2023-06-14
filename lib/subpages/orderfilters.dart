@@ -4,21 +4,26 @@ class OrderFilter extends StatefulWidget{
 @override
   State<StatefulWidget> createState()=>OrderFilterState();
 }
-String dropdownValue="Dog";
+String dropdownValue="";
 class OrderFilterState extends State{
   Widget build(BuildContext context){
     return Scaffold(
       body:Container(
           child:Column(
             children: [
-              Container(height:70),
+              Container(height:60),
               Row(
                 children: [
-                  Container(width:20),
-                  CircleAvatar(foregroundImage: NetworkImage("https://avatars.githubusercontent.com/u/1361391?v=4"),),
+                  Container(width:30),
+                  IconButton(        
+                    onPressed:(){
+                      Navigator.pop(context);
+                    } ,
+                    icon:Icon(Icons.arrow_back_ios)
+                  ),
                   Container(width:60),
-                  Text("Pre-Paid Details", textScaleFactor: 2,),
-                   Container(width:30),
+                  Text("Orders Filter", textScaleFactor: 2,),
+                   Container(width:50),
                    TextButton(onPressed: (){}, child: Text("Reset", style:TextStyle(color:Colors.grey)))
                 ],
               ),
@@ -94,41 +99,17 @@ class OrderFilterState extends State{
               ),
               ),
               ),
-DropdownButtonFormField(
-  decoration: InputDecoration(
-    enabledBorder: OutlineInputBorder( //<-- SEE HERE
-      borderSide: BorderSide(color: Colors.black, width: 2),
-    ),
-    focusedBorder: OutlineInputBorder( //<-- SEE HERE
-      borderSide: BorderSide(color: Colors.black, width: 2),
-    ),
-    filled: true,
-    fillColor: Colors.greenAccent,
-  ),
-  dropdownColor: Colors.greenAccent,
-  value: dropdownValue,
-  onChanged: (String? newValue) {
-    setState(() {
-      dropdownValue = newValue!;
-    });
-  },
-  items: <String>['Dog', 'Cat', 'Tiger', 'Lion'].map<DropdownMenuItem<String>>((String value) {
-    return DropdownMenuItem<String>(
-      value: value,
-      child: Text(
-        value,
-        style: TextStyle(fontSize: 20),
-      ),
-    );
-  }).toList(),
-)
+  
+  
                    ],
             crossAxisAlignment: CrossAxisAlignment.start,
           )
       )
-    );
+    )
+    ;
   }
 }
-List get(){
+List getBilledStatus(String one, String two){
+  List<String> billedStatusItems=[one, two];
 return ["ord1", "ord2"]; 
 }
