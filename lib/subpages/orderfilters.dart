@@ -1,10 +1,15 @@
 import "package:datepicker_dropdown/datepicker_dropdown.dart";
 import "package:flutter/material.dart";
+import "package:steno/pages/orderspage.dart";
 class OrderFilter extends StatefulWidget{
 @override
   State<StatefulWidget> createState()=>OrderFilterState();
 }
 String dropdownValue="";
+final textfield=TextEditingController();
+void clearTextField(){
+  textfield.clear();
+}
 class OrderFilterState extends State{
   Widget build(BuildContext context){
     return Scaffold(
@@ -16,15 +21,16 @@ class OrderFilterState extends State{
                 children: [
                   Container(width:30),
                   IconButton(        
-                    onPressed:(){
-                      Navigator.pop(context);
+                    onPressed:(){Navigator.pop(context);
                     } ,
                     icon:Icon(Icons.arrow_back_ios)
                   ),
                   Container(width:60),
                   Text("Orders Filter", textScaleFactor: 2,),
                    Container(width:50),
-                   TextButton(onPressed: (){}, child: Text("Reset", style:TextStyle(color:Colors.grey)))
+                   TextButton(onPressed: (){
+                    clearTextField();
+                   }, child: Text("Reset", style:TextStyle(color:Colors.grey)))
                 ],
               ),
               Container(height:30),
@@ -50,7 +56,8 @@ class OrderFilterState extends State{
                   Container(width:15),
                   SizedBox(
                 width:400,
-                child: TextField(
+                child: TextFormField(
+                  controller:textfield,
                   decoration: InputDecoration(
                     border:OutlineInputBorder(),
                     labelText: "Search Text"

@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:flutter_tabler_icons/flutter_tabler_icons.dart";
 import "package:steno/subpages/orderdetails.dart";
 import "package:steno/subpages/orderfilters.dart";
@@ -8,14 +9,14 @@ class OrdersList extends StatelessWidget{
       body:Container(
         child: Column(
           children: [
-            Container(height:70),
+            Container(height:70.h),
               Row(
                 children: [
-                  Container(width:20),
+                  SizedBox(width:20.w),
                   CircleAvatar(foregroundImage: NetworkImage("https://avatars.githubusercontent.com/u/1361391?v=4"),),
-                  Container(width:120),
+                  SizedBox(width:120.w),
                   Text("Orders", textScaleFactor: 2,),
-                  Container(width:93),
+                  SizedBox(width:93.w),
                   IconButton(onPressed:(){Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => OrderFilter()),
@@ -23,14 +24,14 @@ class OrdersList extends StatelessWidget{
 
                 ],
               ),
-              Container(height:20),
-              Container(width:430, height:1, color:Colors.grey),
+              SizedBox(height:20.h),
+              Container(width:430.w, height:1.h, color:Colors.grey),
              SizedBox(
-              height:703,
+              height:703.h,
               child: ListView(
                 padding:EdgeInsets.zero,
                 children: [
-              Container(height:30),
+             SizedBox(height:30.h),
              OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023, 07:45 PM", "WQ05-HLYS-7M", "00:46"),
              OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023, 07:45 PM", "WQ05-HLYS-7M", "00:46"),
              OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023, 07:45 PM", "WQ05-HLYS-7M", "00:46"),
@@ -67,8 +68,8 @@ class OrdersListItemWidget extends StatelessWidget{
     return Column(
       children: [
         SizedBox(
-          height:160,
-          width:400,
+          height:160.h,
+          width:400.w,
           child: ElevatedButton(
             style:ElevatedButton.styleFrom(
               backgroundColor: Colors.white,
@@ -85,11 +86,11 @@ class OrdersListItemWidget extends StatelessWidget{
             child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(width:4),
+          SizedBox(width:4.w),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(height:25),
+              SizedBox(height:25.h),
               Row(
                 children: [
               Text("$jobName", textScaleFactor: 1.5 , style: TextStyle(fontWeight: FontWeight.w500, color:Colors.black),),
@@ -115,17 +116,17 @@ class OrdersListItemWidget extends StatelessWidget{
                 ]),
               Container(height:10),
               Text("$apexReceivedDate", textScaleFactor: 1.3, style:TextStyle(color:Colors.grey)),
-              Container(height:15),
+              SizedBox(height:15.h),
               Row(
                 children: [
-                  Container(width:280),
+                  SizedBox(width:280.w),
                   Text("Time Left", style:TextStyle(color:Colors.grey), textScaleFactor: 1.1,)
                 ],
               ),
               Row(
                 children: [
                   Text("PKC# $customerPKC", textScaleFactor: 1.3, style:TextStyle(color:Colors.black)),
-                  Container(width:55),
+                  SizedBox(width:55.w),
                   Text("$prepaidMinutes mins", textScaleFactor: 1.3, style:TextStyle(color:Colors.black))
                 ],
               )
@@ -133,10 +134,9 @@ class OrdersListItemWidget extends StatelessWidget{
           ),
                  
             
-          Container(width:0),
           Column(
             children: [
-              Container(height:100),
+              SizedBox(height:100.h),
              
             ],
           )
@@ -144,7 +144,7 @@ class OrdersListItemWidget extends StatelessWidget{
       ),
           ),
         ),
-    Container(height:30),
+    SizedBox(height:30.h),
       ],
     );
   }

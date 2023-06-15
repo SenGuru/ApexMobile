@@ -23,6 +23,7 @@ class UsersPage extends StatelessWidget{
               SizedBox(
                 height: 670,
                 child: ListView(
+                  padding:EdgeInsets.zero,
                   children: [
               Container(height:20),
               UserListItemWidget("James Rock", "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?cs=srgb&dl=pexels-simon-robben-614810.jpg&fm=jpg", true), 

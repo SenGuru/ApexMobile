@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:steno/main.dart";
 import 'package:steno/pages/homepage.dart';
 class LoginPage extends StatelessWidget{
@@ -7,21 +8,21 @@ class LoginPage extends StatelessWidget{
       body:Container(
         child:  Column(
             children: [
-              Container(height:130),
+              SizedBox(height:130),
               Row(
                 children: [
-                  Container(width:40),
+                  SizedBox(width:40),
                   Text("Welcome to Stenograph", textScaleFactor: 1.7, style:TextStyle(color:Color.fromARGB(255, 0, 26, 75)))
                 ],
               ),
-              Container(height:10),
+              SizedBox(height:10),
               Row(
                 children: [
-                  Container(width:40),
+                  SizedBox(width:40),
                   Text("Sign Into Your Account", textScaleFactor: 1.3, style:TextStyle(color:Color.fromARGB(255, 0, 26, 75)))
                 ],
               ),
-              Container(height:70),
+              SizedBox(height:70),
               Center(
                 child: SizedBox(
                   height:80, 

@@ -1,10 +1,10 @@
 import "package:flutter/material.dart";
-class OrderData extends StatelessWidget{
+class OrderListItemWidget extends StatelessWidget{
   String title="";
   String information="";
   Color color=Colors.white;
   Color textcolor= Color.fromARGB(255, 113, 113, 113);
-  OrderData(String title, String information){
+  OrderListItemWidget(String title, String information){
     if(title=="Billed Status" && information=="Not Billed"){
       color=Colors.orange;
       textcolor=Colors.white;

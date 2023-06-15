@@ -8,6 +8,7 @@ import 'package:steno/pages/orderspage.dart';
 import 'package:steno/subpages/prepaid-details.dart';
 import 'package:steno/pages/prepaidpage.dart';
 import 'package:steno/pages/userspage.dart';
+import 'package:steno/test.dart';
 
 void main() => runApp(MaterialApp(home:LoginPage()));
 List mainScreens=[HomePage(), OrdersList(), PrePaidList(), UsersPage()];
@@ -24,22 +25,28 @@ class AppsAreCoolState extends State{
     });
   }
   Widget build(BuildContext context){
-    return Scaffold(
+    return ScreenUtilInit(
+      designSize: Size(430, 940),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: ((context, child) => Scaffold(
       body:mainScreens[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.home), label:"Home"),
           BottomNavigationBarItem(icon: Icon(Icons.luggage), label:"Orders"), 
           BottomNavigationBarItem(icon: Icon(Icons.wallet), label: "Pre-Paid"),
-          BottomNavigationBarItem(icon: Icon(Icons.person_2,), label:"Users")
+          BottomNavigationBarItem(icon: Icon(Icons.person_2,), label:"Users"),
         ],
         unselectedItemColor: Colors.grey,
         selectedItemColor: Colors.blue[400],
+        backgroundColor: Colors.green,
         showUnselectedLabels: true,
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         
       ),
+    )),
     );
   }
 }
