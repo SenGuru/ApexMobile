@@ -26,6 +26,12 @@
       "languageVersion": "2.18"
     },
     {
+      "name": "bloc",
+      "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/bloc-7.2.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "boolean_selector",
       "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/boolean_selector-2.1.1",
       "packageUri": "lib/",
@@ -188,6 +194,12 @@
       "languageVersion": "3.0"
     },
     {
+      "name": "flutter_bloc",
+      "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/flutter_bloc-7.3.3",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "flutter_lints",
       "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/flutter_lints-2.0.1",
       "packageUri": "lib/",
@@ -250,6 +262,12 @@
     {
       "name": "http_parser",
       "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/http_parser-4.0.2",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
+      "name": "intl",
+      "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/intl-0.17.0",
       "packageUri": "lib/",
       "languageVersion": "2.12"
     },
@@ -320,8 +338,20 @@
       "languageVersion": "2.18"
     },
     {
+      "name": "nested",
+      "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/nested-1.0.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "package_config",
       "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/package_config-2.1.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
+      "name": "pagination_view",
+      "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/pagination_view-2.0.0",
       "packageUri": "lib/",
       "languageVersion": "2.12"
     },
@@ -372,6 +402,12 @@
       "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/process-4.2.4",
       "packageUri": "lib/",
       "languageVersion": "2.14"
+    },
+    {
+      "name": "provider",
+      "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/provider-6.0.5",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
     },
     {
       "name": "pub_semver",
@@ -458,6 +494,12 @@
       "languageVersion": "2.17"
     },
     {
+      "name": "shimmer",
+      "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/shimmer-2.0.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "sky_engine",
       "rootUri": "file:///Users/senthilguru/flutterrr/flutter/bin/cache/pkg/sky_engine",
       "packageUri": "lib/",
@@ -530,6 +572,12 @@
       "languageVersion": "2.14"
     },
     {
+      "name": "toggle_switch",
+      "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/toggle_switch-2.1.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "typed_data",
       "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/typed_data-1.3.2",
       "packageUri": "lib/",
@@ -584,7 +632,7 @@
       "languageVersion": "3.0"
     }
   ],
-  "generated": "2023-06-20T01:12:39.766038Z",
+  "generated": "2023-06-20T22:08:26.082383Z",
   "generator": "pub",
   "generatorVersion": "3.0.1"
 }

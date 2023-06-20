@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
+import 'package:steno/pages/clauses/clause_detail_screen.dart';
+import 'package:steno/pages/clauses/clause_filter_screen.dart';
+import 'package:steno/pages/clauses/clause_list_item.dart';
+import 'package:steno/pages/clauses/clause_list_screen.dart';
 import 'package:steno/pages/homepage.dart';
 import 'package:steno/pages/loginpage.dart';  
 import 'package:steno/subpages/orderdetails.dart';
