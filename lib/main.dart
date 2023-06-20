@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:steno/api/generated/code/swagger.swagger.dart';
 import 'package:steno/pages/homepage.dart';
 import 'package:steno/pages/loginpage.dart';  
 import 'package:steno/subpages/orderdetails.dart';
@@ -9,6 +10,16 @@ import 'package:steno/subpages/prepaid-details.dart';
 import 'package:steno/pages/prepaidpage.dart';
 import 'package:steno/pages/userspage.dart';
 import 'package:steno/test.dart';
+import "package:http/http.dart" as http;
+
+class ApiClient extends Swagger
+{
+  @override
+  // TODO: implement definitionType
+  Type get definitionType => throw UnimplementedError();
+}
+
+
 
 void main() => runApp(MaterialApp(home:LoginPage()));
 List mainScreens=[HomePage(), OrdersList(), PrePaidList(), UsersPage()];
@@ -25,11 +36,7 @@ class AppsAreCoolState extends State{
     });
   }
   Widget build(BuildContext context){
-    return ScreenUtilInit(
-      designSize: Size(430, 940),
-      minTextAdapt: true,
-      splitScreenMode: true,
-      builder: ((context, child) => Scaffold(
+    return Scaffold(
       body:mainScreens[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         items: [
@@ -46,7 +53,6 @@ class AppsAreCoolState extends State{
         onTap: _onItemTapped,
         
       ),
-    )),
     );
   }
 }

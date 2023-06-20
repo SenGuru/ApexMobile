@@ -1,8 +1,29 @@
 import "package:flutter/material.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
+import "package:steno/api/generated/code/swagger.swagger.dart";
 import "package:steno/main.dart";
 import 'package:steno/pages/homepage.dart';
+import "package:http/http.dart" as http;
+import "package:steno/subpages/orderdetails.dart";
+import "package:steno/widgets/what.dart";
 class LoginPage extends StatelessWidget{
+    final usernameController = TextEditingController(text: 'What');
+      final passwordController = TextEditingController(text: 'demo1234');
+  Future _seeItems (BuildContext context) async{
+  var sw = Swagger.create(baseUrl: Uri.parse("https://apex-maxscribeod-qa.stenograph.com"),);
+  var r = await sw.apiV1AccountLoginPost(body: LoginModel(username:usernameController.text, password:passwordController.text));
+  print(r.body);
+ if (r.isSuccessful && r.body!=null && r.body!.isSuccess==true){
+    Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => AppsAreCool()),
+            );
+  }
+
+
+}
+
+
   Widget build(BuildContext context){
     return Scaffold(
       body:Container(
@@ -27,36 +48,22 @@ class LoginPage extends StatelessWidget{
                 child: SizedBox(
                   height:80, 
                   width:370, 
-                  child: TextField(
-                  decoration: InputDecoration(border:OutlineInputBorder(),
-                  labelText:"Full Name",
-                  
-                ),
-              ),
+                  child: getLoginControlTextBox(context, "Username", usernameController)
                 )
               ),
               Center(
                 child: SizedBox(
                   height:80, 
                   width:370, 
-                  child: TextField(
-                  decoration: InputDecoration(border:OutlineInputBorder(),
-                  labelText:"Password",
-                  
-                ),
-                obscureText: true,
-              ),
+                  child: getLoginControlTextBox(context, "Password", passwordController)
                 )
               ),
               Container(height:60),
               SizedBox(
                 height:60, 
                 width:370, 
-                child: ElevatedButton(onPressed: (){
-                  Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => AppsAreCool()),
-            );
+                child: ElevatedButton(onPressed: ()async{
+                  _seeItems(context);
                 } ,child: Text("Sign In", textScaleFactor: 1.6,),),
               )
             ],
@@ -64,4 +71,6 @@ class LoginPage extends StatelessWidget{
       )
     );
   }
+  
+
 }

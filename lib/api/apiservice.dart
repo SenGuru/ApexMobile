@@ -1,0 +1,78 @@
+import 'dart:ffi';
+
+import 'package:chopper/chopper.dart';
+import '../models/result_model.dart';
+import '../services/configurationservice.dart';
+import 'package:chopper/chopper.dart' as chopper;
+
+import 'authInterceptor.dart';
+import 'generated/code/swagger.swagger.dart';
+
+class ApiService {
+  var api = Swagger.create(
+      baseUrl: Uri.parse(ConfigurationService.serverUrl),
+      interceptors: [AuthInterceptor()]);
+
+  var config = ConfigurationService();
+
+
+  Future<ResultModel<LoggedInUserModelReturnModel>> doContractUserLogin(
+      {required String email, required String password}) async {
+    var result = await api.apiV1AccountLoginPost(
+        body: LoginModel(
+            username: email.trim(),
+            password: password.trim(),
+            ));
+    if (!result.isSuccessful || result.body == null) {
+      return ResultModel.error<LoggedInUserModelReturnModel>(
+          'Unable to Login');
+    } else {
+      if (!result.body!.isSuccess!)
+        return ResultModel.error<LoggedInUserModelReturnModel>(
+            result.body!.errorHolder!.friendlyMessage!);
+      await config.saveLoginCredentials(result.body!);
+      return ResultModel.ok<LoggedInUserModelReturnModel>(result.body!);
+    }
+  }
+
+Future<ResultModel<MaxscribeJobOrderModelReturnModel>> getMaxscribeJobOrder(
+      int maxscribeJobOrderId)async {
+    var result =
+        await api.apiV1MaxscribeGetmaxscribejoborderGet(id: maxscribeJobOrderId);
+
+    if (!result.isSuccessful || result.body == null) {
+      return ResultModel.error<MaxscribeJobOrderModelReturnModel>(
+          'Unable to get the Clause');
+    } else {
+      if (!result.body!.isSuccess!)
+        return ResultModel.error<MaxscribeJobOrderModelReturnModel>(
+            result.body!.errorHolder!.friendlyMessage!);
+      return ResultModel.ok<MaxscribeJobOrderModelReturnModel>(result.body!);
+    }
+  }
+
+  Future<ResultModel<MaxscribeJobOrderModelReturnListModel>> getMaxscribeJobOrders(
+      {int pageSize = 25,
+      int pageNumber = 0,
+      String sortBy = 'createdDate',
+      bool sortAscending = false,
+      String? keyword}) async {
+    var result = await api.apiV1CaptureMaxscribejobordersGet(
+        pageSize: pageSize,
+        page: pageNumber,
+        sortBy: sortBy,
+        sortAscending: sortAscending,
+        keyword: keyword);
+
+    if (!result.isSuccessful || result.body == null) {
+      return ResultModel.error<MaxscribeJobOrderModelReturnListModel>(
+          'Unable to get Clauses');
+    } else {
+      if (!result.body!.isSuccess!)
+        return ResultModel.error<MaxscribeJobOrderModelReturnListModel>(
+            result.body!.errorHolder!.friendlyMessage!);
+      return ResultModel.ok<MaxscribeJobOrderModelReturnListModel>(result.body!);
+    }
+  }
+ 
+}

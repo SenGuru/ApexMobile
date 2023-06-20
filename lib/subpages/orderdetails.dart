@@ -1,6 +1,6 @@
 import "package:flutter/material.dart";
 import 'package:steno/subpages/prepaid-details.dart';
-class OrderDetails extends StatelessWidget{
+class OrderDetailPage extends StatelessWidget{
   String UserListItemWidgetName="Guru";
   Widget build(BuildContext context){
     return Scaffold(

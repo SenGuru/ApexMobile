@@ -1,6 +1,8 @@
 import "package:flutter/material.dart";
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:steno/pages/orderspage.dart';
+
+import '../widgets/orderlistitemwidget.dart';
 class HomePage extends StatelessWidget{
   String userName="Guru";
   Widget build(BuildContext context){
@@ -8,30 +10,30 @@ class HomePage extends StatelessWidget{
       body:Container(
         child: Column(
           children: [
-            SizedBox(height:70.h),
+            SizedBox(height:70),
               Center(
                 
               ),
               Row(
                 children: [
-                  SizedBox(width:20.w),
+                  SizedBox(width:20),
                   CircleAvatar(),
-                  SizedBox(width:115.w),
-                  Text("Home", textScaleFactor: 2.sp,),
-                  SizedBox(width:120.w),
+                  SizedBox(width:115),
+                  Text("Home", textScaleFactor: 2,),
+                  SizedBox(width:120),
                   IconButton(onPressed:(){}, icon:Icon(Icons.notifications_none_sharp))
 
                 ],
               ),
-              SizedBox(height:20.h),
+              SizedBox(height:20),
               Row(
                 children: [
-                  Container(width:30.w),
-                  Text("Sales Information", textScaleFactor: 1.6.sp,)
+                  Container(width:30),
+                  Text("Sales Information", textScaleFactor: 1.6,)
                 ],
               ),
-              SizedBox(height:20.h),
-              Center(child: Container(height:130.h, width:400.w, decoration: BoxDecoration(color:Color.fromARGB(255, 38, 114, 255), borderRadius:BorderRadius.circular(20)), child: Row(
+              SizedBox(height:20),
+              Center(child: Container(height:130, width:400, decoration: BoxDecoration(color:Color.fromARGB(255, 38, 114, 255), borderRadius:BorderRadius.circular(20)), child: Row(
                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                 Row(
@@ -40,20 +42,20 @@ class HomePage extends StatelessWidget{
                    
                     Column(
                       children: [
-                        SizedBox(height:30.h),
-                        Text("525", textScaleFactor: 3.sp, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
-                        SizedBox(height:5.h),
-                        Text("Orders", textScaleFactor: 1.3.sp, style:TextStyle(color:Colors.white))
+                        SizedBox(height:30),
+                        Text("525", textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
+                        SizedBox(height:5),
+                        Text("Orders", textScaleFactor: 1.3, style:TextStyle(color:Colors.white))
                       ],
                     ),
-                    SizedBox(width:50.w),
+                    SizedBox(width:50),
                     Column(
                       
                       children: [
-                        SizedBox(height:30.h),
-                        Text("7260.0", textScaleFactor: 3.sp, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
-                        Container(height:5.h),
-                        Text("Total Minutes", textScaleFactor: 1.3.sp, style:TextStyle(color:Colors.white, ))
+                        SizedBox(height:30),
+                        Text("7260.0", textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
+                        Container(height:5),
+                        Text("Total Minutes", textScaleFactor: 1.3, style:TextStyle(color:Colors.white, ))
                       ],
                     ),
                     
@@ -66,27 +68,27 @@ class HomePage extends StatelessWidget{
               
               
                ),
-               SizedBox(height:20.h),
+               SizedBox(height:20),
               Row(
                 children: [
-                  SizedBox(width:30.w),
-                  Text("PrePaid Minutes Information", textScaleFactor: 1.6.sp,)
+                  SizedBox(width:30),
+                  Text("PrePaid Minutes Information", textScaleFactor: 1.6,)
                   
                 ],
               ),
               SizedBox(
-                height:20.h
+                height:20
               ),
               PrePaidSummaryWidget("WQ05-HLYS-7M", "06 Jan, 2023", "test1@gmail.com", "500:00", "00:01", true ),
               Row(
                 children: [
-                  Container(width:30.w),
-                  Text("Recent Orders", textScaleFactor: 1.6.sp,),
+                  Container(width:30),
+                  Text("Recent Orders", textScaleFactor: 1.6,),
                 ],
               ),
               SizedBox(
-                height:279.h,
-                width:400.w,
+                height:273,
+                width:400,
                 child: Center(
                   child: ListView(
                     padding: EdgeInsets.zero,
@@ -137,19 +139,19 @@ class PrePaidSummaryWidget extends StatelessWidget{
         color:Color.fromARGB(255, 38, 114, 255),
         borderRadius: BorderRadius.circular(20)
       ),
-      width:400.w,
-      height:140.h,
+      width:400,
+      height:140,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(width:20.w),
+          SizedBox(width:20),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                   Container(child:Text("$auto", style:TextStyle(color:Colors.white), textScaleFactor: 1.sp, ), padding:EdgeInsets.all(4), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.only(topRight: Radius.circular(20))),)
+                   Container(child:Text("$auto", style:TextStyle(color:Colors.white), textScaleFactor: 1, ), padding:EdgeInsets.all(4), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.only(topRight: Radius.circular(20))),)
      
                 ],
               ),
@@ -157,35 +159,35 @@ class PrePaidSummaryWidget extends StatelessWidget{
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Text("PKC#$customerPKC", textScaleFactor: 1.6.sp,style:TextStyle(color:Colors.white, fontWeight:FontWeight.w800)),
-                  SizedBox(width:30.w), 
+                  Text("PKC#$customerPKC", textScaleFactor: 1.6,style:TextStyle(color:Colors.white, fontWeight:FontWeight.w800)),
+                  SizedBox(width:30), 
                  
            ],
               ),
-              SizedBox(height:5.h),
-              Text("Last Renewal On: $lastRenewal", textScaleFactor: 1.25.sp, style:TextStyle(color:Colors.white)),
-              SizedBox(height:20.h),
+              SizedBox(height:5),
+              Text("Last Renewal On: $lastRenewal", textScaleFactor: 1.25, style:TextStyle(color:Colors.white)),
+              SizedBox(height:20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   Column(
                     children: [
-                      Text("Notification Email:", style:TextStyle(color:Colors.white), textScaleFactor: 1.sp,),
-                      Text("$notificationEmail", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1.sp,)
-                    ],
-                  ),
-                  SizedBox(width:20.w),
-                  Column(
-                    children: [
-                      Text("AVL PP Mins:", style:TextStyle(color:Colors.white), textScaleFactor: 1.sp,),
-                      Text("$avlppmins mins", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1.sp,)
+                      Text("Notification Email:", style:TextStyle(color:Colors.white), textScaleFactor: 1,),
+                      Text("$notificationEmail", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,)
                     ],
                   ),
                   SizedBox(width:20),
                   Column(
                     children: [
-                      Text("Auto Renewal QT:", style:TextStyle(color:Colors.white), textScaleFactor: 1.sp,),
-                      Text("$autorenewalqt mins", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1.sp,)
+                      Text("AVL PP Mins:", style:TextStyle(color:Colors.white), textScaleFactor: 1,),
+                      Text("$avlppmins mins", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,)
+                    ],
+                  ),
+                  SizedBox(width:20),
+                  Column(
+                    children: [
+                      Text("Auto Renewal QT:", style:TextStyle(color:Colors.white), textScaleFactor: 1,),
+                      Text("$autorenewalqt mins", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,)
                     ],
                   )
                 ],
@@ -197,7 +199,7 @@ class PrePaidSummaryWidget extends StatelessWidget{
         ],
       ),
     ),
-    SizedBox(height:20.h),
+    SizedBox(height:20),
       ],
     );
   }
