@@ -11,7 +11,7 @@ class ConfigurationService {
   static String? tenantName = '';
 
   static init() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
+   /* SharedPreferences prefs = await SharedPreferences.getInstance();
     token = await prefs.getString('login_token');
     userFirstName = await prefs.getString('first_name');
     userLastName = await prefs.getString('last_name');
@@ -19,6 +19,7 @@ class ConfigurationService {
     tenantId = await prefs.getInt('tenant_id')!;
     tenantName = await prefs.getString('tenant_name')!;
     print('Completed Loading the Configuration');
+    */
   }
 
 
@@ -36,22 +37,23 @@ class ConfigurationService {
   }
 
   saveLoginCredentials(LoggedInUserModelReturnModel response) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
+    /*SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setString('login_token', response.model!.token!);
     await prefs.setString('first_name', response.model!.firstName!);
     await prefs.setString('last_name', response.model!.lastName!);
-
+*/
     userFirstName = response.model!.firstName!;
     userLastName = response.model!.lastName!;
     token = response.model!.token!;
   }
 
   clearLoginCredentials() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
+    /*SharedPreferences prefs = await SharedPreferences.getInstance();
 
     await prefs.remove('login_token');
     await prefs.remove('first_name');
     await prefs.remove('last_name');
+    */
 
     userFirstName = null;
     userLastName = null;
@@ -60,21 +62,26 @@ class ConfigurationService {
   }
 
   getLoginToken() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
+    /*SharedPreferences prefs = await SharedPreferences.getInstance();
     token = await prefs.getString('login_token');
+    */
     return token;
   }
   
 
   getUserFirstName() async {
+    /*
     SharedPreferences prefs = await SharedPreferences.getInstance();
     userFirstName = await prefs.getString('first_name');
+    */
     return userFirstName;
   }
 
   getUserLastName() async {
+    /*
     SharedPreferences prefs = await SharedPreferences.getInstance();
     userLastName = await prefs.getString('last_name');
+    */
     return userLastName;
   }
 

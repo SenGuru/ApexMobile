@@ -345,7 +345,7 @@ packages:
     source: hosted
     version: "4.0.2"
   intl:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: intl
       sha256: "910f85bce16fb5c6f614e117efa303e85a1731bb0081edf3604a2ae6e9a3cc91"
@@ -457,7 +457,7 @@ packages:
     source: hosted
     version: "2.1.0"
   pagination_view:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: pagination_view
       sha256: a769bae5879ff7063ac7a97c52cc4d2092472663c7561f41bb0889d5a9f663a2
@@ -569,7 +569,7 @@ packages:
     source: hosted
     version: "1.0.0"
   rflutter_alert:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: rflutter_alert
       sha256: "8ff35e3f9712ba24c746499cfa95bf320385edf38901a1a4eab0fe555867f66c"
@@ -577,7 +577,7 @@ packages:
     source: hosted
     version: "2.0.7"
   shared_preferences:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: shared_preferences
       sha256: "396f85b8afc6865182610c0a2fc470853d56499f75f7499e2a73a9f0539d23d0"
@@ -649,7 +649,7 @@ packages:
     source: hosted
     version: "1.0.4"
   shimmer:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: shimmer
       sha256: "1f1009b5845a1f88f1c5630212279540486f97409e9fc3f63883e71070d107bf"
@@ -750,7 +750,7 @@ packages:
     source: hosted
     version: "1.0.1"
   toggle_switch:
-    dependency: "direct dev"
+    dependency: "direct main"
     description:
       name: toggle_switch
       sha256: "9e6af1f0c5a97d9de41109dc7b9e1b3bbe73417f89b10e0e44dc834fb493d4cb"
