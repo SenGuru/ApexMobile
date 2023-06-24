@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
+import "package:steno/api/apiservice.dart";
 import "package:steno/api/generated/code/swagger.swagger.dart";
 import "package:steno/main.dart";
 import "package:steno/pages/clauses/clause_list_screen.dart";
@@ -10,11 +11,10 @@ import "package:steno/widgets/what.dart";
 class LoginPage extends StatelessWidget{
     final usernameController = TextEditingController(text: 'skumaresan@stenograph.com');
       final passwordController = TextEditingController(text: 'Senguru123');
-  Future _seeItems (BuildContext context) async{
-  var sw = Swagger.create(baseUrl: Uri.parse("https://apex-maxscribeod-qa.stenograph.com"),);
-  var r = await sw.apiV1AccountLoginPost(body: LoginModel(username:usernameController.text, password:passwordController.text));
-  print(r.body);
- if (r.isSuccessful && r.body!=null && r.body!.isSuccess==true){
+  Future onLoginButtonClick (BuildContext context) async{
+  var sw = ApiService();
+  var r = await sw.doLogin(email: "skumaresan@stenograph.com", password: "Senguru123");
+ if (r.success){
     Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => ClauseListScreen()),
@@ -64,7 +64,7 @@ class LoginPage extends StatelessWidget{
                 height:60, 
                 width:370, 
                 child: ElevatedButton(onPressed: ()async{
-                  _seeItems(context);
+                  onLoginButtonClick(context);
                 } ,child: Text("Sign In", textScaleFactor: 1.6,),),
               )
             ],

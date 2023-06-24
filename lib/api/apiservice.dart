@@ -16,7 +16,7 @@ class ApiService {
   var config = ConfigurationService();
 
 
-  Future<ResultModel<LoggedInUserModelReturnModel>> doContractUserLogin(
+  Future<ResultModel<LoggedInUserModelReturnModel>> doLogin(
       {required String email, required String password}) async {
     var result = await api.apiV1AccountLoginPost(
         body: LoginModel(
@@ -51,7 +51,7 @@ Future<ResultModel<MaxscribeJobOrderModelReturnModel>> getMaxscribeJobOrder(
     }
   }
 
-  Future<ResultModel<MaxscribeJobOrderModelReturnListModel>> getMaxscribeJobOrders(
+  Future<ResultModel<MaxscribeJobOrderModelReturnListModel>>  getMaxscribeJobOrders(
       {int pageSize = 25,
       int pageNumber = 0,
       String sortBy = 'createdDate',
@@ -63,7 +63,7 @@ Future<ResultModel<MaxscribeJobOrderModelReturnModel>> getMaxscribeJobOrder(
         sortBy: sortBy,
         sortAscending: sortAscending,
         keyword: keyword);
-
+        var wha=result.isSuccessful;
     if (!result.isSuccessful || result.body == null) {
       return ResultModel.error<MaxscribeJobOrderModelReturnListModel>(
           'Unable to get Clauses');

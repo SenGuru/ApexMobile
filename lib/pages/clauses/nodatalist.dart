@@ -12,7 +12,7 @@ class NoDataList extends StatelessWidget {
     return Center(
         child: Column(
       children: [
-        Image.asset('assets/images/nodata.png'),
+     //   Image.asset('assets/images/nodata.png'),
         SizedBox(
           height: 2,
         ),

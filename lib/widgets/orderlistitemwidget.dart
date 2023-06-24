@@ -44,7 +44,10 @@ class OrdersListItemWidget extends StatelessWidget{
               SizedBox(height:25),
               Row(
                 children: [
-              Text("$jobName", textScaleFactor: 1.5 , style: TextStyle(fontWeight: FontWeight.w500, color:Colors.black),),
+              Container(
+                width:150,
+                child: Text("$jobName", textScaleFactor: 1.5 , style: TextStyle(fontWeight: FontWeight.w500, color:Colors.black),),
+              ),
 
                   Container(width:20),
                   Container(

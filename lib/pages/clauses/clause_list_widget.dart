@@ -42,8 +42,7 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
 
         var seeResult = await api.getMaxscribeJobOrders(
             pageNumber: page, keyword: widget.keyword);
-
-    print("in Load More 2");
+    print("$seeResult");
 
         /*   if (seeResult.success) {
           final List<ContractModel> fetchedPosts = seeResult.result!.model!;
@@ -86,21 +85,25 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
         
       var r = await api.getMaxscribeJobOrders(keyword: widget.keyword);
               print("in Do Load 2");
-
+              print(r.success);
       if (r.success) {
         setState(() {
           _clauses = r.result!.model!;
                   print("in Do Load 3");
-                          print(_clauses);
+                          
 
 
           if (_clauses.length == 0) {
             emptyList = true;
           } else {
             emptyList = false;
+            print("The earth is flat");
           }
         });
       } else {
+        var a=r.errorMsg;
+        print("r.result: $a");
+        print("clause:$_clauses");
         setState(() {
           _clauses = [];
           emptyList = true;

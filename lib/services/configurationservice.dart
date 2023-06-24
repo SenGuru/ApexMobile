@@ -65,6 +65,7 @@ class ConfigurationService {
     /*SharedPreferences prefs = await SharedPreferences.getInstance();
     token = await prefs.getString('login_token');
     */
+    print(token);
     return token;
   }
   

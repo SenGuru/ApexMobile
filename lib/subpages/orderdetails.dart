@@ -1,5 +1,10 @@
 import "package:flutter/material.dart";
+import 'package:steno/pages/clauses/clause_list_item.dart';
 import 'package:steno/subpages/prepaid-details.dart';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:steno/api/generated/code/swagger.swagger.dart';
+import 'package:steno/widgets/orderlistitemwidget.dart';
 class OrderDetailPage extends StatelessWidget{
   String UserListItemWidgetName="Guru";
   Widget build(BuildContext context){
@@ -25,10 +30,11 @@ class OrderDetailPage extends StatelessWidget{
               Container(width:430, height:1, color:Colors.grey),
              SizedBox(
               height:700,
+              
               child:  ListView(
                 children: [
-              OrderData("Created Date", "06/01/2023",),
-              OrderData("APEX Receieved Date", "06/01/2023"),
+              OrderData("Created Date", "what"),
+              OrderData("APEX Receieved Date", ""),
               OrderData("Created By", "James Reporter"),
               OrderData("Customer PKC", "WQ05-HLYS-7M"),
               OrderData("Job Name", "ASIO Rec Only"),
