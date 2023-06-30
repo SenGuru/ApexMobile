@@ -1,31 +1,27 @@
 import "package:flutter/material.dart";
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'package:steno/main.dart';
 import 'package:steno/pages/orderspage.dart';
+import 'package:steno/pages/prepaidpage.dart';
 
+import '../api/generated/code/swagger.swagger.dart';
 import '../widgets/orderlistitemwidget.dart';
 class HomePage extends StatelessWidget{
   String userName="Guru";
+  MaxscribeJobOrderModel? clause;
+
   Widget build(BuildContext context){
     return Scaffold(
+      appBar:AppBar(
+        backgroundColor: Colors.white,
+          automaticallyImplyLeading: false,
+        title:customappbarsocool(pagename: "Hello",)
+      ),
       body:Container(
         child: Column(
           children: [
-            SizedBox(height:70),
-              Center(
-                
-              ),
-              Row(
-                children: [
-                  SizedBox(width:20),
-                  CircleAvatar(),
-                  SizedBox(width:115),
-                  Text("Home", textScaleFactor: 2,),
-                  SizedBox(width:120),
-                  IconButton(onPressed:(){}, icon:Icon(Icons.notifications_none_sharp))
-
-                ],
-              ),
-              SizedBox(height:20),
+            SizedBox(height:30),
               Row(
                 children: [
                   Container(width:30),
@@ -87,14 +83,13 @@ class HomePage extends StatelessWidget{
                 ],
               ),
               SizedBox(
-                height:273,
+                height:266,
                 width:400,
                 child: Center(
                   child: ListView(
                     padding: EdgeInsets.zero,
                     children: [
-                      OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023, 07:45 PM", "WQ05-HLYS-7M", "00:46"),
-           OrdersListItemWidget("ASIO Rec Only", "AutoTranscript", "MaxScribe", "06/01/2023, 07:45 PM", "WQ05-HLYS-7M", "00:46"),
+
            
                     ],
                   ),
@@ -151,6 +146,7 @@ class PrePaidSummaryWidget extends StatelessWidget{
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
+                  Container(width:225),
                    Container(child:Text("$auto", style:TextStyle(color:Colors.white), textScaleFactor: 1, ), padding:EdgeInsets.all(4), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.only(topRight: Radius.circular(20))),)
      
                 ],
@@ -202,5 +198,26 @@ class PrePaidSummaryWidget extends StatelessWidget{
     SizedBox(height:20),
       ],
     );
+  }
+}
+
+class customappbarsocool extends StatelessWidget{
+  var pagename;
+  customappbarsocool({required String pagename}){
+    this.pagename=pagename;
+  }
+  Widget build(BuildContext context){
+    return Row(  
+                children: [
+                  Container(width:15),
+                  CircleAvatar(foregroundImage: NetworkImage("https://avatars.githubusercontent.com/u/1361391?v=4"),),
+                  Container(width:290, child: Center(child: Text(pagename, style:TextStyle(color:Colors.black), textScaleFactor: 1.2,),),),
+                  IconButton(onPressed:(){Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => PrePaidList()),
+            );}, icon:Icon(TablerIcons.adjustments_alt, color:Colors.black)),
+
+                ],
+              );
   }
 }

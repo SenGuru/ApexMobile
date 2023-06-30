@@ -11,8 +11,8 @@ import 'clause_list_item.dart';
 import 'nodatalist.dart';
 
 class ClauseDetailScreen extends StatefulWidget {
-  final num clauseId;
-  const ClauseDetailScreen({required num this.clauseId, Key? key})
+  final MaxscribeJobOrderModel order;
+  const ClauseDetailScreen({required MaxscribeJobOrderModel order,  Key? key})
       : super(key: key);
 
   @override
@@ -29,23 +29,10 @@ class _ClauseDetailScreenState extends State<ClauseDetailScreen>
 
   Future<void> doLoad() async {
     // showProgress();
-    isLoading = true;
-    var api = ApiService();
-    try {
-      var r = await api.getMaxscribeJobOrder(widget.clauseId.toInt());
-      if (r.success) {
+    
         setState(() {
-          clause = r.result!.model!;
+          clause = widget.order;
         });
-      } else {
-        setState(() {
-          clause = null;
-        });
-      }
-    } finally {
-      // hideProgress();
-      isLoading = false;
-    }
   }
 
   @override

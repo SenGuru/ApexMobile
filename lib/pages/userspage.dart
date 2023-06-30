@@ -1,26 +1,20 @@
 import "package:flutter/material.dart";
+import "package:steno/pages/homepage.dart";
 class UsersPage extends StatelessWidget{
   String UserListItemWidgetName="Guru";
   
   Widget build(BuildContext context){
     return Scaffold(
+      appBar:AppBar(
+        backgroundColor: Colors.white,
+          automaticallyImplyLeading: false,
+        title:customappbarsocool(pagename: "Users",)
+      ),
       body:Container(
+        
         child: Column(
           children: [
-            Container(height:70),
-              Row(
-                children: [
-                  Container(width:20),
-                  CircleAvatar(foregroundImage: NetworkImage("https://avatars.githubusercontent.com/u/1361391?v=4"),),
-                  Container(width:115),
-                 Text("Users", textScaleFactor: 2,),
-                  Container(width:110),
-
-                ],
-              ),
-              Container(height:20),
-              Container(width:430, height:1, color:Colors.grey),
-              SizedBox(
+          SizedBox(
                 height: 670,
                 child: ListView(
                   padding:EdgeInsets.zero,

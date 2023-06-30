@@ -35,7 +35,7 @@ class ApiService {
     }
   }
 
-Future<ResultModel<MaxscribeJobOrderModelReturnModel>> getMaxscribeJobOrder(
+Future<ResultModel<MaxscribeJobOrderModelReturnModel>> getMaxscribeJobOrderX(
       int maxscribeJobOrderId)async {
     var result =
         await api.apiV1MaxscribeGetmaxscribejoborderGet(id: maxscribeJobOrderId);
@@ -72,6 +72,31 @@ Future<ResultModel<MaxscribeJobOrderModelReturnModel>> getMaxscribeJobOrder(
         return ResultModel.error<MaxscribeJobOrderModelReturnListModel>(
             result.body!.errorHolder!.friendlyMessage!);
       return ResultModel.ok<MaxscribeJobOrderModelReturnListModel>(result.body!);
+    }
+  }
+
+
+  Future<ResultModel<MaxscribePrepaidTransactionModelReturnListModel>>  getMaxscribePrepaidMinuteTransactions(
+      {int pageSize = 25,
+      int pageNumber = 0,
+      String sortBy = 'createdDate',
+      bool sortAscending = false,
+      String? keyword}) async {
+    var result = await api.apiV1MaxscribeGetmaxscribeprepaidtransactionsGet(
+        pageSize: pageSize,
+        page: pageNumber,
+        sortBy: sortBy,
+        sortAscending: sortAscending,
+        keyword: keyword);
+        var wha=result.isSuccessful;
+    if (!result.isSuccessful || result.body == null) {
+      return ResultModel.error<MaxscribePrepaidTransactionModelReturnListModel>(
+          'Unable to get Clauses');
+    } else {
+      if (!result.body!.isSuccess!)
+        return ResultModel.error<MaxscribePrepaidTransactionModelReturnListModel>(
+            result.body!.errorHolder!.friendlyMessage!);
+      return ResultModel.ok<MaxscribePrepaidTransactionModelReturnListModel>(result.body!);
     }
   }
  

@@ -17,7 +17,7 @@ class LoginPage extends StatelessWidget{
  if (r.success){
     Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => ClauseListScreen()),
+              MaterialPageRoute(builder: (context) => AppsAreCool()),
             );
   }
 

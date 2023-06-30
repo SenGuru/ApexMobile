@@ -7,8 +7,7 @@ import 'clause_detail_screen.dart';
 
 class ClauseListItem extends StatelessWidget {
   final MaxscribeJobOrderModel clause;
-  var formatDate=new DateFormat("MM/dd/yy");
- late var formattedDate=formatDate.format(clause.createdDate).toString();
+
 
   bool flag;
   ClauseListItem(
@@ -17,8 +16,9 @@ class ClauseListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-        child: OrdersListItemWidget("Joe Biden", clause.maxscribeJobServiceName=="Realtime with RealTeam"? "RealTime":clause.maxscribeJobServiceName!, clause.maxscribeJobSourceTypeName!, formattedDate, clause.customerPkc, clause.prepaidMinutes.toString()),
-        onTap: () {
+        child: OrdersListItemWidget(clause),
+        
+             onTap: () {
           /* Navigator.push(
             context,
             MaterialPageRoute(
@@ -32,7 +32,7 @@ class ClauseListItem extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                       builder: (context) =>
-                          ClauseDetailScreen(clauseId: clause.maxscribeJobOrderId)),
+                          ClauseDetailScreen(order: clause)),
                 );
         });
   }
@@ -52,7 +52,26 @@ class ClauseListItem extends StatelessWidget {
                 offset: Offset(0, 1),
               ),
             ]),
-        child: OrdersListItemWidget(clause.maxscribeJobName!, clause.maxscribeJobServiceName!, clause.maxscribeJobSourceTypeName!, formattedDate, clause.customerPkc, clause.prepaidMinutes.toString() )
-        );
+        child: OrdersListItemWidget(clause),
+             );
+  }
+  String? changeServiceName(){
+    if (clause.maxscribeJobSourceTypeName=="Realtime with RealTeam"){
+      return "RealTime w/ RT";
+    }
+    else return clause.maxscribeJobServiceName;
+  }
+  String? change(){
+    if (clause.maxscribeJobServiceName=="Realtime with RealTeam"){
+      return "RealTime w/ RT";
+    }
+    if (clause.maxscribeJobServiceName=="Phoenix OnDemand"){
+      return "Phoenix OD";
+    }
+    else return clause.maxscribeJobServiceName;
   }
 }
+
+
+
+

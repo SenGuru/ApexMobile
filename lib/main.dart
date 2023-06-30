@@ -26,7 +26,7 @@ class ApiClient extends Swagger
 
 
 void main() => runApp(MaterialApp(home:LoginPage()));
-List mainScreens=[HomePage(), OrdersList(), PrePaidList(), UsersPage()];
+List mainScreens=[HomePage(), ClauseListScreen(), PrePaidList(), UsersPage()];
 class AppsAreCool extends StatefulWidget{
   @override
   State<StatefulWidget> createState() =>AppsAreCoolState();

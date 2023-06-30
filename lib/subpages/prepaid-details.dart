@@ -26,15 +26,15 @@ class PrePaidDetails extends StatelessWidget{
               height:700,
               child:  ListView(
                 children: [
-              OrderData("PKC", "WQ05-HLYS-7M"),
-              OrderData("Created Date", "06/01/2023",),
-              OrderData("Transaction Type", "Auto Expiration"),
-              OrderData("Transaction Quantity", "-448:51 mins"),
-              OrderData("Applied Quantity", "N/A"),
-              OrderData("Expired Quantity", "N/A"),
-              OrderData("Balance Quantity", "N/A"),
-              OrderData("Total Minutes", "55:30 mins"),
-              OrderData("Completed On", "06/10/2023, 02:21 PM"),
+              OrderDetailDataWidget("PKC", "WQ05-HLYS-7M"),
+              OrderDetailDataWidget("Created Date", "06/01/2023",),
+              OrderDetailDataWidget("Transaction Type", "Auto Expiration"),
+              OrderDetailDataWidget("Transaction Quantity", "-448:51 mins"),
+              OrderDetailDataWidget("Applied Quantity", "N/A"),
+              OrderDetailDataWidget("Expired Quantity", "N/A"),
+              OrderDetailDataWidget("Balance Quantity", "N/A"),
+              OrderDetailDataWidget("Total Minutes", "55:30 mins"),
+              OrderDetailDataWidget("Completed On", "06/10/2023, 02:21 PM"),
                 ],
               ),
              ),
@@ -61,12 +61,13 @@ class PrePaidDetails extends StatelessWidget{
 }
 
 
-class OrderData extends StatelessWidget{
+class OrderDetailDataWidget extends StatelessWidget{
   String title="";
   String information="";
+  double? widthforBox=300;
   Color color=Colors.white;
   Color textcolor= Color.fromARGB(255, 113, 113, 113);
-  OrderData(String title, String information){
+  OrderDetailDataWidget(String title, String information){
     if(title=="Transaction Type" && information=="Auto Expiration"){
       color=Colors.red;
       textcolor=Colors.white;
@@ -75,10 +76,20 @@ class OrderData extends StatelessWidget{
     if(title=="Payment Status" && information=="Unpaid"){
       color=Colors.red;
       textcolor=Colors.white;
+
+    }
+    if(title=="Payment Status" && information=="Paid"){
+      color=Colors.green;
+      textcolor=Colors.white;
+
     }
     this.title=title;
     this.information=information;
+    if (title=="Payment Status"){
+      widthforBox=null;
+    }
   }
+  
   Widget build(BuildContext context){
     return Column(
       children: [
@@ -90,7 +101,9 @@ class OrderData extends StatelessWidget{
               Container(height:0),
               Row(children: [
                 Container(width:40),
-                Container(child: Text("$information", textScaleFactor: 1.5, style:TextStyle(color:textcolor)),
+                Container(
+                  width:widthforBox,
+                  child: Text("$information", overflow: TextOverflow.ellipsis,textScaleFactor: 1.5, style:TextStyle(color:textcolor)),
               padding: EdgeInsets.all(3), decoration: BoxDecoration(color:color, borderRadius: BorderRadius.circular(15)),)
               ],),
               Container(height:30)

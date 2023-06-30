@@ -6,7 +6,20 @@ import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
 import 'package:steno/widgets/orderlistitemwidget.dart';
 class OrderDetailPage extends StatelessWidget{
-  String UserListItemWidgetName="Guru";
+  num order=5;
+  var firstname;
+  var lastname;
+  var jobName;
+  MaxscribeJobOrderModel? clause;
+  OrderDetailPage(MaxscribeJobOrderModel clause){
+    this.clause=clause;
+    firstname=clause.orderCreatedByLastName;
+    lastname=clause.orderCreatedByFirstName;
+  }
+  
+
+
+
   Widget build(BuildContext context){
     return Scaffold(
       body:Container(
@@ -33,19 +46,27 @@ class OrderDetailPage extends StatelessWidget{
               
               child:  ListView(
                 children: [
-              OrderData("Created Date", "what"),
-              OrderData("APEX Receieved Date", ""),
-              OrderData("Created By", "James Reporter"),
-              OrderData("Customer PKC", "WQ05-HLYS-7M"),
-              OrderData("Job Name", "ASIO Rec Only"),
-              OrderData("Service Name", "AutoTranscribe"),
-              OrderData("ASR Engine", "https://phoenix-o.com"),
-              OrderData("Total Minutes", "00:46 mins"),
-              OrderData("Non Pre-Paid Minutes", "00:00 mins"),
-              OrderData("Non Pre-Paid Minutes", "00:00 mins"), 
-              OrderData("Product Name", "MaxScribe"), 
-              OrderData("Billed Status", "Not Billed"), 
-              OrderData("Payment Status", "Unpaid"), 
+              OrderDetailDataWidget("Created Date", clause!.orderCreatedDateTime.toString()),
+              OrderDetailDataWidget("Customer PKC", clause!.customerPkc),
+              OrderDetailDataWidget("Computer Name", clause!.computerName),
+              OrderDetailDataWidget("Quantity", clause!.quantity.toString()),
+              OrderDetailDataWidget("Ignored For Billing", clause!.ignoredForBilling?"True":"False"),
+              OrderDetailDataWidget("Internal Notes", clause!.internalNotes==null?"Null":clause!.internalNotes!),
+              OrderDetailDataWidget("ASR Engine", clause!.asrEngine!),
+              OrderDetailDataWidget("Customer Notes", clause!.customerNotes==null?"NULL":clause!.customerNotes!),
+              OrderDetailDataWidget("Chargeable Seconds", clause!.chargeableSeconds.toString()),
+              OrderDetailDataWidget("Applied PrePaid Seconds", clause!.appliedPrepaidSeconds.toString()),
+              OrderDetailDataWidget("Job Name", clause!.maxscribeJobName!),
+              OrderDetailDataWidget("Order Created By", clause!.orderCreatedByFirstName![0].toUpperCase()+clause!.orderCreatedByFirstName!.substring(1)+" "+clause!.orderCreatedByLastName![0].toUpperCase()+clause!.orderCreatedByLastName!.substring(1)),
+              OrderDetailDataWidget("Job Service", clause!.maxscribeJobServiceName!),
+              OrderDetailDataWidget("Job Order Status Type", clause!.maxscribeJobOrderStatusTypeName==null?"NULL":clause!.maxscribeJobOrderStatusTypeName!),
+              OrderDetailDataWidget("Job Source Type", clause!.maxscribeJobSourceTypeName!),
+              OrderDetailDataWidget("Billed Status", clause!.billedStatus!),
+              OrderDetailDataWidget("Payment Status", clause!.maxscribeJobPaymentStatusTypeName!.trim()),
+              OrderDetailDataWidget("Audio Minutes", clause!.audioMinutes!),
+              OrderDetailDataWidget("Audio Minutes As Double", clause!.audioMinutesAsDouble.toString()),
+              OrderDetailDataWidget("PrePaid Minutes", clause!.prepaidMinutes.toString()),
+              OrderDetailDataWidget("Chargeable Minutes", clause!.chargeableMinutes.toString())
                 ],
               ),
              ),

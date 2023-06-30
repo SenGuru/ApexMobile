@@ -29,7 +29,6 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
   bool isLoading = true;
 
   _loadMore() async {
-    print("in Load More 1");
     if (_hasNextPage == true &&
         _isLoadMoreRunning == false &&
         scrollcontroller.position.extentAfter < 300) {
