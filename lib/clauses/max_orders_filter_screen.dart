@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:steno/pages/clauses/selectservice.dart';
 import 'package:toggle_switch/toggle_switch.dart';
-
 import '../../subpages/customelevatedbutton.dart';
 import '../../subpages/filterscreensearchbar.dart';
 import '../../widgets/rel.dart';
 import '../../widgets/sectiontextlabel.dart';
+import '../pages/prepaidclause/selectservice.dart';
 import 'filtersearchdropdown.dart';
 
 class ClauseFilterScreen extends StatelessWidget {

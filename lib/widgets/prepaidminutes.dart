@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "package:steno/api/generated/code/swagger.swagger.dart";
 import "package:steno/pages/prepaidpage.dart";
 import "package:steno/subpages/prepaid-details.dart";
 class PrePaidOrderListItems extends StatelessWidget{
@@ -10,13 +11,8 @@ class PrePaidOrderListItems extends StatelessWidget{
   String appliedQuantity="";
   String expiredQuantity="";
   Color color=Colors.red;
-  PrePaidOrderListItems(String customerPKC, String apexReceivedDate, String transactionQuantity, String appliedQuantity, String expiredQuantity, bool autoExpiration){
-    this.autoExpiration=autoExpiration;
-    this.apexReceivedDate=apexReceivedDate;
-    this.customerPKC=customerPKC;
-    this.transactionQuantity=transactionQuantity;
-    this.appliedQuantity=appliedQuantity;
-    this.expiredQuantity=expiredQuantity;
+  PrePaidOrderListItems(MaxscribePrepaidTransactionModel clause){
+    auto=clause.modifiedBy;
     if (autoExpiration){
       color=Colors.green;
       auto="Auto Renewal Enabled";

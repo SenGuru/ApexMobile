@@ -20,12 +20,6 @@ class PrePaidList extends StatelessWidget{
                 padding:EdgeInsets.zero,
                 children: [
                   Container(height:30),
-                  PrePaidOrderListItems("WQ05-HLYS-7M", "06/01/2023 07:45 PM", "-448:51", "N/A", "N/A", true ),
-                  PrePaidOrderListItems("WQ05-HLYS-7M", "06/01/2023 07:45 PM", "-448:51", "N/A", "N/A", false ),
-                  PrePaidOrderListItems("WQ05-HLYS-7M", "06/01/2023 07:45 PM", "-448:51", "N/A", "N/A", false ),
-                  PrePaidOrderListItems("WQ05-HLYS-7M", "06/01/2023 07:45 PM", "-448:51", "N/A", "N/A", false ),
-                  PrePaidOrderListItems("WQ05-HLYS-7M", "06/01/2023 07:45 PM", "-448:51", "N/A", "N/A", true ),
-                  PrePaidOrderListItems("WQ05-HLYS-7M", "06/01/2023 07:45 PM", "-448:51", "N/A", "N/A", true )
                   
                   
                 ],

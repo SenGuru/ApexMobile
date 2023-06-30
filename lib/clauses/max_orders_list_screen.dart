@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:pagination_view/pagination_view.dart';
-import 'package:steno/pages/clauses/clause_list_widget.dart';
 import 'package:steno/pages/homepage.dart';
 import 'package:steno/subpages/prepaidminutesfilter.dart';
 import '../../api/generated/code/swagger.swagger.dart';
+import 'max_orders_list_widget.dart';
 
 class ClauseListScreen extends StatefulWidget {
   @override

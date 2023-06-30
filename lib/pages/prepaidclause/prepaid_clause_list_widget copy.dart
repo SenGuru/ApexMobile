@@ -3,20 +3,20 @@ import 'package:pagination_view/pagination_view.dart';
 import 'package:steno/api/apiservice.dart';
 import '../../api/generated/code/swagger.swagger.dart';
 
+import '../../clauses/max_orders_list_item.dart';
+import '../../clauses/nodatalist.dart';
 import '../shimmer.dart';
-import 'clause_list_item.dart';
-import 'nodatalist.dart';
 
-class ClauseListWidget extends StatefulWidget {
+class PrePaidClauseListWidget extends StatefulWidget {
   String? keyword;
-  ClauseListWidget({Key? key, this.keyword}) : super(key: key);
+  PrePaidClauseListWidget({Key? key, this.keyword}) : super(key: key);
 
   @override
-  State<ClauseListWidget> createState() => _ClauseListWidgetState();
+  State<PrePaidClauseListWidget> createState() => _PrePaidClauseListWidgetState();
 }
 
-class _ClauseListWidgetState extends State<ClauseListWidget> {
-  List<MaxscribeJobOrderModel> _clauses = [];
+class _PrePaidClauseListWidgetState extends State<PrePaidClauseListWidget> {
+  List<MaxscribePrepaidTransactionModel> _clauses = [];
   var scrollcontroller = ScrollController();
 
   PaginationViewType? paginationViewType;
@@ -39,14 +39,14 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
       try {
         var api = ApiService();
 
-        var seeResult = await api.getMaxscribeJobOrders(
+        var seeResult = await api.getMaxscribePrepaidMinuteTransactions(
             pageNumber: page, keyword: widget.keyword);
-    print("$seeResult");
+    print("seeresult: $seeResult");
 
         /*   if (seeResult.success) {
           final List<ContractModel> fetchedPosts = seeResult.result!.model!;
         } */
-        final List<MaxscribeJobOrderModel> fetchedPosts = seeResult.result!.model!;
+        final List<MaxscribePrepaidTransactionModel> fetchedPosts = seeResult.result!.model!;
             print("in Load More 3");
     print(fetchedPosts);
 
@@ -82,13 +82,13 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
         try{
 
         
-      var r = await api.getMaxscribeJobOrders(keyword: widget.keyword);
+      var r = await api.getMaxscribePrepaidMinuteTransactions(keyword: widget.keyword);
               print("in Do Load 2");
               print(r.success);
       if (r.success) {
         setState(() {
           _clauses = r.result!.model!;
-                  print("in Do Load 3");
+                  print("in Do Load w");
                           
 
 
@@ -151,16 +151,14 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
             : Column(
                 children: [
                   Expanded(
-                      child: Container(
-                    decoration: BoxDecoration(color: Colors.white),
+                      child: SizedBox(
+                        height: 400,
                     child: ListView.builder(
                       itemBuilder: ((context, index) {
                         if (isLoading) {
                           return buildClauseShimmer(context);
                         } else {
-                          return ClauseListItem(
-                            clause: _clauses[index],
-                            flag: flag,
+                          return PrePaidClauseListWidget(
                           );
                         }
                       }),

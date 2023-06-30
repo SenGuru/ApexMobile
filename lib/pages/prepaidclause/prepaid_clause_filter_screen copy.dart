@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:steno/pages/clauses/selectservice.dart';
 import 'package:toggle_switch/toggle_switch.dart';
+import '../../clauses/filtersearchdropdown.dart';
+import '../../clauses/selectservice.dart';
+import '../../subpages/customelevatedbutton.dart';
+import '../../subpages/filterscreensearchbar.dart';
+import '../../widgets/rel.dart';
+import '../../widgets/sectiontextlabel.dart';
 
-import '../../../subpages/customelevatedbutton.dart';
-import '../../../subpages/filterscreensearchbar.dart';
-import '../../../widgets/rel.dart';
-import '../../../widgets/sectiontextlabel.dart';
-import '../filtersearchdropdown.dart';
 
-class ClauseFilterScreen extends StatelessWidget {
+class PrePaidClauseFilterScreen extends StatelessWidget {
   // static const route = ''
-  const ClauseFilterScreen({Key? key}) : super(key: key);
+  const PrePaidClauseFilterScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

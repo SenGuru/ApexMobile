@@ -1,5 +1,4 @@
 import "package:flutter/material.dart";
-import 'package:steno/pages/clauses/clause_list_item.dart';
 import 'package:steno/subpages/prepaid-details.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';

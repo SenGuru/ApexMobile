@@ -1,22 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
+import 'package:steno/pages/prepaidpage.dart';
 import 'package:steno/widgets/orderlistitemwidget.dart';
+import 'package:steno/widgets/prepaidminutes.dart';
+import '../../clauses/max_order_detail_screen.dart';
 import '../datething.dart';
-import 'clause_detail_screen.dart';
 
-class ClauseListItem extends StatelessWidget {
-  final MaxscribeJobOrderModel clause;
+class PrePaidClauseListItem extends StatelessWidget {
+  final MaxscribePrepaidTransactionModel clause;
 
 
   bool flag;
-  ClauseListItem(
-      {required MaxscribeJobOrderModel this.clause, this.flag = true, Key? key})
+  PrePaidClauseListItem(
+      {required MaxscribePrepaidTransactionModel this.clause, this.flag = true, Key? key})
       : super(key: key);
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-        child: OrdersListItemWidget(clause),
+        child: PrePaidOrderListItems(clause),
         
              onTap: () {
           /* Navigator.push(
@@ -32,12 +34,12 @@ class ClauseListItem extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                       builder: (context) =>
-                          ClauseDetailScreen(order: clause)),
+                          ClauseDetailScreen(clauseId: clause.maxscribePrepaidTransactionId)),
                 );
         });
   }
 
-  clauseItemWidget(BuildContext context) {
+  prepaidClauseItemWidget(BuildContext context) {
     return Container(
         padding: EdgeInsets.all(10),
         margin: EdgeInsets.only(bottom: 5),
@@ -52,24 +54,10 @@ class ClauseListItem extends StatelessWidget {
                 offset: Offset(0, 1),
               ),
             ]),
-        child: OrdersListItemWidget(clause),
+        child: PrePaidOrderListItems(clause),
              );
   }
-  String? changeServiceName(){
-    if (clause.maxscribeJobSourceTypeName=="Realtime with RealTeam"){
-      return "RealTime w/ RT";
-    }
-    else return clause.maxscribeJobServiceName;
-  }
-  String? change(){
-    if (clause.maxscribeJobServiceName=="Realtime with RealTeam"){
-      return "RealTime w/ RT";
-    }
-    if (clause.maxscribeJobServiceName=="Phoenix OnDemand"){
-      return "Phoenix OD";
-    }
-    else return clause.maxscribeJobServiceName;
-  }
+  
 }
 
 

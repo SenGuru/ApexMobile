@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:pagination_view/pagination_view.dart';
 import 'package:steno/api/apiservice.dart';
-import '../../../api/generated/code/swagger.swagger.dart';
-
-import '../../shimmer.dart';
-import '../clause_list_item.dart';
-import '../nodatalist.dart';
+import '../../api/generated/code/swagger.swagger.dart';
+import '../pages/shimmer.dart';
+import 'max_orders_list_item.dart';
+import 'nodatalist.dart';
 
 class ClauseListWidget extends StatefulWidget {
   String? keyword;

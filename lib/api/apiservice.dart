@@ -76,6 +76,12 @@ Future<ResultModel<MaxscribeJobOrderModelReturnModel>> getMaxscribeJobOrderX(
   }
 
 
+
+
+
+
+
+
   Future<ResultModel<MaxscribePrepaidTransactionModelReturnListModel>>  getMaxscribePrepaidMinuteTransactions(
       {int pageSize = 25,
       int pageNumber = 0,
@@ -99,5 +105,4 @@ Future<ResultModel<MaxscribeJobOrderModelReturnModel>> getMaxscribeJobOrderX(
       return ResultModel.ok<MaxscribePrepaidTransactionModelReturnListModel>(result.body!);
     }
   }
- 
 }

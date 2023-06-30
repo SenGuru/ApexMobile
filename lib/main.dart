@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
-import 'package:steno/pages/clauses/clause_detail_screen.dart';
-import 'package:steno/pages/clauses/clause_filter_screen.dart';
-import 'package:steno/pages/clauses/clause_list_item.dart';
-import 'package:steno/pages/clauses/clause_list_screen.dart';
 import 'package:steno/pages/homepage.dart';
-import 'package:steno/pages/loginpage.dart';  
+import 'package:steno/pages/loginpage.dart';
+import 'package:steno/pages/prepaidclause/prepaid_clause_list_screen%20copy.dart';  
 import 'package:steno/subpages/orderdetails.dart';
 import 'package:steno/subpages/orderfilters.dart';
 import 'package:steno/pages/orderspage.dart';
@@ -15,6 +12,8 @@ import 'package:steno/pages/prepaidpage.dart';
 import 'package:steno/pages/userspage.dart';
 import 'package:steno/test.dart';
 import "package:http/http.dart" as http;
+
+import 'clauses/max_orders_list_screen.dart';
 
 class ApiClient extends Swagger
 {
@@ -26,7 +25,7 @@ class ApiClient extends Swagger
 
 
 void main() => runApp(MaterialApp(home:LoginPage()));
-List mainScreens=[HomePage(), ClauseListScreen(), PrePaidList(), UsersPage()];
+List mainScreens=[HomePage(), ClauseListScreen(), PrePaidClauseListScreen(), UsersPage()];
 class AppsAreCool extends StatefulWidget{
   @override
   State<StatefulWidget> createState() =>AppsAreCoolState();

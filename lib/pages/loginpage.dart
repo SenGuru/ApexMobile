@@ -3,7 +3,6 @@ import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:steno/api/apiservice.dart";
 import "package:steno/api/generated/code/swagger.swagger.dart";
 import "package:steno/main.dart";
-import "package:steno/pages/clauses/clause_list_screen.dart";
 import 'package:steno/pages/homepage.dart';
 import "package:http/http.dart" as http;
 import "package:steno/subpages/orderdetails.dart";

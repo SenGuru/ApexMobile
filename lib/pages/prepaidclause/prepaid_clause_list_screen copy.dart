@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:pagination_view/pagination_view.dart';
-import 'package:steno/pages/clauses/clause_list_widget.dart';
 import 'package:steno/pages/homepage.dart';
+import 'package:steno/pages/prepaidclause/prepaid_clause_list_widget%20copy.dart';
 import 'package:steno/subpages/prepaidminutesfilter.dart';
-import '../../../api/generated/code/swagger.swagger.dart';
+import '../../api/generated/code/swagger.swagger.dart';
 
-class ClauseListScreen extends StatefulWidget {
+class PrePaidClauseListScreen extends StatefulWidget {
   @override
-  State<ClauseListScreen> createState() => _ClauseListScreenState();
+  State<PrePaidClauseListScreen> createState() => _PrePaidClauseListScreenState();
 }
 
-class _ClauseListScreenState extends State<ClauseListScreen> {
+class _PrePaidClauseListScreenState extends State<PrePaidClauseListScreen> {
   GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  List<MaxscribeJobOrderModel> _clauses = [];
+  List<MaxscribePrepaidTransactionModel> _clauses = [];
   var scrollcontroller = ScrollController();
 
   PaginationViewType? paginationViewType;
@@ -117,7 +117,7 @@ class _ClauseListScreenState extends State<ClauseListScreen> {
           automaticallyImplyLeading: false,
           title: customappbarsocool(pagename: "Orders",)
         ),
-        body: ClauseListWidget()
+        body: PrePaidClauseListWidget()
          
         );
   }

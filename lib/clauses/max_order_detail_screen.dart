@@ -1,18 +1,18 @@
 import 'package:steno/api/apiservice.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
-import 'package:steno/pages/clauses/customstyles.dart';
+import 'package:steno/clauses/customstyles.dart';
 import '../../subpages/approveandrejectbutton.dart';
 import 'package:flutter/material.dart';
 import '../../widgets/sectiontextlabel.dart';
-import '../customappbar.dart';
-import '../customlisttile.dart';
-import '../shimmer.dart';
-import 'clause_list_item.dart';
+import '../pages/customappbar.dart';
+import '../pages/customlisttile.dart';
+import '../pages/shimmer.dart';
+import 'max_orders_list_item.dart';
 import 'nodatalist.dart';
 
 class ClauseDetailScreen extends StatefulWidget {
-  final MaxscribeJobOrderModel order;
-  const ClauseDetailScreen({required MaxscribeJobOrderModel order,  Key? key})
+  final num clauseId;
+  const ClauseDetailScreen({required num this.clauseId, Key? key})
       : super(key: key);
 
   @override
@@ -29,10 +29,23 @@ class _ClauseDetailScreenState extends State<ClauseDetailScreen>
 
   Future<void> doLoad() async {
     // showProgress();
-    
+    isLoading = true;
+    var api = ApiService();
+    try {
+      var r = await api.getMaxscribeJobOrderX(widget.clauseId.toInt());
+      if (r.success) {
         setState(() {
-          clause = widget.order;
+          clause = r.result!.model!;
         });
+      } else {
+        setState(() {
+          clause = null;
+        });
+      }
+    } finally {
+      // hideProgress();
+      isLoading = false;
+    }
   }
 
   @override
