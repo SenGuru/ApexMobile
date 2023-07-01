@@ -1,6 +1,10 @@
 import "package:flutter/material.dart";
+import "package:steno/api/generated/code/swagger.swagger.dart";
 class PrePaidDetails extends StatelessWidget{
-  String UserListItemWidgetName="Guru";
+  MaxscribePrepaidTransactionModel? clause;
+  PrePaidDetails(MaxscribePrepaidTransactionModel? clause){
+    this.clause=clause;
+  }
   Widget build(BuildContext context){
     return Scaffold(
       body:Container(

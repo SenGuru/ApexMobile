@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'package:steno/clauses/max_orders_filter_screen.dart';
 import 'package:steno/main.dart';
 import 'package:steno/pages/orderspage.dart';
 import 'package:steno/pages/prepaidpage.dart';
@@ -9,7 +10,7 @@ import '../api/generated/code/swagger.swagger.dart';
 import '../widgets/orderlistitemwidget.dart';
 class HomePage extends StatelessWidget{
   String userName="Guru";
-  MaxscribeJobOrderModel? clause;
+  MaxscribePrepaidTransactionModel? clause;
 
   Widget build(BuildContext context){
     return Scaffold(
@@ -75,7 +76,7 @@ class HomePage extends StatelessWidget{
               SizedBox(
                 height:20
               ),
-              PrePaidSummaryWidget("WQ05-HLYS-7M", "06 Jan, 2023", "test1@gmail.com", "500:00", "00:01", true ),
+              PrePaidSummaryWidget(),
               Row(
                 children: [
                   Container(width:30),
@@ -102,21 +103,12 @@ class HomePage extends StatelessWidget{
   }
 }
 class PrePaidSummaryWidget extends StatelessWidget{
-  String customerPKC="";
-  bool autoExpiration=false;
-  String auto="";
-  String lastRenewal="";
-  String notificationEmail=""; 
-  String autorenewalqt="";
-  String avlppmins="";
-  Color color=Colors.red;
-  PrePaidSummaryWidget(String customerPKC, String lastRenewal, String notificationEmail, String autorenewalqt, String avlppmins, bool autoExpiration){
-    this.autoExpiration=autoExpiration;
-    this.lastRenewal=lastRenewal;
-    this.customerPKC=customerPKC;
-    this.notificationEmail=notificationEmail;
-    this.avlppmins=avlppmins;
-    this.autorenewalqt=autorenewalqt;
+  MaxscribePrepaidTransactionModel? clause;
+  bool autoExpiration=true;
+  Color? color;
+  String? auto;
+  String? pkc;
+  PrePaidSummaryWidget(){
     if (autoExpiration){
       color=Colors.green;
       auto="Auto Renewal Enabled";
@@ -126,6 +118,7 @@ class PrePaidSummaryWidget extends StatelessWidget{
       auto="Auto Expiration";
     }
   }
+
   Widget build(BuildContext context){
     return Column(
       children: [
@@ -155,13 +148,13 @@ class PrePaidSummaryWidget extends StatelessWidget{
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Text("PKC#$customerPKC", textScaleFactor: 1.6,style:TextStyle(color:Colors.white, fontWeight:FontWeight.w800)),
+                  Text("PKC#", textScaleFactor: 1.6,style:TextStyle(color:Colors.white, fontWeight:FontWeight.w800)),
                   SizedBox(width:30), 
                  
            ],
               ),
               SizedBox(height:5),
-              Text("Last Renewal On: $lastRenewal", textScaleFactor: 1.25, style:TextStyle(color:Colors.white)),
+              Text("Last Renewal On: ", textScaleFactor: 1.25, style:TextStyle(color:Colors.white)),
               SizedBox(height:20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -169,21 +162,21 @@ class PrePaidSummaryWidget extends StatelessWidget{
                   Column(
                     children: [
                       Text("Notification Email:", style:TextStyle(color:Colors.white), textScaleFactor: 1,),
-                      Text("$notificationEmail", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,)
+                      Text("", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,)
                     ],
                   ),
                   SizedBox(width:20),
                   Column(
                     children: [
                       Text("AVL PP Mins:", style:TextStyle(color:Colors.white), textScaleFactor: 1,),
-                      Text("$avlppmins mins", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,)
+                      Text(" mins", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,)
                     ],
                   ),
                   SizedBox(width:20),
                   Column(
                     children: [
                       Text("Auto Renewal QT:", style:TextStyle(color:Colors.white), textScaleFactor: 1,),
-                      Text("$autorenewalqt mins", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,)
+                      Text(" mins", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,)
                     ],
                   )
                 ],
@@ -214,7 +207,7 @@ class customappbarsocool extends StatelessWidget{
                   Container(width:290, child: Center(child: Text(pagename, style:TextStyle(color:Colors.black), textScaleFactor: 1.2,),),),
                   IconButton(onPressed:(){Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => PrePaidList()),
+              MaterialPageRoute(builder: (context) => ClauseFilterScreen()),
             );}, icon:Icon(TablerIcons.adjustments_alt, color:Colors.black)),
 
                 ],

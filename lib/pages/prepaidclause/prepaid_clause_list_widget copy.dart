@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pagination_view/pagination_view.dart';
 import 'package:steno/api/apiservice.dart';
+import 'package:steno/pages/prepaidclause/prepaid_clause_list_item%20copy.dart';
 import '../../api/generated/code/swagger.swagger.dart';
 
 import '../../clauses/max_orders_list_item.dart';
@@ -29,8 +30,8 @@ class _PrePaidClauseListWidgetState extends State<PrePaidClauseListWidget> {
   bool isLoading = true;
 
   _loadMore() async {
-    if (_hasNextPage == true &&
-        _isLoadMoreRunning == false &&
+      if (_hasNextPage == true &&
+          _isLoadMoreRunning == false &&
         scrollcontroller.position.extentAfter < 300) {
       setState(() {
         _isLoadMoreRunning = true; // Display a progress indicator at the bottom
@@ -88,7 +89,7 @@ class _PrePaidClauseListWidgetState extends State<PrePaidClauseListWidget> {
       if (r.success) {
         setState(() {
           _clauses = r.result!.model!;
-                  print("in Do Load w");
+                  print("clause:$_clauses");
                           
 
 
@@ -156,9 +157,13 @@ class _PrePaidClauseListWidgetState extends State<PrePaidClauseListWidget> {
                     child: ListView.builder(
                       itemBuilder: ((context, index) {
                         if (isLoading) {
+                          print("mama mia");
                           return buildClauseShimmer(context);
+                          
                         } else {
-                          return PrePaidClauseListWidget(
+                          return PrePaidClauseListItem(
+                            clause: _clauses[index],
+                            flag: flag,
                           );
                         }
                       }),

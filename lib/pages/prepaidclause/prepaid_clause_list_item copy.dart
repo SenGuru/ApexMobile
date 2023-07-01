@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
+import 'package:steno/pages/prepaidclause/prepaid_clause_detail_screen%20copy.dart';
 import 'package:steno/pages/prepaidpage.dart';
 import 'package:steno/widgets/orderlistitemwidget.dart';
 import 'package:steno/widgets/prepaidminutes.dart';
@@ -34,7 +35,7 @@ class PrePaidClauseListItem extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                       builder: (context) =>
-                          ClauseDetailScreen(clauseId: clause.maxscribePrepaidTransactionId)),
+                          PrePaidClauseDetailScreen(clauseId: clause.maxscribePrepaidTransactionId)),
                 );
         });
   }

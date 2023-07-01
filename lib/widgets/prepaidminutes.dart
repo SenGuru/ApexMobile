@@ -1,21 +1,34 @@
 import "package:flutter/material.dart";
+import "package:intl/intl.dart";
 import "package:steno/api/generated/code/swagger.swagger.dart";
 import "package:steno/pages/prepaidpage.dart";
 import "package:steno/subpages/prepaid-details.dart";
 class PrePaidOrderListItems extends StatelessWidget{
-  String customerPKC="";
+  String? customerPKC="";
   bool autoExpiration=false;
   String auto="";
-  String apexReceivedDate="";
+  var apexReceivedDate;
   String transactionQuantity=""; 
   String appliedQuantity="";
   String expiredQuantity="";
   Color color=Colors.red;
+  double width=70;
+  MaxscribePrepaidTransactionModel? clause;
+  var formatDate=new DateFormat("MM/dd/yy,").add_jm();
   PrePaidOrderListItems(MaxscribePrepaidTransactionModel clause){
+    customerPKC=clause.pkc;
     auto=clause.modifiedBy;
+    apexReceivedDate=formatDate.format(clause.createdDate).toString();
+    transactionQuantity=clause.transactionQuantityInSeconds.toString();
+    appliedQuantity=clause.balanceQuantityInSeconds.toString();
+    expiredQuantity=clause.expiredQuantityInSeconds.toString();
+    autoExpiration=clause.isAddedTransactionFullyCompleted;
+    this.clause=clause;
+
     if (autoExpiration){
       color=Colors.green;
       auto="Auto Renewal Enabled";
+      width=20;
     }
     else{
       color=Colors.red;
@@ -48,7 +61,7 @@ class PrePaidOrderListItems extends StatelessWidget{
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Text("PKC#$customerPKC", textScaleFactor: 1.3, style:TextStyle(color:Colors.black)),
-                  Container(width:10), 
+                  Container(width:width), 
                   Container(child:Text("$auto", style:TextStyle(color:Colors.white), ), padding:EdgeInsets.all(3), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.circular(20) ))
      
            ],
@@ -89,7 +102,7 @@ class PrePaidOrderListItems extends StatelessWidget{
     onPressed: (){
        Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => PrePaidDetails()),
+              MaterialPageRoute(builder: (context) => PrePaidDetails(clause)),
             );
     },
         ),
