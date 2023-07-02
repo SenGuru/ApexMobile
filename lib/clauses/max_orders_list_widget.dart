@@ -147,7 +147,7 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
     return Container(
         child: (_clauses.length == 0 && emptyList)
             ? NoDataList(label: 'No Clauses Available')
-            : Column(
+            : Column( 
                 children: [
                   Expanded(
                       child: Container(

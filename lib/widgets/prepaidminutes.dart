@@ -20,19 +20,19 @@ class PrePaidOrderListItems extends StatelessWidget{
     auto=clause.modifiedBy;
     apexReceivedDate=formatDate.format(clause.createdDate).toString();
     transactionQuantity=clause.transactionQuantityInSeconds.toString();
-    appliedQuantity=clause.balanceQuantityInSeconds.toString();
+    appliedQuantity=clause.consumedQuantityInSeconds.toString();
     expiredQuantity=clause.expiredQuantityInSeconds.toString();
     autoExpiration=clause.isAddedTransactionFullyCompleted;
     this.clause=clause;
 
     if (autoExpiration){
       color=Colors.green;
-      auto="Auto Renewal Enabled";
-      width=20;
+      auto="Completed";
+      width=90;
     }
     else{
       color=Colors.red;
-      auto="Auto Expiration";
+      auto="Not Completed";
     }
   }
   Widget build(BuildContext context){
@@ -80,7 +80,7 @@ class PrePaidOrderListItems extends StatelessWidget{
                   Container(width:20),
                   Column(
                     children: [
-                      Text("Applied Qty:", style:TextStyle(color:Colors.black)),
+                      Text("Consumed Qty:", style:TextStyle(color:Colors.black)),
                       Text("$appliedQuantity mins", style:TextStyle(color:Colors.grey))
                     ],
                   ),
