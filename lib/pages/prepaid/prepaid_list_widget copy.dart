@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:pagination_view/pagination_view.dart';
 import 'package:steno/api/apiservice.dart';
-import '../../api/generated/code/swagger.swagger.dart';
-import '../pages/shimmer.dart';
-import 'max_orders_list_item.dart';
-import '../miscellaneousFunctions/nodatalist.dart';
+import 'package:steno/pages/prepaid/prepaid_list_item%20copy.dart';
 
-class ClauseListWidget extends StatefulWidget {
+import '../../api/generated/code/swagger.swagger.dart';
+import '../../widgets/nodatalist.dart';
+import '../../widgets/shimmer.dart';
+class PrePaidClauseListWidget extends StatefulWidget {
   String? keyword;
-  ClauseListWidget({Key? key, this.keyword}) : super(key: key);
+  PrePaidClauseListWidget({Key? key, this.keyword}) : super(key: key);
 
   @override
-  State<ClauseListWidget> createState() => _ClauseListWidgetState();
+  State<PrePaidClauseListWidget> createState() => _PrePaidClauseListWidgetState();
 }
 
-class _ClauseListWidgetState extends State<ClauseListWidget> {
-  List<MaxscribeJobOrderModel> _clauses = [];
+class _PrePaidClauseListWidgetState extends State<PrePaidClauseListWidget> {
+  List<MaxscribePrepaidTransactionModel> _clauses = [];
   var scrollcontroller = ScrollController();
 
   PaginationViewType? paginationViewType;
@@ -28,8 +28,8 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
   bool isLoading = true;
 
   _loadMore() async {
-    if (_hasNextPage == true &&
-        _isLoadMoreRunning == false &&
+      if (_hasNextPage == true &&
+          _isLoadMoreRunning == false &&
         scrollcontroller.position.extentAfter < 300) {
       setState(() {
         _isLoadMoreRunning = true; // Display a progress indicator at the bottom
@@ -38,14 +38,14 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
       try {
         var api = ApiService();
 
-        var seeResult = await api.getMaxscribeJobOrders(
+        var seeResult = await api.getMaxscribePrepaidMinuteTransactions(
             pageNumber: page, keyword: widget.keyword);
-    print("$seeResult");
+    print("seeresult: $seeResult");
 
         /*   if (seeResult.success) {
           final List<ContractModel> fetchedPosts = seeResult.result!.model!;
         } */
-        final List<MaxscribeJobOrderModel> fetchedPosts = seeResult.result!.model!;
+        final List<MaxscribePrepaidTransactionModel> fetchedPosts = seeResult.result!.model!;
             print("in Load More 3");
     print(fetchedPosts);
 
@@ -81,13 +81,13 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
         try{
 
         
-      var r = await api.getMaxscribeJobOrders(keyword: widget.keyword);
+      var r = await api.getMaxscribePrepaidMinuteTransactions(keyword: widget.keyword);
               print("in Do Load 2");
               print(r.success);
       if (r.success) {
         setState(() {
           _clauses = r.result!.model!;
-                  print("in Do Load 3");
+                  print("clause:$_clauses");
                           
 
 
@@ -147,17 +147,19 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
     return Container(
         child: (_clauses.length == 0 && emptyList)
             ? NoDataList(label: 'No Clauses Available')
-            : Column( 
+            : Column(
                 children: [
                   Expanded(
-                      child: Container(
-                    decoration: BoxDecoration(color: Colors.white),
+                      child: SizedBox(
+                        height: 400,
                     child: ListView.builder(
                       itemBuilder: ((context, index) {
                         if (isLoading) {
+                          print("mama mia");
                           return buildClauseShimmer(context);
+                          
                         } else {
-                          return ClauseListItem(
+                          return PrePaidClauseListItem(
                             clause: _clauses[index],
                             flag: flag,
                           );

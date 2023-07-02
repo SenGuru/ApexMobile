@@ -1,14 +1,14 @@
 import 'package:steno/api/apiservice.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
-import 'package:steno/miscellaneousFunctions/customstyles.dart';
-import '../../subpages/approveandrejectbutton.dart';
 import 'package:flutter/material.dart';
+import 'package:steno/widgets/customstyles.dart';
+import '../../widgets/approveandrejectbutton.dart';
+import '../../widgets/customappbar.dart';
+import '../../widgets/customlisttile.dart';
+import '../../widgets/nodatalist.dart';
 import '../../widgets/sectiontextlabel.dart';
-import '../pages/customappbar.dart';
-import '../pages/customlisttile.dart';
-import '../pages/shimmer.dart';
+import '../../widgets/shimmer.dart';
 import 'max_orders_list_item.dart';
-import '../miscellaneousFunctions/nodatalist.dart';
 
 class ClauseDetailScreen extends StatefulWidget {
   final num clauseId;

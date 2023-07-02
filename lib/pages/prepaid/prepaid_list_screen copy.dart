@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:pagination_view/pagination_view.dart';
-import 'package:steno/pages/homepage.dart';
-import 'package:steno/pages/prepaidclause/prepaid_clause_list_widget%20copy.dart';
-import 'package:steno/subpages/prepaidminutesfilter.dart';
-import '../../api/generated/code/swagger.swagger.dart';
+import 'package:steno/pages/home/homepage.dart';
+import 'package:steno/pages/prepaid/prepaid_list_widget%20copy.dart';
+import 'package:steno/pages/prepaid/prepaidminutesfilter.dart';
 
+import '../../api/generated/code/swagger.swagger.dart';
 class PrePaidClauseListScreen extends StatefulWidget {
   @override
   State<PrePaidClauseListScreen> createState() => _PrePaidClauseListScreenState();

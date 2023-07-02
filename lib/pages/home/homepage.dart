@@ -2,32 +2,32 @@ import "package:flutter/material.dart";
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:steno/api/apiservice.dart';
-import 'package:steno/clauses/max_orders_filter_screen.dart';
-import 'package:steno/clauses/max_orders_list_widget.dart' as what;
 import 'package:steno/main.dart';
-import 'package:steno/pages/orderspage.dart';
-import 'package:steno/pages/prepaidpage.dart';
-import '../api/generated/code/swagger.swagger.dart';
-import '../widgets/orderlistitemwidget.dart';
+import 'package:steno/pages/prepaid/prepaidpage.dart';
+import '../../api/generated/code/swagger.swagger.dart';
+import '../../widgets/orderlistitemwidget.dart';
+import '../order/max_orders_filter_screen.dart';
 
+var information;
 
-Future<double?>doStuff() async{
-  var api= ApiService();
-  var seeResult=await api.getTotalSecondsOfMax();
-  double? what;
-  what=seeResult.result!.model;
-  print(what);
-}
+var bob=information;
 
 class HomePage extends StatelessWidget{
   
   String userName="Guru";
   MaxscribePrepaidTransactionModel? clause;
-  
 HomePage(){
-    doStuff();
-    print("information is ");
+    Future<double?>doStuff() async{
+  var api= ApiService();
+  var seeResult=await api.getTotalSecondsOfMax();
+  double? what;
+  information=seeResult.result!.model;
+  return information;
 }
+
+}
+
+
 
 
   Widget build(BuildContext context){
@@ -68,7 +68,7 @@ HomePage(){
                       
                       children: [
                         SizedBox(height:30),
-                        Text("one", textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
+                        Text('inf ', textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
                         Container(height:5),
                         Text("Total Minutes", textScaleFactor: 1.3, style:TextStyle(color:Colors.white, ))
                       ],

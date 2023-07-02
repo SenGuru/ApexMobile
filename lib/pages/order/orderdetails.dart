@@ -1,5 +1,5 @@
 import "package:flutter/material.dart";
-import 'package:steno/subpages/prepaid-details.dart';
+import 'package:steno/pages/prepaid/prepaid-details.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';

@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
-import 'package:steno/pages/prepaidclause/prepaid_clause_detail_screen%20copy.dart';
-import 'package:steno/pages/prepaidpage.dart';
+import 'package:steno/pages/prepaid/prepaid_detail_screen%20copy.dart';
+import 'package:steno/pages/prepaid/prepaidpage.dart';
 import 'package:steno/widgets/orderlistitemwidget.dart';
 import 'package:steno/widgets/prepaidminutes.dart';
-import '../../clauses/max_order_detail_screen.dart';
-import '../datething.dart';
 
 class PrePaidClauseListItem extends StatelessWidget {
   final MaxscribePrepaidTransactionModel clause;
