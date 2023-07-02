@@ -8,7 +8,7 @@ class UsersPage extends StatelessWidget{
       appBar:AppBar(
         backgroundColor: Colors.white,
           automaticallyImplyLeading: false,
-        title:customappbarsocool(pagename: "Users",)
+        title:customappbargeneric(pagename: "Users",)
       ),
       body:Container(
         
@@ -70,7 +70,6 @@ class UserListItemWidget extends StatelessWidget{
       adminw="";
       color=Colors.white;
     }
-
   }
   Widget build(BuildContext context){
     return Row(

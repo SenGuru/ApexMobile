@@ -9,7 +9,7 @@ class PrePaidList extends StatelessWidget{
       appBar:AppBar(
         backgroundColor: Colors.white,
           automaticallyImplyLeading: false,
-        title:customappbarsocool(pagename: "PrePaid Minutes",)
+        title:customappbarfororderspage(pagename: "PrePaid Minutes",)
       ),
       body:Container(
         child: Column(

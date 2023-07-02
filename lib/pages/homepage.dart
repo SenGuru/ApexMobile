@@ -2,12 +2,13 @@ import "package:flutter/material.dart";
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:steno/clauses/max_orders_filter_screen.dart';
+import 'package:steno/clauses/max_orders_list_widget.dart' as what;
 import 'package:steno/main.dart';
 import 'package:steno/pages/orderspage.dart';
 import 'package:steno/pages/prepaidpage.dart';
-
 import '../api/generated/code/swagger.swagger.dart';
 import '../widgets/orderlistitemwidget.dart';
+
 class HomePage extends StatelessWidget{
   String userName="Guru";
   MaxscribePrepaidTransactionModel? clause;
@@ -17,7 +18,7 @@ class HomePage extends StatelessWidget{
       appBar:AppBar(
         backgroundColor: Colors.white,
           automaticallyImplyLeading: false,
-        title:customappbarsocool(pagename: "Hello",)
+        title:customappbargeneric(pagename: "Home",)
       ),
       body:Container(
         child: Column(
@@ -194,9 +195,9 @@ class PrePaidSummaryWidget extends StatelessWidget{
   }
 }
 
-class customappbarsocool extends StatelessWidget{
+class customappbarfororderspage extends StatelessWidget{
   var pagename;
-  customappbarsocool({required String pagename}){
+  customappbarfororderspage({required String pagename}){
     this.pagename=pagename;
   }
   Widget build(BuildContext context){
@@ -209,6 +210,43 @@ class customappbarsocool extends StatelessWidget{
               context,
               MaterialPageRoute(builder: (context) => ClauseFilterScreen()),
             );}, icon:Icon(TablerIcons.adjustments_alt, color:Colors.black)),
+
+                ],
+              );
+  }
+}
+class customappbarforprepaidpage extends StatelessWidget{
+  var pagename;
+  customappbarforprepaidpage({required String pagename}){
+    this.pagename=pagename;
+  }
+  Widget build(BuildContext context){
+    return Row(  
+                children: [
+                  Container(width:15),
+                  CircleAvatar(foregroundImage: NetworkImage("https://avatars.githubusercontent.com/u/1361391?v=4"),),
+                  Container(width:290, child: Center(child: Text(pagename, style:TextStyle(color:Colors.black), textScaleFactor: 1.2,),),),
+                  IconButton(onPressed:(){Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => ClauseFilterScreen()),
+            );}, icon:Icon(TablerIcons.adjustments_alt, color:Colors.black)),
+
+                ],
+              );
+  }
+}
+class customappbargeneric extends StatelessWidget{
+  var pagename;
+  customappbargeneric({required String pagename}){
+    this.pagename=pagename;
+  }
+  Widget build(BuildContext context){
+    return Row(  
+                children: [
+                  Container(width:15),
+                  CircleAvatar(foregroundImage: NetworkImage("https://avatars.githubusercontent.com/u/1361391?v=4"),),
+                  Container(width:290, child: Center(child: Text(pagename, style:TextStyle(color:Colors.black), textScaleFactor: 1.2,),),),
+                  
 
                 ],
               );

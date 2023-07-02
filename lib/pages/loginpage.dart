@@ -18,6 +18,7 @@ class LoginPage extends StatelessWidget{
               context,
               MaterialPageRoute(builder: (context) => AppsAreCool()),
             );
+            
   }
 
 

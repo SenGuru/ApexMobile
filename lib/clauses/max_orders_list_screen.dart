@@ -115,7 +115,7 @@ class _ClauseListScreenState extends State<ClauseListScreen> {
         appBar: AppBar(
           backgroundColor: Colors.white,
           automaticallyImplyLeading: false,
-          title: customappbarsocool(pagename: "Orders",)
+          title: customappbarfororderspage(pagename: "Orders",)
         ),
         body: ClauseListWidget()
          

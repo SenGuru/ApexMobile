@@ -19,7 +19,7 @@ class PrePaidDetails extends StatelessWidget{
                   Container(width:20),
                   CircleAvatar(foregroundImage: NetworkImage("https://avatars.githubusercontent.com/u/1361391?v=4"),),
                   Container(width:60),
-                  Text("Pre-Paid Details", textScaleFactor: 2,),
+                  Text("Pre-Paid e", textScaleFactor: 2,),
                    Container(width:50),
                    
                 ],
@@ -30,15 +30,34 @@ class PrePaidDetails extends StatelessWidget{
               height:700,
               child:  ListView(
                 children: [
-              OrderDetailDataWidget("PKC", "WQ05-HLYS-7M"),
-              OrderDetailDataWidget("Created Date", "06/01/2023",),
-              OrderDetailDataWidget("Transaction Type", "Auto Expiration"),
-              OrderDetailDataWidget("Transaction Quantity", "-448:51 mins"),
-              OrderDetailDataWidget("Applied Quantity", "N/A"),
-              OrderDetailDataWidget("Expired Quantity", "N/A"),
-              OrderDetailDataWidget("Balance Quantity", "N/A"),
-              OrderDetailDataWidget("Total Minutes", "55:30 mins"),
-              OrderDetailDataWidget("Completed On", "06/10/2023, 02:21 PM"),
+                  OrderDetailDataWidget("Transaction ID", clause!.maxscribePrepaidTransactionId.toString(),),
+                  OrderDetailDataWidget("Transaction Guid", clause!.maxscribePrepaidTransactionGuid,),
+                  OrderDetailDataWidget("Transaction Type ID", clause!.maxscribePrepaidTransactionId.toString(),),
+                  OrderDetailDataWidget("Detail ID", clause!.maxscribePrepaidDetailId.toString(),),
+                  OrderDetailDataWidget("Transaction Date", clause!.transactionDateTime.toString(),),
+                  OrderDetailDataWidget("Transaction Quantity", clause!.transactionQuantityInSeconds.toString(),),
+                  OrderDetailDataWidget("Consumed Quantity", clause!.consumedQuantityInSeconds.toString(),),
+                  OrderDetailDataWidget("Balance Quantity", clause!.balanceQuantityInSeconds.toString(),),
+                  OrderDetailDataWidget("Expired Quantity", clause!.expiredQuantityInSeconds.toString(),),
+                  OrderDetailDataWidget("TransactionFullyCompleted", clause!.isAddedTransactionFullyCompleted.toString(),),
+                  OrderDetailDataWidget("Transaction Fully Completed Date", clause!.transactionFullyCompletedDateTime.toString(),),
+                  OrderDetailDataWidget("Notes", clause!.notes.toString(),),
+                  OrderDetailDataWidget("Created Date", clause!.createdDate.toString(),),
+                  OrderDetailDataWidget("Created By", clause!.createdBy),
+                  OrderDetailDataWidget("Modified Date", clause!.modifiedDate.toString(),),
+                  OrderDetailDataWidget("Modified By", clause!.modifiedBy,),
+                  OrderDetailDataWidget("PKC", clause!.pkc.toString(),),
+                  OrderDetailDataWidget("Transaction Type Name", clause!.maxscribePrepaidTransactionTypeName.toString(),),
+                  OrderDetailDataWidget("Notification Email", clause!.maxscribePrepaidDetailsCustomerNotificationEmail.toString(),),
+
+
+
+
+
+
+
+
+                  
                 ],
               ),
              ),
@@ -66,12 +85,12 @@ class PrePaidDetails extends StatelessWidget{
 
 
 class OrderDetailDataWidget extends StatelessWidget{
-  String title="";
-  String information="";
+  String? title;
+  String? information;
   double? widthforBox=300;
   Color color=Colors.white;
   Color textcolor= Color.fromARGB(255, 113, 113, 113);
-  OrderDetailDataWidget(String title, String information){
+  OrderDetailDataWidget(String? title, String? information){
     if(title=="Transaction Type" && information=="Auto Expiration"){
       color=Colors.red;
       textcolor=Colors.white;
