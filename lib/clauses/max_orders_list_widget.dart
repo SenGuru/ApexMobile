@@ -4,7 +4,7 @@ import 'package:steno/api/apiservice.dart';
 import '../../api/generated/code/swagger.swagger.dart';
 import '../pages/shimmer.dart';
 import 'max_orders_list_item.dart';
-import 'nodatalist.dart';
+import '../miscellaneousFunctions/nodatalist.dart';
 
 class ClauseListWidget extends StatefulWidget {
   String? keyword;

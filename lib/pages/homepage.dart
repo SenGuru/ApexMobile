@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'package:steno/api/apiservice.dart';
 import 'package:steno/clauses/max_orders_filter_screen.dart';
 import 'package:steno/clauses/max_orders_list_widget.dart' as what;
 import 'package:steno/main.dart';
@@ -9,9 +10,25 @@ import 'package:steno/pages/prepaidpage.dart';
 import '../api/generated/code/swagger.swagger.dart';
 import '../widgets/orderlistitemwidget.dart';
 
+
+Future<double?>doStuff() async{
+  var api= ApiService();
+  var seeResult=await api.getTotalSecondsOfMax();
+  double? what;
+  what=seeResult.result!.model;
+  print(what);
+}
+
 class HomePage extends StatelessWidget{
+  
   String userName="Guru";
   MaxscribePrepaidTransactionModel? clause;
+  
+HomePage(){
+    doStuff();
+    print("information is ");
+}
+
 
   Widget build(BuildContext context){
     return Scaffold(
@@ -51,7 +68,7 @@ class HomePage extends StatelessWidget{
                       
                       children: [
                         SizedBox(height:30),
-                        Text("7260.0", textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
+                        Text("one", textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
                         Container(height:5),
                         Text("Total Minutes", textScaleFactor: 1.3, style:TextStyle(color:Colors.white, ))
                       ],

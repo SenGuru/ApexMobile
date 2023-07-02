@@ -1,9 +1,9 @@
 import 'package:steno/api/apiservice.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
-import 'package:steno/clauses/customstyles.dart';
+import 'package:steno/miscellaneousFunctions/customstyles.dart';
 import 'package:steno/pages/prepaidclause/prepaid_clause_list_item%20copy.dart';
 import '../../clauses/max_orders_list_item.dart';
-import '../../clauses/nodatalist.dart';
+import '../../miscellaneousFunctions/nodatalist.dart';
 import '../../subpages/approveandrejectbutton.dart';
 import 'package:flutter/material.dart';
 import '../../widgets/sectiontextlabel.dart';

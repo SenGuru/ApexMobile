@@ -1,6 +1,6 @@
 import 'package:steno/api/apiservice.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
-import 'package:steno/clauses/customstyles.dart';
+import 'package:steno/miscellaneousFunctions/customstyles.dart';
 import '../../subpages/approveandrejectbutton.dart';
 import 'package:flutter/material.dart';
 import '../../widgets/sectiontextlabel.dart';
@@ -8,7 +8,7 @@ import '../pages/customappbar.dart';
 import '../pages/customlisttile.dart';
 import '../pages/shimmer.dart';
 import 'max_orders_list_item.dart';
-import 'nodatalist.dart';
+import '../miscellaneousFunctions/nodatalist.dart';
 
 class ClauseDetailScreen extends StatefulWidget {
   final num clauseId;

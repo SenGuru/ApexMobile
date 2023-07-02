@@ -105,4 +105,26 @@ Future<ResultModel<MaxscribeJobOrderModelReturnModel>> getMaxscribeJobOrderX(
       return ResultModel.ok<MaxscribePrepaidTransactionModelReturnListModel>(result.body!);
     }
   }
+
+
+Future<ResultModel<DoubleReturnModel>> getTotalSecondsOfMax()
+async {
+    var result =
+        await api.apiV1CaptureGettotalsecondsofmaxscribejobordersGet();
+
+    if (!result.isSuccessful || result.body == null) {
+      return ResultModel.error<DoubleReturnModel>(
+          'Unable to get the Clause');
+    } else {
+      if (!result.body!.isSuccess!)
+        return ResultModel.error<DoubleReturnModel>(
+            result.body!.errorHolder!.friendlyMessage!);
+      return ResultModel.ok<DoubleReturnModel>(result.body!);
+    }
+  }
+
+
 }
+
+
+

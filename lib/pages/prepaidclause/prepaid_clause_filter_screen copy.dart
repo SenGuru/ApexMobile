@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:toggle_switch/toggle_switch.dart';
-import '../../clauses/filtersearchdropdown.dart';
-import '../../clauses/selectservice.dart';
+import '../../miscellaneousFunctions/filtersearchdropdown.dart';
+import '../../miscellaneousFunctions/selectservice.dart';
 import '../../subpages/customelevatedbutton.dart';
 import '../../subpages/filterscreensearchbar.dart';
 import '../../widgets/rel.dart';

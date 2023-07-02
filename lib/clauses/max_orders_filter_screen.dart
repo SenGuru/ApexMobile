@@ -5,7 +5,7 @@ import '../../subpages/filterscreensearchbar.dart';
 import '../../widgets/rel.dart';
 import '../../widgets/sectiontextlabel.dart';
 import '../pages/prepaidclause/selectservice.dart';
-import 'filtersearchdropdown.dart';
+import '../miscellaneousFunctions/filtersearchdropdown.dart';
 
 class ClauseFilterScreen extends StatelessWidget {
   // static const route = ''

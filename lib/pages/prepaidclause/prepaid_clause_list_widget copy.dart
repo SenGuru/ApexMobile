@@ -5,7 +5,7 @@ import 'package:steno/pages/prepaidclause/prepaid_clause_list_item%20copy.dart';
 import '../../api/generated/code/swagger.swagger.dart';
 
 import '../../clauses/max_orders_list_item.dart';
-import '../../clauses/nodatalist.dart';
+import '../../miscellaneousFunctions/nodatalist.dart';
 import '../shimmer.dart';
 
 class PrePaidClauseListWidget extends StatefulWidget {
