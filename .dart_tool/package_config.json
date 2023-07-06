@@ -242,6 +242,24 @@
       "languageVersion": "2.19"
     },
     {
+      "name": "google_identity_services_web",
+      "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/google_identity_services_web-0.2.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.17"
+    },
+    {
+      "name": "google_sign_in_platform_interface",
+      "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/google_sign_in_platform_interface-2.4.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.18"
+    },
+    {
+      "name": "google_sign_in_web",
+      "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/google_sign_in_web-0.12.0+2",
+      "packageUri": "lib/",
+      "languageVersion": "2.18"
+    },
+    {
       "name": "graphs",
       "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/graphs-2.3.1",
       "packageUri": "lib/",
@@ -420,6 +438,12 @@
       "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/pubspec_parse-1.2.3",
       "packageUri": "lib/",
       "languageVersion": "2.18"
+    },
+    {
+      "name": "quiver",
+      "rootUri": "file:///Users/senthilguru/.pub-cache/hosted/pub.dev/quiver-3.2.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.17"
     },
     {
       "name": "recase",
@@ -632,7 +656,7 @@
       "languageVersion": "3.0"
     }
   ],
-  "generated": "2023-06-24T06:54:05.145190Z",
+  "generated": "2023-07-04T05:24:02.270108Z",
   "generator": "pub",
   "generatorVersion": "3.0.5"
 }

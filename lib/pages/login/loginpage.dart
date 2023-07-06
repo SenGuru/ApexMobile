@@ -13,11 +13,14 @@ class LoginPage extends StatelessWidget{
   Future onLoginButtonClick (BuildContext context) async{
   var sw = ApiService();
   var r = await sw.doLogin(email: "skumaresan@stenograph.com", password: "Senguru123");
+  
  if (r.success){
+  var e=r.result!.model;
     Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => AppsAreCool()),
             );
+    print("userid: $e`");
             
   }
 

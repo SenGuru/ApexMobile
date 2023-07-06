@@ -45,7 +45,8 @@ dependencies:
   shimmer: ^2.0.0
   pagination_view: ^2.0.0
   rflutter_alert: ^2.0.4
-
+  google_sign_in_web: ^0.12.0+2
+  
 
 dev_dependencies:
   flutter_test:

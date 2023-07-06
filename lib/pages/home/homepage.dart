@@ -13,18 +13,21 @@ var information;
 var bob=information;
 
 class HomePage extends StatelessWidget{
-  
+   double? placeholder;
+  Future doStuff() async{
+  var api= await ApiService();
+  var seeResult=await api.getTotalSecondsOfMax();
+  information=await seeResult.result!.model;
+  placeholder=await information;
+  print(placeholder);
+
+}
   String userName="Guru";
   MaxscribePrepaidTransactionModel? clause;
+ 
 HomePage(){
-    Future<double?>doStuff() async{
-  var api= ApiService();
-  var seeResult=await api.getTotalSecondsOfMax();
-  double? what;
-  information=seeResult.result!.model;
-  return information;
-}
 
+print("placeholder: $placeholder");
 }
 
 
@@ -68,7 +71,7 @@ HomePage(){
                       
                       children: [
                         SizedBox(height:30),
-                        Text('inf ', textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
+                        Text('$placeholder', textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
                         Container(height:5),
                         Text("Total Minutes", textScaleFactor: 1.3, style:TextStyle(color:Colors.white, ))
                       ],
