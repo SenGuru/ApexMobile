@@ -14,6 +14,7 @@ class PrePaidClauseListWidget extends StatefulWidget {
   State<PrePaidClauseListWidget> createState() => _PrePaidClauseListWidgetState();
 }
 
+
 class _PrePaidClauseListWidgetState extends State<PrePaidClauseListWidget> {
   List<MaxscribePrepaidTransactionModel> _clauses = [];
   var scrollcontroller = ScrollController();

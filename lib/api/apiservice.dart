@@ -106,6 +106,50 @@ Future<ResultModel<MaxscribeJobOrderModelReturnModel>> getMaxscribeJobOrderX(
     }
   }
 
+Future<ResultModel<UserModelReturnListModel?>>  getUserInformation(
+      {int pageSize = 25,
+      int pageNumber = 0,
+      String sortBy = 'createdDate',
+      bool sortAscending = false,
+      String? keyword}) async {
+    var result = await api.apiV1PartnerGetusersforcurrentpartnerGet(
+        pageSize: pageSize,
+        page: pageNumber,
+        sortBy: sortBy,
+        sortAscending: sortAscending,
+        keyword: keyword);
+        var wha=result.isSuccessful;
+    if (!result.isSuccessful || result.body == null) {
+      return ResultModel.error<UserModelReturnListModel>(
+          'Unable to get Clauses');
+    } else {
+      if (!result.body!.isSuccess!)
+        return ResultModel.error<UserModelReturnListModel>(
+            result.body!.errorHolder!.friendlyMessage!);
+      return ResultModel.ok<UserModelReturnListModel?>(result.body);
+    }
+  }
+
+Future<ResultModel<MaxscribePrepaidDetailModelReturnModel?>>  getUserPrePaidInfo(
+      {int pageSize = 25,
+      int pageNumber = 0,
+      String sortBy = 'createdDate',
+      bool sortAscending = false,
+      String? keyword}) async {
+    var result = await api.apiV1CaptureGetmaxscribeprepaiddetailforcurrentuserGet();
+        var wha=result.isSuccessful;
+    if (!result.isSuccessful || result.body == null) {
+      return ResultModel.error<MaxscribePrepaidDetailModelReturnModel>(
+          'Unable to get Clauses');
+    } else {
+      if (!result.body!.isSuccess!)
+        return ResultModel.error<MaxscribePrepaidDetailModelReturnModel>(
+            result.body!.errorHolder!.friendlyMessage!);
+      return ResultModel.ok<MaxscribePrepaidDetailModelReturnModel?>(result.body);
+    }
+  }
+
+
 
 Future<ResultModel<DoubleReturnModel>> getTotalSecondsOfMax()
 async {

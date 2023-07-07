@@ -13,8 +13,8 @@ class OrdersListItemWidget extends StatelessWidget{
   var customerPKC;
   var prepaidMinutes;
   var formatDate=new DateFormat("MM/dd/yy");
-  OrdersListItemWidget(MaxscribeJobOrderModel clause){
-    jobName=clause.maxscribeJobName;
+  OrdersListItemWidget(MaxscribeJobOrderModel? clause){
+    jobName=clause!.maxscribeJobName;
     servicename=clause.maxscribeJobServiceName;
     productname=clause.maxscribeJobSourceTypeName;
     apexReceivedDate=clause.orderCreatedDateTime;

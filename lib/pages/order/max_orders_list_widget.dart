@@ -142,6 +142,7 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
     super.dispose();
   }
 
+
   @override
   Widget build(BuildContext context) {
     return Container(
