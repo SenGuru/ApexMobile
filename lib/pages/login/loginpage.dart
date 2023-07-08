@@ -5,7 +5,6 @@ import "package:steno/api/generated/code/swagger.swagger.dart";
 import "package:steno/main.dart";
 import 'package:steno/pages/home/homepage.dart';
 import "package:http/http.dart" as http;
-import 'package:steno/pages/order/orderdetails.dart';
 import "package:steno/widgets/what.dart";
 class LoginPage extends StatelessWidget{
     final usernameController = TextEditingController(text: 'skumaresan@stenograph.com');

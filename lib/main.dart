@@ -9,6 +9,7 @@ import 'package:steno/pages/order/orderdetails.dart';
 import 'package:steno/pages/order/orderfilters.dart';
 import 'package:steno/pages/prepaid/prepaid-details.dart';
 import 'package:steno/pages/prepaid/prepaidpage.dart';
+import 'package:steno/pages/users/max_orders_list_screen.dart';
 import 'package:steno/pages/users/userspage.dart';
 import 'package:steno/test.dart';
 import "package:http/http.dart" as http;
@@ -23,7 +24,7 @@ class ApiClient extends Swagger
 
 
 void main() => runApp(MaterialApp(home:LoginPage()));
-List mainScreens=[HomePage(), ClauseListScreen(), PrePaidClauseListScreen(), UsersPage()];
+List mainScreens=[HomePage(), ClauseListScreen(), PrePaidClauseListScreen(), UserListScreen()];
 class AppsAreCool extends StatefulWidget{
   @override
   State<StatefulWidget> createState() =>AppsAreCoolState();

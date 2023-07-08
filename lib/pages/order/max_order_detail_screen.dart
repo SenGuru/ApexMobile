@@ -12,7 +12,7 @@ import 'max_orders_list_item.dart';
 
 class ClauseDetailScreen extends StatefulWidget {
   final num clauseId;
-  const ClauseDetailScreen({required num this.clauseId, Key? key})
+  ClauseDetailScreen({required num this.clauseId, Key? key})
       : super(key: key);
 
   @override

@@ -1,6 +1,8 @@
 import "package:flutter/material.dart";
 import 'package:steno/api/apiservice.dart';
 import 'package:steno/pages/home/homepage.dart';
+
+import '../../api/generated/code/swagger.swagger.dart';
 class UsersPage extends StatelessWidget{
   String UserListItemWidgetName="Guru";
  
@@ -23,29 +25,7 @@ UsersPage(){
                 child: ListView(
                   padding:EdgeInsets.zero,
                   children: [
-              Container(height:20),
-              UserListItemWidget("James Rock", "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?cs=srgb&dl=pexels-simon-robben-614810.jpg&fm=jpg", true), 
-              Container(height:20),
-              Container(width:400, height:1, color:const Color.fromARGB(255, 222, 222, 222)),
-              Container(height:20),
-              UserListItemWidget("Sam Garder", "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?cs=srgb&dl=pexels-simon-robben-614810.jpg&fm=jpg", false), 
-              Container(height:20),
-              Container(width:400, height:1, color:const Color.fromARGB(255, 222, 222, 222)),
-              Container(height:20),
-              UserListItemWidget("Sam Smith", "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?cs=srgb&dl=pexels-simon-robben-614810.jpg&fm=jpg", false), 
-              Container(height:20),
-              Container(width:400, height:1, color:const Color.fromARGB(255, 222, 222, 222)),
-              Container(height:20),
-              UserListItemWidget("Jack Samson", "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?cs=srgb&dl=pexels-simon-robben-614810.jpg&fm=jpg", true), 
-              Container(height:20),
-              Container(width:400, height:1, color:const Color.fromARGB(255, 222, 222, 222)),
-              Container(height:20),
-              UserListItemWidget("Larry Wilson", "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?cs=srgb&dl=pexels-simon-robben-614810.jpg&fm=jpg", false), 
-              Container(height:20),
-              Container(width:400, height:1, color:const Color.fromARGB(255, 222, 222, 222)),
-              Container(height:20),
-              UserListItemWidget("Jeremy Fletcher", "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?cs=srgb&dl=pexels-simon-robben-614810.jpg&fm=jpg", true ), 
-              
+            
                   ],
                 ),
               )
@@ -64,33 +44,45 @@ UsersPage(){
 
 class UserListItemWidget extends StatelessWidget{
   String name="";
-  String pfp="";
+  var pfp;
   Color color= Colors.purple;
-  String adminw="Admin";
-  UserListItemWidget(String name, String pfp, bool admin){
-    this.name=name;
-    this.pfp=pfp;
-    if (!admin){
+  var adminw;
+  UserListItemWidget(UserModel clause){
+    this.name=clause.firstName[0].toUpperCase()+clause.firstName.substring(1)+" "+clause.lastName[0].toUpperCase()+clause.lastName.substring(1);
+    pfp=clause.profilePhotoFilePath;
+    print("PFP IS: $pfp");
+    this.adminw=clause.isCatalystUser;
+    if (true){
       adminw="";
       color=Colors.white;
     }
+
+
+      
   }
   Widget build(BuildContext context){
-    return Row(
+    return Column(
+      children: [
+        Container(height: 20,),
+        Row(
                 children: [
                   Container(width:20),
-                  CircleAvatar(foregroundImage: NetworkImage("$pfp"),),
+                  CircleAvatar(),
                   Container(width:5),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("$name"),
+                      Text("$pfp"),
                       Container(height:1),
                       Container(padding: EdgeInsets.all(3), child:Text("$adminw"), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.circular(20)))
                       
                     ],
                   )
                 ],
-              );
+              ),
+              Container(height:20),
+              Container(width:400, height:1, color:const Color.fromARGB(255, 222, 222, 222)),
+      ],
+    );
   }
 }

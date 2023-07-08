@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
-import 'package:steno/pages/order/orderdetails.dart';
+
+import '../pages/order/orderdetails.dart';
+
 
 class OrdersListItemWidget extends StatelessWidget{
   num order=5;

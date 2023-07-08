@@ -4,15 +4,26 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/apiservice.dart';
 import 'package:steno/main.dart';
-import 'package:steno/pages/order/max_orders_list_widget.dart';
 import 'package:steno/pages/prepaid/prepaidpage.dart';
 import '../../api/generated/code/swagger.swagger.dart';
 import '../../widgets/orderlistitemwidget.dart';
 import '../order/max_orders_filter_screen.dart';
 List <MaxscribeJobOrderModel> _clauses=[];
-MaxscribeJobOrderModel? clause1;
-MaxscribeJobOrderModel? clause2;
-var formatDate=new DateFormat("MM/dd/yy,").add_jm();
+var clause1;
+var clause2;
+var formatDate;
+var orders;
+var bob=information;
+var placeholder;
+double? information;
+var email;
+var pkc;
+var availablepre;
+var availablepr;
+var autoRenewalQuantity;
+var lastrenewal;
+var autorenewalenabled;
+var nthing;
 Future<void> doLoad() async {
     // showProgress();
     var api = ApiService();
@@ -24,38 +35,34 @@ Future<void> doLoad() async {
           _clauses = r.result!.model!;
           clause1=_clauses[0];
           clause2=_clauses[1];
+          orders=_clauses.length;
+
                            
       } 
     
   }
-
-var bob=information;
-double? placeholder;
-var information;
-var email;
-var availablepre;
-var availablepr;
-var autoRenewalQuantity;
-var pkc;
-var lastrenewal;
 Future thing() async{
   var api= await ApiService();
   var userprepaid=await api.getUserPrePaidInfo();
   var userprepaidinfo=await userprepaid.result?.model;
+  formatDate=DateFormat("MM/dd/yy,").add_jm();
   email=userprepaidinfo?.customerNotificationEmail;
   availablepre=null;
-  availablepr=userprepaidinfo?.totalAvailableQuantityInSeconds;
-  autoRenewalQuantity=userprepaidinfo?.autoRenewalQuantityInSeconds;
-  pkc=userprepaidinfo?.pkc;
-  lastrenewal=userprepaidinfo?.lastRenewalDate;
-  print("THE USER PREPAID INFO IS SO COOL $availablepr");
+  availablepr=(userprepaidinfo!.totalAvailableQuantityInSeconds/60).toStringAsFixed(2);
+  autoRenewalQuantity= (userprepaidinfo.autoRenewalQuantityInSeconds/60).toStringAsFixed(2);
+  pkc=userprepaidinfo.pkc;
+  var e= userprepaidinfo.lastRenewalDate;
+  lastrenewal=await formatDate?.format(e);
+  autorenewalenabled=userprepaidinfo?.isAutoRenewalEnabled;
+  print("THE USER PREPAID INFO IS SO COOL $pkc");
 }
  Future doStuff() async{
   var api= await ApiService();
   var seeResult=await api.getTotalSecondsOfMax();
-  information= seeResult.result!.model;
-  placeholder=await information;
-  print("placeholder is at runtime $placeholder");
+  nthing= seeResult.result?.model;
+  information=nthing/60;
+  placeholder=information!.toStringAsFixed(2);
+  print(placeholder);
 }
 var api=ApiService();
 class HomePage extends StatelessWidget{
@@ -76,10 +83,17 @@ print("placeholder: $placeholder");
   Widget build(BuildContext context){
     ();
     return Scaffold(
+      drawer: Drawer(
+        child: ListView(
+          children: [
+            Text("Hello")
+          ],
+        ),
+      ),
       appBar:AppBar(
         backgroundColor: Colors.white,
           automaticallyImplyLeading: false,
-        title:customappbargeneric(pagename: "Home",)
+        title:Text("Home", style:TextStyle(color:Colors.black))
       ),
       body:Container(
         child: Column(
@@ -102,7 +116,7 @@ print("placeholder: $placeholder");
                     Column(
                       children: [
                         SizedBox(height:30),
-                        Text("525", textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
+                        Text("$orders", textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
                         SizedBox(height:5),
                         Text("Orders", textScaleFactor: 1.3, style:TextStyle(color:Colors.white))
                       ],
@@ -112,7 +126,7 @@ print("placeholder: $placeholder");
                       
                       children: [
                         SizedBox(height:30),
-                        Text(placeholder.toString(), textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
+                        Text(placeholder, textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
                         Container(height:5),
                         Text("Total Minutes", textScaleFactor: 1.3, style:TextStyle(color:Colors.white, ))
                       ],
@@ -171,15 +185,14 @@ class PrePaidSummaryWidget extends StatelessWidget{
   bool autoExpiration=true;
   Color? color;
   String? auto;
-  String? pkc;
   PrePaidSummaryWidget(){
-    if (autoExpiration){
+    if (autorenewalenabled){
       color=Colors.green;
       auto="Auto Renewal Enabled";
     }
     else{
       color=Colors.red;
-      auto="Auto Expiration";
+      auto="Auto Expiration Disabled";
     }
   }
 
@@ -200,19 +213,21 @@ class PrePaidSummaryWidget extends StatelessWidget{
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Container(width:225),
-                   Container(child:Text("$auto", style:TextStyle(color:Colors.white), textScaleFactor: 1, ), padding:EdgeInsets.all(4), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.only(topRight: Radius.circular(20))),)
+              Container(
+                width:380,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Container(child:Text("$auto", style:TextStyle(color:Colors.white), textScaleFactor: 1, ), padding:EdgeInsets.all(4), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.only(topRight: Radius.circular(20))),)
      
-                ],
+                  ],
+                ),
               ),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Text("PKC# $pkc", textScaleFactor: 1.6,style:TextStyle(color:Colors.white, fontWeight:FontWeight.w800)),
+                  Text(pkc==null?"PKC# NOT AVAILABLE":"PKC#: $pkc", textScaleFactor: 1.6,style:TextStyle(color:Colors.white, fontWeight:FontWeight.w800)),
                   SizedBox(width:30), 
                  
            ],
