@@ -48,15 +48,10 @@ class UserListItemWidget extends StatelessWidget{
   Color color= Colors.purple;
   var adminw;
   UserListItemWidget(UserModel clause){
-    this.name=clause.firstName[0].toUpperCase()+clause.firstName.substring(1)+" "+clause.lastName[0].toUpperCase()+clause.lastName.substring(1);
+    name=clause.firstName[0].toUpperCase()+clause.firstName.substring(1)+" "+clause.lastName[0].toUpperCase()+clause.lastName.substring(1);
     pfp=clause.profilePhotoFilePath;
-    print("PFP IS: $pfp");
-    this.adminw=clause.isCatalystUser;
-    if (true){
-      adminw="";
-      color=Colors.white;
-    }
-
+    print("PFP IS: $adminw");
+    adminw=clause.userTypeName;
 
       
   }
@@ -72,9 +67,9 @@ class UserListItemWidget extends StatelessWidget{
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("$pfp"),
-                      Container(height:1),
-                      Container(padding: EdgeInsets.all(3), child:Text("$adminw"), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.circular(20)))
+                      Text("$name"),
+                      Container(height:0),
+                      Container(padding: EdgeInsets.all(3), child:Text("$adminw", style: TextStyle(color: Colors.white),), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.circular(20)))
                       
                     ],
                   )

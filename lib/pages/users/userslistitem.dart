@@ -24,15 +24,7 @@ class UserListItem extends StatelessWidget {
                     ClauseDetailScreen(clauseId: clause.tenantClauseId)),
           );
         }); */
-          flag!
-              ? null
-              : Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) =>
-                          PrePaidClauseDetailScreen(clauseId:clause.userId,)),
-                );
-        });
+         });
   }
 
   UserItemWidget(BuildContext context) {

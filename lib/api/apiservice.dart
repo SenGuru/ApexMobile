@@ -148,13 +148,13 @@ Future<ResultModel<MaxscribePrepaidDetailModelReturnModel?>>  getUserPrePaidInfo
       return ResultModel.ok<MaxscribePrepaidDetailModelReturnModel?>(result.body);
     }
   }
-
+var yearago=DateTime.now().subtract(Duration(days: 365));
 
 
 Future<ResultModel<DoubleReturnModel>> getTotalSecondsOfMax()
 async {
     var result =
-        await api.apiV1CaptureGettotalsecondsofmaxscribejobordersGet();
+        await api.apiV1CaptureGettotalsecondsofmaxscribejobordersGet(startDate: yearago.toString(), endDate: DateTime.now().toString());
 
     if (!result.isSuccessful || result.body == null) {
       return ResultModel.error<DoubleReturnModel>(

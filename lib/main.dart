@@ -22,6 +22,14 @@ class ApiClient extends Swagger
 }
 
 
+class AppThemeData {
+  ThemeData lightthemedata(){
+    return ThemeData().copyWith(
+      textTheme: TextTheme(
+      )
+    );
+  }
+}
 
 void main() => runApp(MaterialApp(home:LoginPage()));
 List mainScreens=[HomePage(), ClauseListScreen(), PrePaidClauseListScreen(), UserListScreen()];

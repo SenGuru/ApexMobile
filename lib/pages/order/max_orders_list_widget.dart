@@ -152,7 +152,7 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
                 children: [
                   Expanded(
                       child: Container(
-                    decoration: BoxDecoration(color: Colors.white),
+                    decoration: BoxDecoration(color: Color.fromRGBO(229, 229, 229, 0.2)),
                     child: ListView.builder(
                       itemBuilder: ((context, index) {
                         if (isLoading) {

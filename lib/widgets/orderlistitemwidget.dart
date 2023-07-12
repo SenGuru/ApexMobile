@@ -8,7 +8,7 @@ import '../pages/order/orderdetails.dart';
 class OrdersListItemWidget extends StatelessWidget{
   num order=5;
   var clause;
-  var jobName;
+  var jobName=null;
   var servicename;
   var productname;
   var apexReceivedDate;
@@ -16,12 +16,12 @@ class OrdersListItemWidget extends StatelessWidget{
   var prepaidMinutes;
   var formatDate=new DateFormat("MM/dd/yy");
   OrdersListItemWidget(MaxscribeJobOrderModel? clause){
-    jobName=clause!.maxscribeJobName;
-    servicename=clause.maxscribeJobServiceName;
-    productname=clause.maxscribeJobSourceTypeName;
-    apexReceivedDate=clause.orderCreatedDateTime;
-    prepaidMinutes=clause.prepaidMinutes;
-    customerPKC=clause.customerPkc;
+    jobName=clause?.maxscribeJobName;
+    servicename=clause?.maxscribeJobServiceName;
+    productname=clause?.maxscribeJobSourceTypeName;
+    apexReceivedDate=clause?.orderCreatedDateTime;
+    prepaidMinutes=clause?.prepaidMinutes;
+    customerPKC=clause?.customerPkc;
     this.clause=clause;
     
   }
@@ -73,7 +73,7 @@ class OrdersListItemWidget extends StatelessWidget{
                   
                   Container(width:0),
                   Container(
-                padding:EdgeInsets.all(4),
+                padding:EdgeInsets.all(5),
                 decoration: BoxDecoration(
                   color:Color.fromARGB(255, 0, 59, 118), 
                   borderRadius: BorderRadius.circular(12)

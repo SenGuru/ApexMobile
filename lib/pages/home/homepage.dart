@@ -8,13 +8,13 @@ import 'package:steno/pages/prepaid/prepaidpage.dart';
 import '../../api/generated/code/swagger.swagger.dart';
 import '../../widgets/orderlistitemwidget.dart';
 import '../order/max_orders_filter_screen.dart';
-List <MaxscribeJobOrderModel> _clauses=[];
+dynamic clauses=[];
 var clause1;
 var clause2;
 var formatDate;
 var orders;
 var bob=information;
-var placeholder;
+var placeholder="Loading...";
 double? information;
 var email;
 var pkc;
@@ -22,9 +22,9 @@ var availablepre;
 var availablepr;
 var autoRenewalQuantity;
 var lastrenewal;
-var autorenewalenabled;
+dynamic autorenewalenabled=false;
 var nthing;
-Future<void> doLoad() async {
+Future<void> doyummy() async {
     // showProgress();
     var api = ApiService();
 
@@ -32,10 +32,10 @@ Future<void> doLoad() async {
       var r = await api.getMaxscribeJobOrders();
               print(r.success);
       if (r.success) {
-          _clauses = r.result!.model!;
-          clause1=_clauses[0];
-          clause2=_clauses[1];
-          orders=_clauses.length;
+          clauses = r.result!.model!;  
+          clause1=clauses[0];
+          clause2=clauses[1];
+          orders=r.result!.totalRecords;
 
                            
       } 
@@ -71,7 +71,7 @@ HomePage(){
 
  doStuff();
  thing();
- doLoad();
+ doyummy();
   
 print("placeholder: $placeholder");
 }

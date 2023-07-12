@@ -11,10 +11,10 @@ class PrePaidOrderListItems extends StatelessWidget{
   String transactionQuantity=""; 
   String appliedQuantity="";
   String expiredQuantity="";
-  Color color=Colors.red;
+  Color color=Color.fromRGBO(9, 178, 137, 1);
   double width=70;
   MaxscribePrepaidTransactionModel? clause;
-  var formatDate=new DateFormat("MM/dd/yy,").add_jm();
+  var formatDate=new DateFormat("MM/dd/yy |").add_jm();
   PrePaidOrderListItems(MaxscribePrepaidTransactionModel clause){
     customerPKC=clause.pkc;
     auto=clause.modifiedBy;
@@ -26,12 +26,10 @@ class PrePaidOrderListItems extends StatelessWidget{
     this.clause=clause;
 
     if (autoExpiration){
-      color=Colors.green;
       auto="Completed";
       width=90;
     }
     else{
-      color=Colors.red;
       auto="Not Completed";
     }
   }
@@ -39,7 +37,7 @@ class PrePaidOrderListItems extends StatelessWidget{
     return Column(
       children: [
         SizedBox(
-          height:140,
+          height:160,
           width:400,
           child: ElevatedButton(
             style:ElevatedButton.styleFrom(
@@ -62,13 +60,13 @@ class PrePaidOrderListItems extends StatelessWidget{
                 children: [
                   Text("PKC#$customerPKC", textScaleFactor: 1.3, style:TextStyle(color:Colors.black)),
                   Container(width:width), 
-                  Container(child:Text("$auto", style:TextStyle(color:Colors.white), ), padding:EdgeInsets.all(3), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.circular(20) ))
+                  Container(child:Text("$auto", style:TextStyle(color:Colors.white), ), padding:EdgeInsets.all(5), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.circular(20) ))
      
            ],
               ),
               Container(height:2),
-              Text("$apexReceivedDate", textScaleFactor: 1.25, style:TextStyle(color:Colors.red)),
-              Container(height:5),
+              Text("$apexReceivedDate", textScaleFactor: 1.25, style:TextStyle(color:Colors.grey)),
+              Container(height:10),
               Row(
                 children: [
                   Column(
