@@ -1,12 +1,12 @@
 import 'package:steno/api/apiservice.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
 import 'package:flutter/material.dart';
-import 'package:steno/widgets/customstyles.dart';
-import '../../widgets/approveandrejectbutton.dart';
-import '../../widgets/customappbar.dart';
-import '../../widgets/customlisttile.dart';
-import '../../widgets/nodatalist.dart';
-import '../../widgets/sectiontextlabel.dart';
+import 'package:steno/widgets/custom_styles.dart';
+import '../../widgets/approve_and_reject_button.dart';
+import '../../widgets/custom_app_bar.dart';
+import '../../widgets/custom_list_tile.dart';
+import '../../widgets/no_data_list.dart';
+import '../../widgets/section_text_label.dart';
 import '../../widgets/shimmer.dart';
 import 'max_orders_list_item.dart';
 
@@ -32,7 +32,7 @@ class _ClauseDetailScreenState extends State<ClauseDetailScreen>
     isLoading = true;
     var api = ApiService();
     try {
-      var r = await api.getMaxscribeJobOrderX(widget.clauseId.toInt());
+      var r = await api.getMaxscribeJobOrder(widget.clauseId.toInt());
       if (r.success) {
         setState(() {
           clause = r.result!.model!;

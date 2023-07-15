@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:pagination_view/pagination_view.dart';
 import 'package:steno/api/apiservice.dart';
-import 'package:steno/pages/users/userslistitem.dart';
+import 'package:steno/pages/users/users_list_item.dart';
 import '../../api/generated/code/swagger.swagger.dart';
-import '../../widgets/nodatalist.dart';
+import '../../widgets/no_data_list.dart';
 import '../../widgets/shimmer.dart';
 
 class UserListWidget extends StatefulWidget {

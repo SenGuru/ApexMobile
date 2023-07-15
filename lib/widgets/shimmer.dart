@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:steno/widgets/shimmerwidget.dart';
+import 'package:steno/widgets/shimmer_widget.dart';
 
 Widget buildShimmer(context) => Container(
       padding: EdgeInsets.all(10),

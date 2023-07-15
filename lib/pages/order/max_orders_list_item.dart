@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
-import 'package:steno/widgets/orderlistitemwidget.dart';
+import 'package:steno/widgets/order_list_item_widget.dart';
 import 'max_order_detail_screen.dart';
 
 class ClauseListItem extends StatelessWidget {

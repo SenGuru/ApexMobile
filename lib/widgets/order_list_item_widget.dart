@@ -7,26 +7,26 @@ import '../pages/order/orderdetails.dart';
 
 class OrdersListItemWidget extends StatelessWidget{
   num order=5;
-  var clause;
+  MaxscribeJobOrderModel? clause;
   var jobName=null;
   var servicename;
   var productname;
   var apexReceivedDate;
   var customerPKC;
   var prepaidMinutes;
-  var formatDate=new DateFormat("MM/dd/yy");
+  var formatDate=new DateFormat("MM/dd/yy").add_jm();
   OrdersListItemWidget(MaxscribeJobOrderModel? clause){
     jobName=clause?.maxscribeJobName;
-    servicename=clause?.maxscribeJobServiceName;
-    productname=clause?.maxscribeJobSourceTypeName;
+    servicename=clause?.maxscribeJobServiceName; //
+    productname=clause?.maxscribeJobSourceTypeName; //
     apexReceivedDate=clause?.orderCreatedDateTime;
     prepaidMinutes=clause?.prepaidMinutes;
     customerPKC=clause?.customerPkc;
     this.clause=clause;
     
   }
-  late var formattedDate=formatDate.format(apexReceivedDate).toString();
-  late var n=num.parse(prepaidMinutes!.toStringAsFixed(2));
+  late var formattedDate=formatDate.format(clause!.orderCreatedDateTime).toString();
+  late var prepaidMins=num.parse(prepaidMinutes!.toStringAsFixed(2));
   
   Widget build(BuildContext context){
     return Column(
@@ -44,7 +44,7 @@ class OrdersListItemWidget extends StatelessWidget{
             onPressed: (){
               Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => OrderDetailPage(clause),
+              MaterialPageRoute(builder: (context) => OrderDetailPage(clause!),
               )
             );
             },
@@ -59,13 +59,12 @@ class OrdersListItemWidget extends StatelessWidget{
               Row(
                 children: [
               Container(
-                width:250,
-                child: Text(jobName,overflow: TextOverflow.ellipsis, textScaleFactor: 1.5 , style: TextStyle(fontWeight: FontWeight.w500, color:Colors.black),),
+                width:300,
+                child: Text("${clause!.maxscribeJobName}",overflow: TextOverflow.ellipsis, textScaleFactor: 1.5 , style: TextStyle(fontWeight: FontWeight.w500, color:Colors.black),),
                 
               ),
 
                   Container(width:20),
-                  Text(formattedDate!, textScaleFactor: 1.3, style:TextStyle(color:Colors.grey)),
                 ]),
               Container(height:15),
               Row(
@@ -78,21 +77,23 @@ class OrdersListItemWidget extends StatelessWidget{
                   color:Color.fromARGB(255, 0, 59, 118), 
                   borderRadius: BorderRadius.circular(12)
                 ),
-                child:Text(servicename, style:TextStyle(color:Colors.white))
+                child:Text("${clause!.maxscribeJobServiceName}", style:TextStyle(color:Colors.white))
               ),
               Container(width:10),
               Container(
                 padding:EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color:Color.fromARGB(255, 0, 59, 118), 
+                  color:Color.fromRGBO(9, 178, 137, 1), 
                   borderRadius: BorderRadius.circular(12)
                 ),
-                child: Text(productname, style: TextStyle(color:Colors.white),),
-              )
+                child: Text("${clause!.maxscribeJobSourceTypeName}", style: TextStyle(color:Colors.white),),
+              ),
+              Container(width:10),
+              Text("$formattedDate", style:TextStyle(color:Colors.grey), textScaleFactor: 1.3,)
                   
                 ],
               ),
-              Container(height:10),
+              Container(height:7),
               Row(
                 children: [
                   Container(width:254),
@@ -106,7 +107,7 @@ class OrdersListItemWidget extends StatelessWidget{
                 children: [
                   Text("PKC# $customerPKC", textScaleFactor: 1.3, style:TextStyle(color:Colors.black)),
                   SizedBox(width:55),
-                  Text("$n mins", textScaleFactor: 1.3, style:TextStyle(color:Colors.black))
+                  Text("$prepaidMins mins", textScaleFactor: 1.3, style:TextStyle(color:Colors.black))
                 ],
               )
             ]

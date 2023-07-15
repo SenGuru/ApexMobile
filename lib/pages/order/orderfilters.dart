@@ -1,5 +1,6 @@
 import "package:datepicker_dropdown/datepicker_dropdown.dart";
 import "package:flutter/material.dart";
+import 'package:steno/pages/home/home_page.dart';
 class OrderFilter extends StatefulWidget{
 @override
   State<StatefulWidget> createState()=>OrderFilterState();
@@ -12,6 +13,11 @@ void clearTextField(){
 class OrderFilterState extends State{
   Widget build(BuildContext context){
     return Scaffold(
+      appBar: AppBar(
+        title: customappbarfororderspage(pagename: "Orders Filter", ),
+        backgroundColor: Colors.white,
+        
+      ),
       body:Container(
           child:Column(
             children: [

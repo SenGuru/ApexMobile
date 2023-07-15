@@ -4,7 +4,7 @@ import 'package:steno/api/apiservice.dart';
 import 'package:steno/pages/prepaid/prepaid_list_item%20copy.dart';
 
 import '../../api/generated/code/swagger.swagger.dart';
-import '../../widgets/nodatalist.dart';
+import '../../widgets/no_data_list.dart';
 import '../../widgets/shimmer.dart';
 class PrePaidClauseListWidget extends StatefulWidget {
   String? keyword;

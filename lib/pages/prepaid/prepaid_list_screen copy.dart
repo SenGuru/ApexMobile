@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:pagination_view/pagination_view.dart';
-import 'package:steno/pages/home/homepage.dart';
+import 'package:steno/pages/home/home_page.dart';
 import 'package:steno/pages/prepaid/prepaid_list_widget%20copy.dart';
-import 'package:steno/pages/prepaid/prepaidminutesfilter.dart';
+import 'package:steno/pages/prepaid/prepaid_minutesfilter.dart';
 
 import '../../api/generated/code/swagger.swagger.dart';
 class PrePaidClauseListScreen extends StatefulWidget {

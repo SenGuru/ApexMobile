@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pagination_view/pagination_view.dart';
 import 'package:steno/api/apiservice.dart';
 import '../../api/generated/code/swagger.swagger.dart';
-import '../../widgets/nodatalist.dart';
+import '../../widgets/no_data_list.dart';
 import '../../widgets/shimmer.dart';
 import 'max_orders_list_item.dart';
 
@@ -109,14 +109,11 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
       }
         }
         catch(excep){
-                            print("in Do Load err");
-
-          print(excep);
-        }
+          
+         }
     } 
     
     finally {
-      // hideProgress();
       isLoading = false;
     }
   }
@@ -136,8 +133,6 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
 
   @override
   void dispose() {
-    // disposing states
-    // _scaffoldKey.currentState?.dispose();
     scrollcontroller.removeListener(_loadMore);
     super.dispose();
   }
@@ -175,17 +170,8 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
                         child: CircularProgressIndicator(),
                       ),
                     ),
-
-                  // When nothing else to load
                   if (_hasNextPage == false)
                     Container(
-                        /*   padding: const EdgeInsets.only(
-                                      top: 30, bottom: 40),
-                                  color: Colors.amber,
-                                  child: Center(
-                                    child: Text(
-                                        'You have fetched all of the content'),
-                                  ), */
                         ),
                 ],
               ));

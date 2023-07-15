@@ -4,11 +4,13 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/apiservice.dart';
 import 'package:steno/main.dart';
-import 'package:steno/pages/prepaid/prepaidpage.dart';
+import 'package:steno/pages/order/orderfilters.dart';
+import 'package:steno/pages/prepaid/prepaid_page.dart';
 import '../../api/generated/code/swagger.swagger.dart';
-import '../../widgets/orderlistitemwidget.dart';
+import '../../widgets/order_list_item_widget.dart';
 import '../order/max_orders_filter_screen.dart';
 dynamic clauses=[];
+var r = api.getMaxscribeJobOrders();
 var clause1;
 var clause2;
 var formatDate;
@@ -24,12 +26,56 @@ var autoRenewalQuantity;
 var lastrenewal;
 dynamic autorenewalenabled=false;
 var nthing;
-Future<void> doyummy() async {
+
+var api=ApiService();
+class HomePage extends StatefulWidget{
+
+HomePage(){
+
+
+  
+print("placeholder: $placeholder");
+}
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+
+
+class _HomePageState extends State<HomePage> {
+
+_HomePageState(){
+  initState();
+}
+@override
+  void initState() 
+  {
+    super.initState();
+    doLoadAll();
+  }
+
+  bool isLoading = true;
+
+Future doLoadAll() async
+{
+  try
+  {
+    await getFiveOrdersAndTotalOrders();
+    await getTotalMinutesOfPrepaidMinutes();
+    await getUserPrepaidInformation();
+  }
+  finally
+  {
+    isLoading = false;
+  }
+}
+
+Future<void> getFiveOrdersAndTotalOrders() async {
     // showProgress();
     var api = ApiService();
-
         
-      var r = await api.getMaxscribeJobOrders();
+      var r = await api.getMaxscribeJobOrders( pageSize: 5);
               print(r.success);
       if (r.success) {
           clauses = r.result!.model!;  
@@ -41,10 +87,10 @@ Future<void> doyummy() async {
       } 
     
   }
-Future thing() async{
+Future getUserPrepaidInformation() async{
   var api= await ApiService();
   var userprepaid=await api.getUserPrePaidInfo();
-  var userprepaidinfo=await userprepaid.result?.model;
+  var userprepaidinfo= userprepaid.result?.model;
   formatDate=DateFormat("MM/dd/yy,").add_jm();
   email=userprepaidinfo?.customerNotificationEmail;
   availablepre=null;
@@ -55,8 +101,12 @@ Future thing() async{
   lastrenewal=await formatDate?.format(e);
   autorenewalenabled=userprepaidinfo?.isAutoRenewalEnabled;
   print("THE USER PREPAID INFO IS SO COOL $pkc");
+  setState(() {
+    
+  });
+  
 }
- Future doStuff() async{
+ Future getTotalMinutesOfPrepaidMinutes() async{
   var api= await ApiService();
   var seeResult=await api.getTotalSecondsOfMax();
   nthing= seeResult.result?.model;
@@ -64,20 +114,6 @@ Future thing() async{
   placeholder=information!.toStringAsFixed(2);
   print(placeholder);
 }
-var api=ApiService();
-class HomePage extends StatelessWidget{
-
-HomePage(){
-
- doStuff();
- thing();
- doyummy();
-  
-print("placeholder: $placeholder");
-}
-
-  String userName="Guru";
-
   MaxscribePrepaidTransactionModel? clause;
 
   Widget build(BuildContext context){
@@ -153,26 +189,7 @@ print("placeholder: $placeholder");
                 height:20
               ),
               PrePaidSummaryWidget(),
-              Row(
-                children: [
-                  Container(width:30),
-                  Text("Recent Orders", textScaleFactor: 1.6,),
-                ],
-              ),
-              SizedBox(
-                height:266,
-                width:400,
-                child: Center(
-                  child: ListView(
-                    padding: EdgeInsets.zero,
-                    children: [
-                      OrdersListItemWidget(clause1),
-                      OrdersListItemWidget(clause2)
-           
-                    ],
-                  ),
-                )
-              )
+              
                 ],
         ),
       )
@@ -199,78 +216,9 @@ class PrePaidSummaryWidget extends StatelessWidget{
   Widget build(BuildContext context){
     return Column(
       children: [
-        Container(
-      decoration: BoxDecoration(
-        color:Color.fromARGB(255, 38, 114, 255),
-        borderRadius: BorderRadius.circular(20)
-      ),
-      width:400,
-      height:140,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(width:20),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width:380,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Container(child:Text("$auto", style:TextStyle(color:Colors.white), textScaleFactor: 1, ), padding:EdgeInsets.all(4), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.only(topRight: Radius.circular(20))),)
-     
-                  ],
-                ),
-              ),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Text(pkc==null?"PKC# NOT AVAILABLE":"PKC#: $pkc", textScaleFactor: 1.6,style:TextStyle(color:Colors.white, fontWeight:FontWeight.w800)),
-                  SizedBox(width:30), 
-                 
-           ],
-              ),
-              SizedBox(height:5),
-              Text("Last Renewal On: $lastrenewal", textScaleFactor: 1.25, style:TextStyle(color:Colors.white)),
-              SizedBox(height:20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Column(
-                    children: [
-                      Text("Notification Email:", style:TextStyle(color:Colors.white), textScaleFactor: 1,),
-                      Container(
-                        width:100,
-                        child: Text(email==null?"helo":email, overflow:TextOverflow.ellipsis, style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,),
-                      )
-                    ],
-                  ),
-                  SizedBox(width:20),
-                  Column(
-                    children: [
-                      Text("AVL PP Mins:", style:TextStyle(color:Colors.white), textScaleFactor: 1,),
-                      Text(availablepr==null?"null":"$availablepr mins", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,)
-                    ],
-                  ),
-                  SizedBox(width:20),
-                  Column(
-                    children: [
-                      Text("Auto Renewal QT:", style:TextStyle(color:Colors.white), textScaleFactor: 1,),
-                      Text(autoRenewalQuantity==null?"null":"$autoRenewalQuantity mins", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,)
-                    ],
-                  )
-                ],
-              )
-            ]
-          ),
-          
-          
-        ],
-      ),
-    ),
+        
     SizedBox(height:20),
+    RecentOrdersList()
       ],
     );
   }
@@ -289,7 +237,7 @@ class customappbarfororderspage extends StatelessWidget{
                   Container(width:290, child: Center(child: Text(pagename, style:TextStyle(color:Colors.black), textScaleFactor: 1.2,),),),
                   IconButton(onPressed:(){Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => ClauseFilterScreen()),
+              MaterialPageRoute(builder: (context) => OrderFilter()),
             );}, icon:Icon(TablerIcons.adjustments_alt, color:Colors.black)),
 
                 ],
@@ -332,4 +280,36 @@ class customappbargeneric extends StatelessWidget{
                 ],
               );
   }
+}
+
+class RecentOrdersList extends StatelessWidget{
+  Widget build(BuildContext context){
+    return Column(
+      children: [
+        Row(
+                children: [
+                  Container(width:30),
+                  Text("Recent Orders", textScaleFactor: 1.6,),
+                ],
+              ),
+              SizedBox(
+                height:266,
+                width:400,
+                child: Center(
+                  child: ListView(
+                    padding: EdgeInsets.zero,
+                    children: [
+                      OrdersListItemWidget(clause1),
+                      OrdersListItemWidget(clause2)
+           
+                    ],
+                  ),
+                )
+              )
+      ],
+    );
+  }
+}
+class UserPrePaidInformation extends StatelessWidget{
+  Widget build(BuildContext context)
 }

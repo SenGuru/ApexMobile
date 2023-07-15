@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
 import 'package:steno/pages/prepaid/prepaid_detail_screen%20copy.dart';
-import 'package:steno/pages/users/userspage.dart';
-import 'package:steno/widgets/orderlistitemwidget.dart';
+import 'package:steno/pages/users/users_page.dart';
+import 'package:steno/widgets/order_list_item_widget.dart';
 class UserListItem extends StatelessWidget {
   final UserModel clause;
 

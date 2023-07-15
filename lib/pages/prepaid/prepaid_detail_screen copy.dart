@@ -2,13 +2,13 @@ import 'package:steno/api/apiservice.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
 import 'package:flutter/material.dart';
 import 'package:steno/pages/prepaid/prepaid_list_item%20copy.dart';
-import 'package:steno/widgets/customstyles.dart';
-import '../../widgets/approveandrejectbutton.dart';
-import '../../widgets/customappbar.dart';
-import '../../widgets/customlisttile.dart';
-import '../../widgets/sectiontextlabel.dart';
+import 'package:steno/widgets/custom_styles.dart';
+import '../../widgets/approve_and_reject_button.dart';
+import '../../widgets/custom_app_bar.dart';
+import '../../widgets/custom_list_tile.dart';
+import '../../widgets/section_text_label.dart';
 import '../../widgets/shimmer.dart';
-import 'nodatalist.dart';
+import 'no_data_list.dart';
 class PrePaidClauseDetailScreen extends StatefulWidget {
   final num clauseId;
   const PrePaidClauseDetailScreen({required num this.clauseId, Key? key})

@@ -2,7 +2,7 @@ import 'dart:ffi';
 
 import 'package:chopper/chopper.dart';
 import '../models/result_model.dart';
-import '../services/configurationservice.dart';
+import '../services/configuration_service.dart';
 import 'package:chopper/chopper.dart' as chopper;
 
 import 'authInterceptor.dart';
@@ -35,7 +35,7 @@ class ApiService {
     }
   }
 
-Future<ResultModel<MaxscribeJobOrderModelReturnModel>> getMaxscribeJobOrderX(
+Future<ResultModel<MaxscribeJobOrderModelReturnModel>> getMaxscribeJobOrder(
       int maxscribeJobOrderId)async {
     var result =
         await api.apiV1MaxscribeGetmaxscribejoborderGet(id: maxscribeJobOrderId);

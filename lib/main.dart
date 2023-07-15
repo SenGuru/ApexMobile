@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
-import 'package:steno/pages/home/homepage.dart';
-import 'package:steno/pages/login/loginpage.dart';
+import 'package:steno/pages/home/home_page.dart';
+import 'package:steno/pages/login/login_page.dart';
 import 'package:steno/pages/order/max_orders_list_screen.dart';
 import 'package:steno/pages/prepaid/prepaid_list_screen%20copy.dart'; 
 import 'package:steno/pages/order/orderdetails.dart';
 import 'package:steno/pages/order/orderfilters.dart';
-import 'package:steno/pages/prepaid/prepaid-details.dart';
-import 'package:steno/pages/prepaid/prepaidpage.dart';
+import 'package:steno/pages/prepaid/prepaid_details.dart';
+import 'package:steno/pages/prepaid/prepaid_page.dart';
 import 'package:steno/pages/users/max_orders_list_screen.dart';
-import 'package:steno/pages/users/userspage.dart';
+import 'package:steno/pages/users/users_page.dart';
 import 'package:steno/test.dart';
 import "package:http/http.dart" as http;
 
@@ -37,7 +37,6 @@ class AppsAreCool extends StatefulWidget{
   @override
   State<StatefulWidget> createState() =>AppsAreCoolState();
 }
-
 class AppsAreCoolState extends State{
   int _selectedIndex = 0;
    void _onItemTapped(int index) {

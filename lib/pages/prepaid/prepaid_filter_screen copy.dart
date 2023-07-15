@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:toggle_switch/toggle_switch.dart';
 
-import '../../widgets/customelevatedbutton.dart';
-import '../../widgets/filterscreensearchbar.dart';
-import '../../widgets/filtersearchdropdown.dart';
-import '../../widgets/preferredsizewidget.dart';
-import '../../widgets/sectiontextlabel.dart';
-import '../../widgets/selectservice.dart';
+import '../../widgets/custom_elevated_button.dart';
+import '../../widgets/filter_screen_search_bar.dart';
+import '../../widgets/filter_search_dropdown.dart';
+import '../../widgets/preferred_size_widget.dart';
+import '../../widgets/section_text_label.dart';
+import '../../widgets/select_service.dart';
 
 class PrePaidClauseFilterScreen extends StatelessWidget {
   // static const route = ''

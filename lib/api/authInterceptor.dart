@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:chopper/chopper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:steno/pages/home/homepage.dart';
-import 'package:steno/services/configurationservice.dart';
+import 'package:steno/pages/home/home_page.dart';
+import 'package:steno/services/configuration_service.dart';
 
 class AuthInterceptor extends RequestInterceptor {
   @override 

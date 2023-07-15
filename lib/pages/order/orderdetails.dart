@@ -1,9 +1,9 @@
 import "package:flutter/material.dart";
-import 'package:steno/pages/prepaid/prepaid-details.dart';
+import 'package:steno/pages/prepaid/prepaid_details.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
-import 'package:steno/widgets/orderlistitemwidget.dart';
+import 'package:steno/widgets/order_list_item_widget.dart';
 class OrderDetailPage extends StatelessWidget{
   num order=5;
   var firstname;

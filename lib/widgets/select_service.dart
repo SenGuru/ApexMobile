@@ -1,4 +1,4 @@
-import 'contracttypes.dart';
+import 'contract_types.dart';
 
 class SelectServiceItem {
   int id;
