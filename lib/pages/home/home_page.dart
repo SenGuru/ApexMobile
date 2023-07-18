@@ -129,79 +129,106 @@ Future getUserPrepaidInformation() async{
       appBar:AppBar(
         backgroundColor: Colors.white,
           automaticallyImplyLeading: false,
-        title:Text("Home", style:TextStyle(color:Colors.black))
+        title:customappbarfororderspage(pagename: "Home",)
       ),
-      body:Container(
-        child: Column(
-          children: [
-            SizedBox(height:30),
-              Row(
-                children: [
-                  Container(width:30),
-                  Text("Sales Information", textScaleFactor: 1.6,)
-                ],
-              ),
-              SizedBox(height:20),
-              Center(child: Container(height:130, width:400, decoration: BoxDecoration(color:Color.fromARGB(255, 38, 114, 255), borderRadius:BorderRadius.circular(20)), child: Row(
-               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                   
-                    Column(
-                      children: [
-                        SizedBox(height:30),
-                        Text("$orders", textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
-                        SizedBox(height:5),
-                        Text("Orders", textScaleFactor: 1.3, style:TextStyle(color:Colors.white))
-                      ],
-                    ),
-                    SizedBox(width:50),
-                    Column(
-                      
-                      children: [
-                        SizedBox(height:30),
-                        Text(placeholder, textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
-                        Container(height:5),
-                        Text("Total Minutes", textScaleFactor: 1.3, style:TextStyle(color:Colors.white, ))
-                      ],
-                    ),
-                    
-                  ],
-                ),
-                
-                
-                ],
-              ),),
-              
-              
-               ),
-               SizedBox(height:20),
-              Row(
-                children: [
-                  SizedBox(width:30),
-                  Text("PrePaid Minutes Information", textScaleFactor: 1.6,)
-                  
-                ],
-              ),
-              SizedBox(
-                height:20
-              ),
-              PrePaidSummaryWidget(),
-              
-                ],
-        ),
-      )
+      body: isLoading ? LoadingWidget() :  HomeBodyWidget()
     );
   }
 }
+
+class LoadingWidget extends StatelessWidget {
+  const LoadingWidget({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      child: Center(
+      ),
+    );
+  }}
+
+class HomeBodyWidget extends StatelessWidget {
+  const HomeBodyWidget({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      child: Column(
+        children: [
+          SizedBox(height:30),
+            Row(
+              children: [
+                Container(width:30),
+                Text("Sales Information", textScaleFactor: 1.6,)
+              ],
+            ),
+            SizedBox(height:20),
+            Center(child: Container(height:130, width:400, decoration: BoxDecoration(color:Color.fromARGB(255, 38, 114, 255), borderRadius:BorderRadius.circular(20)), child: Row(
+             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                 
+                  Column(
+                    children: [
+                      SizedBox(height:30),
+                      Text("$orders", textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
+                      SizedBox(height:5),
+                      Text("Orders", textScaleFactor: 1.3, style:TextStyle(color:Colors.white))
+                    ],
+                  ),
+                  SizedBox(width:50),
+                  Column(
+                    
+                    children: [
+                      SizedBox(height:30),
+                      Text(placeholder, textScaleFactor: 3, style: TextStyle(color:Colors.white, fontWeight:FontWeight.w900),),
+                      Container(height:5),
+                      Text("Total Minutes", textScaleFactor: 1.3, style:TextStyle(color:Colors.white, ))
+                    ],
+                  ),
+                 
+                ],
+              ),
+              
+              
+              ],
+            ),),
+            
+            
+             ),
+             SizedBox(height:20),
+            Row(
+              children: [
+                SizedBox(width:30),
+                Text("PrePaid Minutes Information", textScaleFactor: 1.6,)
+                
+              ],
+            ),
+             userPrepaidInformation(),
+            SizedBox(
+              height:20
+            ),
+            RecentOrdersList()
+            
+              ],
+      ),
+    );
+  }
+}
+
 
 class PrePaidSummaryWidget extends StatelessWidget{
   MaxscribePrepaidTransactionModel? clause;
   bool autoExpiration=true;
   Color? color;
   String? auto;
+  
   PrePaidSummaryWidget(){
     if (autorenewalenabled){
       color=Colors.green;
@@ -214,12 +241,70 @@ class PrePaidSummaryWidget extends StatelessWidget{
   }
 
   Widget build(BuildContext context){
-    return Column(
-      children: [
-        
-    SizedBox(height:20),
-    RecentOrdersList()
-      ],
+    return Container(
+      decoration: BoxDecoration(
+        color:Color.fromARGB(255, 38, 114, 255),
+        borderRadius: BorderRadius.circular(20)
+      ),
+      width:400,
+      height:140,
+      child: Row(
+        children: [
+          Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                   Container(child:Text("$auto", style:TextStyle(color:Colors.white), textScaleFactor: 1, ), padding:EdgeInsets.all(4), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.only(topRight: Radius.circular(20))),),
+                ],
+              ),
+      
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Text(pkc==null?"PKC# NOT AVAILABLE":"PKC#: $pkc", textScaleFactor: 1.6,style:TextStyle(color:Colors.white, fontWeight:FontWeight.w800)),
+                  SizedBox(width:30), 
+
+           ],
+              ),
+              SizedBox(height:5),
+              Text("Last Renewal On: $lastrenewal", textScaleFactor: 1.25, style:TextStyle(color:Colors.white)),
+              SizedBox(height:20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Column(
+                    children: [
+                      Text("Notification Email:", style:TextStyle(color:Colors.white), textScaleFactor: 1,),
+                      Container(
+                        width:100,
+                        child: Text(email==null?"helo":email, overflow:TextOverflow.ellipsis, style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,),
+                      )
+                    ],
+                  ),
+                  SizedBox(width:20),
+                  Column(
+                    children: [
+                      Text("AVL PP Mins:", style:TextStyle(color:Colors.white), textScaleFactor: 1,),
+                      Text(availablepr==null?"null":"$availablepr mins", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,)
+                    ],
+                  ),
+                  SizedBox(width:20),
+                  Column(
+                    children: [
+                      Text("Auto Renewal QT:", style:TextStyle(color:Colors.white), textScaleFactor: 1,),
+                      Text(autoRenewalQuantity==null?"null":"$autoRenewalQuantity mins", style:TextStyle(color:Colors.white, fontWeight:FontWeight.w900), textScaleFactor: 1,)
+                    ],
+                  )
+                ],
+              )
+            ]
+          ),
+          
+          
+        ]
+      )
     );
   }
 }
@@ -288,20 +373,22 @@ class RecentOrdersList extends StatelessWidget{
       children: [
         Row(
                 children: [
-                  Container(width:30),
+                  Container(width:10),
                   Text("Recent Orders", textScaleFactor: 1.6,),
                 ],
               ),
               SizedBox(
-                height:266,
+                height:276,
                 width:400,
                 child: Center(
                   child: ListView(
                     padding: EdgeInsets.zero,
                     children: [
-                      OrdersListItemWidget(clause1),
-                      OrdersListItemWidget(clause2)
-           
+                      OrdersListItemWidget(clauses[0]),
+                      OrdersListItemWidget(clauses[1]),
+                      OrdersListItemWidget(clauses[2]),
+                      OrdersListItemWidget(clauses[3]),
+                      OrdersListItemWidget(clauses[4]),
                     ],
                   ),
                 )
@@ -310,6 +397,87 @@ class RecentOrdersList extends StatelessWidget{
     );
   }
 }
-class UserPrePaidInformation extends StatelessWidget{
-  Widget build(BuildContext context)
+class userPrepaidInformation extends StatelessWidget{
+  Widget build(BuildContext context){
+    return Center(
+      child: Container(
+        height:150, 
+        width:400,
+        decoration: BoxDecoration(borderRadius:BorderRadius.circular(20), 
+                color:Color.fromARGB(255, 38, 114, 255),),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    color:Colors.green,
+                    borderRadius: BorderRadius.only(topRight: Radius.circular(20))
+                  ),
+                  height:30, 
+                  padding: EdgeInsets.all(4),
+                  child: Center(
+                    child: Text("Auto renewal enabled", style: TextStyle(color:Colors.white),),
+                  ),
+                  )
+              ],
+            ),
+            Row(
+              children: [
+                Container(
+                  width:20
+                ),
+      
+                Text("PKC# ${pkc}", textScaleFactor: 1.3, style: TextStyle(color:Colors.white, fontWeight: FontWeight.w900),)
+              ],
+            ),
+            Container(height:10),
+            Row(
+              children: [
+                Container(width:20), 
+                Text("Last renewal on $lastrenewal", style:TextStyle(color:Colors.white, fontWeight: FontWeight.w900))
+              ],
+            ),
+            Container(height:15),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children:[
+                Text("Notification Email", style:TextStyle(color:Colors.white, fontWeight: FontWeight.w900), textScaleFactor: 0.9,),
+                Container(width:18),
+                Text("AVL PP mins", style:TextStyle(color:Colors.white, fontWeight: FontWeight.w900), textScaleFactor: 0.9,),
+                Container(width:18),
+                Text("Auto Renewal QT", style:TextStyle(color:Colors.white, fontWeight: FontWeight.w900), textScaleFactor: 0.9,)
+              ]
+            
+            ),
+            Row(
+              children: [
+                Container(width:23),
+                Container(
+                  child: Text("$email", overflow: TextOverflow.ellipsis, style:TextStyle(color:Colors.white, fontWeight: FontWeight.w900), textScaleFactor: 0.9,),
+                  width: 110,
+                  
+                ),
+                Container(width: 30,),
+                Container(
+                  width:100,
+                  child: Text("$availablepr", style:TextStyle(color:Colors.white, fontWeight: FontWeight.w900), textScaleFactor: 0.9,),
+                ),
+                Container(width:1),
+                Container(
+                  width: 100,
+                  child: Text("$autoRenewalQuantity", style:TextStyle(color:Colors.white, fontWeight: FontWeight.w900), textScaleFactor: 0.9,),
+                )
+              ],
+            )
+
+          ],
+        ),
+      ),
+    );
+  }
 }
+
+
+

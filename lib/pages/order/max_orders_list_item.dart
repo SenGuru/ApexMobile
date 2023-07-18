@@ -54,21 +54,7 @@ class ClauseListItem extends StatelessWidget {
         child: OrdersListItemWidget(clause),
              );
   }
-  String? changeServiceName(){
-    if (clause.maxscribeJobSourceTypeName=="Realtime with RealTeam"){
-      return "RealTime w/ RT";
-    }
-    else return clause.maxscribeJobServiceName;
-  }
-  String? change(){
-    if (clause.maxscribeJobServiceName=="Realtime with RealTeam"){
-      return "RealTime w/ RT";
-    }
-    if (clause.maxscribeJobServiceName=="Phoenix OnDemand"){
-      return "Phoenix OD";
-    }
-    else return clause.maxscribeJobServiceName;
-  }
+  
 }
 
 

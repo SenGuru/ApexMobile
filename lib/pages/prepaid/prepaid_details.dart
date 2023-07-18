@@ -19,7 +19,7 @@ class PrePaidDetails extends StatelessWidget{
                   Container(width:20),
                   CircleAvatar(foregroundImage: NetworkImage("https://avatars.githubusercontent.com/u/1361391?v=4"),),
                   Container(width:60),
-                  Text("Pre-Paid e", textScaleFactor: 2,),
+                  Text("Pre-Paid Details", textScaleFactor: 2,),
                    Container(width:50),
                    
                 ],

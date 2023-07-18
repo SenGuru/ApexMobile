@@ -8,6 +8,7 @@ import '../pages/order/orderdetails.dart';
 class OrdersListItemWidget extends StatelessWidget{
   num order=5;
   MaxscribeJobOrderModel? clause;
+  
   var jobName=null;
   var servicename;
   var productname;
@@ -23,6 +24,13 @@ class OrdersListItemWidget extends StatelessWidget{
     prepaidMinutes=clause?.prepaidMinutes;
     customerPKC=clause?.customerPkc;
     this.clause=clause;
+    if (clause!.maxscribeJobServiceName=="Realtime with RealTeam"){
+      servicename="Realtime w/ RT";
+    }
+    if (clause.maxscribeJobSourceTypeName=="Phoenix OnDemand"){
+      productname="Phoenix OD";
+    }
+    
     
   }
   late var formattedDate=formatDate.format(clause!.orderCreatedDateTime).toString();
@@ -77,18 +85,18 @@ class OrdersListItemWidget extends StatelessWidget{
                   color:Color.fromARGB(255, 0, 59, 118), 
                   borderRadius: BorderRadius.circular(12)
                 ),
-                child:Text("${clause!.maxscribeJobServiceName}", style:TextStyle(color:Colors.white))
+                child:Text("${servicename}", style:TextStyle(color:Colors.white))
               ),
-              Container(width:10),
+              Container(width:5),
               Container(
                 padding:EdgeInsets.all(4),
                 decoration: BoxDecoration(
                   color:Color.fromRGBO(9, 178, 137, 1), 
                   borderRadius: BorderRadius.circular(12)
                 ),
-                child: Text("${clause!.maxscribeJobSourceTypeName}", style: TextStyle(color:Colors.white),),
+                child: Text("${productname}", style: TextStyle(color:Colors.white),),
               ),
-              Container(width:10),
+              Container(width:2),
               Text("$formattedDate", style:TextStyle(color:Colors.grey), textScaleFactor: 1.3,)
                   
                 ],
