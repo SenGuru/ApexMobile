@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:pagination_view/pagination_view.dart';
-import 'package:steno/pages/home/home_page.dart';
-import 'package:steno/pages/prepaid/prepaid_minutesfilter.dart';
-import '../../api/generated/code/swagger.swagger.dart';
-import 'max_orders_list_widget.dart';
+import 'package:steno/pages/home/home_screen.dart';
+import 'package:steno/pages/prepaid/prepaid_list_widget.dart';
+import 'package:steno/pages/prepaid/prepaid_minutes_filter_screen.dart';
 
-class UserListScreen extends StatefulWidget {
+import '../../api/generated/code/swagger.swagger.dart';
+class PrePaidClauseListScreen extends StatefulWidget {
   @override
-  State<UserListScreen> createState() => _UserListScreenState();
+  State<PrePaidClauseListScreen> createState() => _PrePaidClauseListScreenState();
 }
 
-class _UserListScreenState extends State<UserListScreen> {
+class _PrePaidClauseListScreenState extends State<PrePaidClauseListScreen> {
   GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  List<MaxscribeJobOrderModel> _clauses = [];
+  List<MaxscribePrepaidTransactionModel> _clauses = [];
   var scrollcontroller = ScrollController();
 
   PaginationViewType? paginationViewType;
@@ -115,9 +115,9 @@ class _UserListScreenState extends State<UserListScreen> {
         appBar: AppBar(
           backgroundColor: Colors.white,
           automaticallyImplyLeading: false,
-          title: customappbarfororderspage(pagename: "Users",)
+          title: customappbarfororderspage(pagename: "PrePaid Minutes",)
         ),
-        body: UserListWidget()
+        body: PrePaidClauseListWidget()
          
         );
   }

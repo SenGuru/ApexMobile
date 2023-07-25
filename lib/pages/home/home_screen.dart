@@ -4,11 +4,12 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/apiservice.dart';
 import 'package:steno/main.dart';
-import 'package:steno/pages/order/orderfilters.dart';
-import 'package:steno/pages/prepaid/prepaid_page.dart';
+import 'package:steno/pages/max_order/order_fliters_screen.dart';
+import 'package:steno/pages/prepaid/prepaid_screen.dart';
 import '../../api/generated/code/swagger.swagger.dart';
 import '../../widgets/order_list_item_widget.dart';
-import '../order/max_orders_filter_screen.dart';
+import '../../widgets/shimmer.dart';
+import '../max_order/max_orders_filter_screen.dart';
 dynamic clauses=[];
 var r = api.getMaxscribeJobOrders();
 var clause1;
@@ -120,18 +121,42 @@ Future getUserPrepaidInformation() async{
     ();
     return Scaffold(
       drawer: Drawer(
-        child: ListView(
-          children: [
-            Text("Hello")
-          ],
+  // Add a ListView to the drawer. This ensures the user can scroll
+  // through the options in the drawer if there isn't enough vertical
+  // space to fit everything.
+  child: ListView(
+    // Important: Remove any padding from the ListView.
+    padding: EdgeInsets.zero,
+    children: [
+      const DrawerHeader(
+        decoration: BoxDecoration(
+          color: Colors.blue,
         ),
+        child: Text('Drawer Header'),
       ),
+      ListTile(
+        title: const Text('Item 1'),
+        onTap: () {
+          // Update the state of the app.
+          // ...
+        },
+      ),
+      ListTile(
+        title: const Text('Item 2'),
+        onTap: () {
+          // Update the state of the app.
+          // ...
+        },
+      ),
+    ],
+  ),
+),
       appBar:AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.blue,
           automaticallyImplyLeading: false,
-        title:customappbarfororderspage(pagename: "Home",)
+        title:Text("Home", style:TextStyle(color:Colors.black))
       ),
-      body: isLoading ? LoadingWidget() :  HomeBodyWidget()
+      body: isLoading ? buildHomePageShimmer(context) :  HomeBodyWidget()
     );
   }
 }
@@ -167,7 +192,6 @@ class HomeBodyWidget extends StatelessWidget {
                 Text("Sales Information", textScaleFactor: 1.6,)
               ],
             ),
-            SizedBox(height:20),
             Center(child: Container(height:130, width:400, decoration: BoxDecoration(color:Color.fromARGB(255, 38, 114, 255), borderRadius:BorderRadius.circular(20)), child: Row(
              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
@@ -374,12 +398,12 @@ class RecentOrdersList extends StatelessWidget{
       children: [
         Row(
                 children: [
-                  Container(width:10),
+                  Container(width:30),
                   Text("Recent Orders", textScaleFactor: 1.6,),
                 ],
               ),
               SizedBox(
-                height:276,
+                height:296,
                 width:400,
                 child: Center(
                   child: ListView(
@@ -390,6 +414,7 @@ class RecentOrdersList extends StatelessWidget{
                       OrdersListItemWidget(clauses[2]),
                       OrdersListItemWidget(clauses[3]),
                       OrdersListItemWidget(clauses[4]),
+           
                     ],
                   ),
                 )

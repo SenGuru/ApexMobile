@@ -1,29 +1,29 @@
 import 'package:steno/api/apiservice.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
 import 'package:flutter/material.dart';
-import 'package:steno/pages/prepaid/prepaid_list_item%20copy.dart';
 import 'package:steno/widgets/custom_styles.dart';
-import '../../widgets/approve_and_reject_button.dart';
-import '../../widgets/custom_app_bar.dart';
-import '../../widgets/custom_list_tile.dart';
-import '../../widgets/section_text_label.dart';
+import '../../widgets/custom_app_bar_widget.dart';
+import '../../widgets/custom_list_tile_widget.dart';
+import '../../widgets/no_data_list_screen.dart';
+import '../../widgets/section_text_label_widget.dart';
 import '../../widgets/shimmer.dart';
-import 'no_data_list.dart';
-class PrePaidClauseDetailScreen extends StatefulWidget {
+import 'max_orders_list_item_widget.dart';
+
+class ClauseDetailScreen extends StatefulWidget {
   final num clauseId;
-  const PrePaidClauseDetailScreen({required num this.clauseId, Key? key})
+  ClauseDetailScreen({required num this.clauseId, Key? key})
       : super(key: key);
-//MaxscribePrepaidTransactionModel
+
   @override
-  State<PrePaidClauseDetailScreen> createState() => _PrePaidClauseDetailScreenState();
+  State<ClauseDetailScreen> createState() => _ClauseDetailScreenState();
 }
 
-class _PrePaidClauseDetailScreenState extends State<PrePaidClauseDetailScreen>
+class _ClauseDetailScreenState extends State<ClauseDetailScreen>
     with SingleTickerProviderStateMixin {
   TabController? _controller;
   GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
-  MaxscribePrepaidTransactionModel? clause = null;
+  MaxscribeJobOrderModel? clause = null;
   bool isLoading = false;
 
   Future<void> doLoad() async {
@@ -31,11 +31,10 @@ class _PrePaidClauseDetailScreenState extends State<PrePaidClauseDetailScreen>
     isLoading = true;
     var api = ApiService();
     try {
-      var r=await api.getMaxscribePrepaidMinuteTransactions();
+      var r = await api.getMaxscribeJobOrder(widget.clauseId.toInt());
       if (r.success) {
         setState(() {
-          r.result!.model!.forEach((real)=>clause=real);
-          
+          clause = r.result!.model!;
         });
       } else {
         setState(() {
@@ -70,10 +69,10 @@ class _PrePaidClauseDetailScreenState extends State<PrePaidClauseDetailScreen>
             isMainWindow: false),
         body: clause == null && !isLoading
             ? NoDataList(label: "Clause Details Not Implemented Yet")
-            :isLoading?buildClauseShimmer(context): getPrePaidClauseWidget(clause));
+            :isLoading?buildClauseShimmer(context): getClauseWidget(clause));
   }
 
-  getPrePaidClauseWidget(MaxscribePrepaidTransactionModel? clause) {
+  getClauseWidget(MaxscribeJobOrderModel? clause) {
     Widget spaceBelowListTile = SizedBox(
       height: 15,
     );
@@ -91,7 +90,7 @@ class _PrePaidClauseDetailScreenState extends State<PrePaidClauseDetailScreen>
             body: SingleChildScrollView(
               child: Column(
                 children: [
-                 PrePaidClauseListItem(clause: clause),
+                  ClauseListItem(clause: clause),
                   /* SizedBox(
                         height: 10,
                       ), */
@@ -249,7 +248,7 @@ class _PrePaidClauseDetailScreenState extends State<PrePaidClauseDetailScreen>
                   ), */
             floatingActionButton: Align(
               alignment: Alignment.bottomCenter,
-              child: ApproveAndRejectButton(() {}, () {}),
+              child: null
             ),
             floatingActionButtonLocation:
                 FloatingActionButtonLocation.centerFloat,

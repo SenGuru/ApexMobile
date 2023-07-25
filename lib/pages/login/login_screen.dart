@@ -3,9 +3,9 @@ import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:steno/api/apiservice.dart";
 import "package:steno/api/generated/code/swagger.swagger.dart";
 import "package:steno/main.dart";
-import 'package:steno/pages/home/home_page.dart';
+import 'package:steno/pages/home/home_screen.dart';
 import "package:http/http.dart" as http;
-import 'package:steno/widgets/login_control_and_show_error.dart';
+import 'package:steno/widgets/login_control_and_show_error_widget.dart';
 class LoginPage extends StatelessWidget{
     final usernameController = TextEditingController(text: 'skumaresan@stenograph.com');
       final passwordController = TextEditingController(text: 'Senguru123');

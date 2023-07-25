@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:pagination_view/pagination_view.dart';
 import 'package:steno/api/apiservice.dart';
-import 'package:steno/pages/users/users_list_item.dart';
-import '../../api/generated/code/swagger.swagger.dart';
-import '../../widgets/no_data_list.dart';
-import '../../widgets/shimmer.dart';
+import 'package:steno/pages/prepaid/prepaid_list_item_widget.dart';
 
-class UserListWidget extends StatefulWidget {
+import '../../api/generated/code/swagger.swagger.dart';
+import '../../widgets/no_data_list_screen.dart';
+import '../../widgets/shimmer.dart';
+class PrePaidClauseListWidget extends StatefulWidget {
   String? keyword;
-  UserListWidget({Key? key, this.keyword}) : super(key: key);
+  PrePaidClauseListWidget({Key? key, this.keyword}) : super(key: key);
 
   @override
-  State<UserListWidget> createState() => _UserListWidgetState();
+  State<PrePaidClauseListWidget> createState() => _PrePaidClauseListWidgetState();
 }
 
-class _UserListWidgetState extends State<UserListWidget> {
-  List<UserModel> _clauses = [];
+
+class _PrePaidClauseListWidgetState extends State<PrePaidClauseListWidget> {
+  List<MaxscribePrepaidTransactionModel> _clauses = [];
   var scrollcontroller = ScrollController();
 
   PaginationViewType? paginationViewType;
@@ -28,8 +29,8 @@ class _UserListWidgetState extends State<UserListWidget> {
   bool isLoading = true;
 
   _loadMore() async {
-    if (_hasNextPage == true &&
-        _isLoadMoreRunning == false &&
+      if (_hasNextPage == true &&
+          _isLoadMoreRunning == false &&
         scrollcontroller.position.extentAfter < 300) {
       setState(() {
         _isLoadMoreRunning = true; // Display a progress indicator at the bottom
@@ -38,14 +39,14 @@ class _UserListWidgetState extends State<UserListWidget> {
       try {
         var api = ApiService();
 
-        var seeResult = await api.getUserInformation(
+        var seeResult = await api.getMaxscribePrepaidMinuteTransactions(
             pageNumber: page, keyword: widget.keyword);
-    print("$seeResult");
+    print("seeresult: $seeResult");
 
         /*   if (seeResult.success) {
           final List<ContractModel> fetchedPosts = seeResult.result!.model!;
         } */
-        final List<UserModel> fetchedPosts = seeResult.result!.model!;
+        final List<MaxscribePrepaidTransactionModel> fetchedPosts = seeResult.result!.model!;
             print("in Load More 3");
     print(fetchedPosts);
 
@@ -81,13 +82,13 @@ class _UserListWidgetState extends State<UserListWidget> {
         try{
 
         
-      var r = await api.getUserInformation(keyword: widget.keyword);
+      var r = await api.getMaxscribePrepaidMinuteTransactions(keyword: widget.keyword);
               print("in Do Load 2");
               print(r.success);
       if (r.success) {
         setState(() {
           _clauses = r.result!.model!;
-                  print("THESE ARE THE CLAUSESSS$_clauses");
+                  print("clause:$_clauses");
                           
 
 
@@ -142,23 +143,23 @@ class _UserListWidgetState extends State<UserListWidget> {
     super.dispose();
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Container(
         child: (_clauses.length == 0 && emptyList)
             ? NoDataList(label: 'No Clauses Available')
-            : Column( 
+            : Column(
                 children: [
                   Expanded(
-                      child: Container(
-                    decoration: BoxDecoration(color: Colors.white),
+                      child: SizedBox(
+                        height: 400,
                     child: ListView.builder(
                       itemBuilder: ((context, index) {
                         if (isLoading) {
-                          return buildClauseShimmer(context);
+                          return buildPrepaidShimmer(context);
+                          
                         } else {
-                          return UserListItem(
+                          return PrePaidClauseListItem(
                             clause: _clauses[index],
                             flag: flag,
                           );

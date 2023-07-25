@@ -1,6 +1,6 @@
 import "package:flutter/material.dart";
 import 'package:steno/api/apiservice.dart';
-import 'package:steno/pages/home/home_page.dart';
+import 'package:steno/pages/home/home_screen.dart';
 
 import '../../api/generated/code/swagger.swagger.dart';
 class UsersPage extends StatelessWidget{
@@ -50,7 +50,6 @@ class UserListItemWidget extends StatelessWidget{
   UserListItemWidget(UserModel clause){
     name=clause.firstName[0].toUpperCase()+clause.firstName.substring(1)+" "+clause.lastName[0].toUpperCase()+clause.lastName.substring(1);
     pfp=clause.profilePhotoFilePath;
-    print("PFP IS: $adminw");
     adminw=clause.userTypeName;
 
       

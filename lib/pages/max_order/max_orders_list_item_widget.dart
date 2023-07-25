@@ -18,13 +18,6 @@ class ClauseListItem extends StatelessWidget {
         child: OrdersListItemWidget(clause),
         
              onTap: () {
-          /* Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) =>
-                    ClauseDetailScreen(clauseId: clause.tenantClauseId)),
-          );
-        }); */
           flag
               ? null
               : Navigator.push(

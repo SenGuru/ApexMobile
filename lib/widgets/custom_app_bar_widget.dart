@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:steno/pages/login/login_page.dart';
+import 'package:steno/pages/login/login_screen.dart';
 
 PreferredSizeWidget customAppBar(
     {required BuildContext context,

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:pagination_view/pagination_view.dart';
 import 'package:steno/api/apiservice.dart';
 import '../../api/generated/code/swagger.swagger.dart';
-import '../../widgets/no_data_list.dart';
+import '../../widgets/no_data_list_screen.dart';
 import '../../widgets/shimmer.dart';
-import 'max_orders_list_item.dart';
+import 'max_orders_list_item_widget.dart';
 
 class ClauseListWidget extends StatefulWidget {
   String? keyword;

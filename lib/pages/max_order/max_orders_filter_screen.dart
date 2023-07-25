@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:toggle_switch/toggle_switch.dart';
-import '../../widgets/custom_elevated_button.dart';
-import '../../widgets/filter_screen_search_bar.dart';
-import '../../widgets/filter_search_dropdown.dart';
+import '../../widgets/custom_elevated_button_widget.dart';
+import '../../widgets/filter_screen_search_bar_widget.dart';
+import '../../widgets/filter_search_dropdown_widget.dart';
 import '../../widgets/preferred_size_widget.dart';
-import '../../widgets/section_text_label.dart';
+import '../../widgets/section_text_label_widget.dart';
 import '../../widgets/select_service.dart';
 
 class ClauseFilterScreen extends StatelessWidget {

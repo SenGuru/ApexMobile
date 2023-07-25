@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
-import 'package:steno/pages/prepaid/prepaid_detail_screen%20copy.dart';
-import 'package:steno/pages/prepaid/prepaid_page.dart';
+import 'package:steno/pages/prepaid/prepaid_detail_screen.dart';
 import 'package:steno/widgets/order_list_item_widget.dart';
 import 'package:steno/widgets/prepaid_minutes.dart';
 

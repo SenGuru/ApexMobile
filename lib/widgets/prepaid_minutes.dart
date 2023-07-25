@@ -1,8 +1,7 @@
 import "package:flutter/material.dart";
 import "package:intl/intl.dart";
 import "package:steno/api/generated/code/swagger.swagger.dart";
-import 'package:steno/pages/prepaid/prepaid_page.dart';
-import 'package:steno/pages/prepaid/prepaid_details.dart';
+import 'package:steno/pages/prepaid/prepaid_details_screen.dart';
 class PrePaidOrderListItems extends StatelessWidget{
   String? customerPKC="";
   bool autoExpiration=false;

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
 
-import '../pages/order/orderdetails.dart';
+import '../pages/max_order/order_details_screen.dart';
 
 
 class OrdersListItemWidget extends StatelessWidget{

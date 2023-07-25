@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
-import 'package:steno/pages/home/home_page.dart';
-import 'package:steno/pages/login/login_page.dart';
-import 'package:steno/pages/order/max_orders_list_screen.dart';
-import 'package:steno/pages/prepaid/prepaid_list_screen%20copy.dart'; 
-import 'package:steno/pages/order/orderdetails.dart';
-import 'package:steno/pages/order/orderfilters.dart';
-import 'package:steno/pages/prepaid/prepaid_details.dart';
-import 'package:steno/pages/prepaid/prepaid_page.dart';
-import 'package:steno/pages/users/max_orders_list_screen.dart';
-import 'package:steno/pages/users/users_page.dart';
+import 'package:steno/pages/home/home_screen.dart';
+import 'package:steno/pages/login/login_screen.dart';
+import 'package:steno/pages/max_order/max_orders_list_screen.dart';
+import 'package:steno/pages/prepaid/prepaid_list_screen.dart'; 
+import 'package:steno/pages/max_order/order_details_screen.dart';
+import 'package:steno/pages/prepaid/prepaid_details_screen.dart';
+import 'package:steno/pages/users/users_list_screen.dart';
+import 'package:steno/pages/users/users_screen.dart';
 import 'package:steno/test.dart';
 import "package:http/http.dart" as http;
 

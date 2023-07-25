@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:pagination_view/pagination_view.dart';
-import 'package:steno/pages/home/home_page.dart';
-import 'package:steno/pages/prepaid/prepaid_minutesfilter.dart';
+import 'package:steno/pages/home/home_screen.dart';
+import 'package:steno/pages/prepaid/prepaid_minutes_filter_screen.dart';
 import '../../api/generated/code/swagger.swagger.dart';
 import 'max_orders_list_widget.dart';
 
