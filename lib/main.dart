@@ -45,6 +45,34 @@ class AppsAreCoolState extends State{
   Widget build(BuildContext context){
     return Scaffold(
       body:mainScreens[_selectedIndex],
+      appBar: _selectedIndex==0?AppBar(
+        title: Text("Home"),
+      ):null,
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(child: Text('What')),
+            ListTile(
+              title: Text("Hello"),
+            ),
+            Container(height:300),
+            ListTile(
+              title: SizedBox(
+              height:50,
+              width:20,
+              child: ElevatedButton(onPressed: (){
+              
+  Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (context) => LoginPage(),
+    ),);
+            }, child: Text("Sign Out")),
+            ),
+            )
+          ],
+        ),
+      ),
       bottomNavigationBar: BottomNavigationBar(
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.home), label:"Home"),
