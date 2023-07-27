@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:toggle_switch/toggle_switch.dart';
-
 import '../../widgets/custom_elevated_button_widget.dart';
 import '../../widgets/filter_screen_search_bar_widget.dart';
 import '../../widgets/filter_search_dropdown_widget.dart';
@@ -14,125 +12,153 @@ class PrePaidClauseFilterScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+    GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
     return Scaffold(
-      key: _scaffoldKey,
-      appBar: customFilterScreenAppBar(context: context, key: _scaffoldKey),
+      key: scaffoldKey,
+      appBar: customFilterScreenAppBar(context: context, key: scaffoldKey),
       body: Container(
-        margin: EdgeInsets.only(left: 20, right: 30, top: 20, bottom: 90),
+        margin:  const EdgeInsets.only(left: 20, right: 30, top: 20, bottom: 90),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              const Text(
                 'Filter By',
                 style: TextStyle(
       fontSize: 16,
       fontWeight: FontWeight.w600,
       color: Color.fromRGBO(34, 43, 69, 1)),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
-              SectionTextLabel('Search Text'),
               SizedBox(
+                height:400,
+                child: ListView(
+                  padding: EdgeInsets.zero,
+                children: [
+              SectionTextLabel('Search Text'),
+              const SizedBox(
                 height: 5,
               ),
               FilterScreenSearchBar(onChanged: (value) => {}),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
-              SectionTextLabel('Risk Type'),
-              SizedBox(
+              SectionTextLabel('Start Date'),
+              const SizedBox(
                 height: 5,
               ),
               FilterSearchDropDown(
                   items: SelectService.getTextList(SelectService.itemsWithAll(
                       SelectService.clauseRiskTypes())),
                   onChange: (value) => {}),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
-              SectionTextLabel('Importance'),
-              SizedBox(
+              SectionTextLabel('End Date'),
+              const SizedBox(
                 height: 5,
               ),
               FilterSearchDropDown(
                   items: SelectService.getTextList(SelectService.itemsWithAll(
                       SelectService.clauseImportanceTypes())),
                   onChange: (value) => {}),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               SectionTextLabel('Contract Types'),
-              SizedBox(
+              const SizedBox(
                 height: 5,
               ),
               FilterSearchDropDown(
                   items: SelectService.getTextList(SelectService.itemsWithAll(
                       SelectService.contractTypes())),
                   onChange: (value) => {}),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
-              SectionTextLabel('Clause Status'),
-              SizedBox(
+              SectionTextLabel('Billed Status'),
+              const SizedBox(
                 height: 5,
               ),
               FilterSearchDropDown(
                   items: SelectService.getTextList(SelectService.itemsWithAll(
                       SelectService.clauseStatusTypes())),
                   onChange: (value) => {}),
-              SizedBox(
-                height: 35,
+              const SizedBox(
+                height: 20,
               ),
-              Text(
+              SectionTextLabel('Payment Status'),
+              const SizedBox(
+                height: 5,
+              ),
+              FilterSearchDropDown(
+                  items: SelectService.getTextList(SelectService.itemsWithAll(
+                      SelectService.clauseStatusTypes())),
+                  onChange: (value) => {}),
+              const SizedBox(
+                height: 20,
+              ),
+              SectionTextLabel('Service Name'),
+              const SizedBox(
+                height: 5,
+              ),
+              FilterSearchDropDown(
+                  items: SelectService.getTextList(SelectService.itemsWithAll(
+                      SelectService.clauseStatusTypes())),
+                  onChange: (value) => {}),
+              const SizedBox(
+                height: 20,
+              ),
+              SectionTextLabel('Product Name'),
+              const SizedBox(
+                height: 5,
+              ),
+              FilterSearchDropDown(
+                  items: SelectService.getTextList(SelectService.itemsWithAll(
+                      SelectService.clauseStatusTypes())),
+                  onChange: (value) => {}),
+              ],
+              ),
+              
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              
+              
+              const Text(
                 'Sort By',
                 style: TextStyle(
       fontSize: 16,
       fontWeight: FontWeight.w600,
       color: Color.fromRGBO(34, 43, 69, 1)),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
+              SectionTextLabel('Field Name'),
+              const SizedBox(
+                height: 5,
+              ),
               FilterSearchDropDown(
-                  items: ['Date', 'Contract Type', 'Contract Status'],
-                  onChange: () {}),
-              SizedBox(
-                height: 30,
+                  items: SelectService.getTextList(SelectService.itemsWithAll(
+                      SelectService.clauseStatusTypes())),
+                  onChange: (value) => {}),
+                  const SizedBox(
+                height: 20,
               ),
-              ToggleSwitch(
-                minWidth: 90.0,
-                cornerRadius: 20.0,
-                activeBgColors: [
-                  [Colors.green[800]!],
-                  [Colors.red[800]!]
-                ],
-                activeFgColor: Colors.white,
-                inactiveBgColor: Colors.grey,
-                inactiveFgColor: Colors.white,
-                initialLabelIndex: 1,
-                totalSwitches: 2,
-                labels: ['True', 'False'],
-                radiusStyle: true,
-                onToggle: (index) {
-                  print('switched to: $index');
-                },
-              ),
-              /* FilterScreenListTile(Icon(Icons.calendar_month_outlined), 'Date',
-                  Icon(Icons.filter_list)), */
-              /*  SizedBox(
+              SectionTextLabel('Sort Order'),
+              const SizedBox(
                 height: 5,
               ),
-              FilterScreenListTile(Icon(Icons.calendar_month_outlined),
-                  'Contract Type', Icon(Icons.filter_list)),
-              SizedBox(
-                height: 5,
-              ),
-              FilterScreenListTile(Icon(Icons.calendar_month_outlined),
-                  'Contract Status', Icon(Icons.filter_list)), */
-            ],
+              FilterSearchDropDown(
+                  items: SelectService.getTextList(SelectService.itemsWithAll(
+                      SelectService.clauseStatusTypes())),
+                  onChange: (value) => {}),
+              
+              ],
           ),
         ),
       ),

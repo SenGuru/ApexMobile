@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class SectionTextLabel extends StatelessWidget {
   final String _text;
 
-  SectionTextLabel(this._text) {}
+  SectionTextLabel(this._text, {super.key}) {}
 
   @override
   Widget build(BuildContext context) {
@@ -20,14 +20,13 @@ class SectionTextLabel extends StatelessWidget {
 class SectionTextRightSideLabel extends StatelessWidget {
   final String _text;
 
-  SectionTextRightSideLabel(this._text) {}
+  const SectionTextRightSideLabel(this._text, {super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 100,
       height: 25,
-      color: Colors.white,
       child: Center(
         child: Text(
           _text,

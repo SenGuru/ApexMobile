@@ -10,7 +10,7 @@ PreferredSizeWidget customFilterScreenAppBar(
       backgroundColor: Theme.of(context).primaryColor,
       automaticallyImplyLeading: true,
       elevation: 0,
-      title: Text(
+      title: const Text(
         'Search Filter',
         style: TextStyle(
             color: Colors.white, fontWeight: FontWeight.w700, fontSize: 20),
@@ -19,10 +19,9 @@ PreferredSizeWidget customFilterScreenAppBar(
           ? [
               TextButton(
                   onPressed: () {},
-                  child: Text(
+                  child: const Text(
                     'Reset',
                     style: TextStyle(
-                        color: Colors.white,
                         fontWeight: FontWeight.bold,
                         fontSize: 12),
                   ))

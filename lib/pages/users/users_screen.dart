@@ -1,41 +1,36 @@
+// ignore_for_file: must_be_immutable, non_constant_identifier_names, prefer_typing_uninitialized_variables
+
 import "package:flutter/material.dart";
-import 'package:steno/api/apiservice.dart';
-import 'package:steno/pages/home/home_screen.dart';
 
 import '../../api/generated/code/swagger.swagger.dart';
+import '../../widgets/custom_app_bars.dart';
 class UsersPage extends StatelessWidget{
   String UserListItemWidgetName="Guru";
  
-UsersPage(){
-
-}
+UsersPage({super.key});
   Widget build(BuildContext context){
     return Scaffold(
       appBar:AppBar(
-        backgroundColor: Colors.white,
           automaticallyImplyLeading: false,
         title:customappbargeneric(pagename: "Users",)
       ),
-      body:Container(
-        
-        child: Column(
-          children: [
-          SizedBox(
-                height: 670,
-                child: ListView(
-                  padding:EdgeInsets.zero,
-                  children: [
-            
-                  ],
-                ),
-              )
+      body:Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+        SizedBox(
+              height: 670,
+              child: ListView(
+                padding:EdgeInsets.zero,
+                children: const [
+          
+                ],
+              ),
+            )
 
-              
-              
-              
-          ],
-          crossAxisAlignment: CrossAxisAlignment.center,
-        ),
+            
+            
+            
+        ],
       )
     );
   }
@@ -47,8 +42,8 @@ class UserListItemWidget extends StatelessWidget{
   var pfp;
   Color color= Colors.purple;
   var adminw;
-  UserListItemWidget(UserModel clause){
-    name=clause.firstName[0].toUpperCase()+clause.firstName.substring(1)+" "+clause.lastName[0].toUpperCase()+clause.lastName.substring(1);
+  UserListItemWidget(UserModel clause, {super.key}){
+    name="${clause.firstName[0].toUpperCase()}${clause.firstName.substring(1)} ${clause.lastName[0].toUpperCase()}${clause.lastName.substring(1)}";
     pfp=clause.profilePhotoFilePath;
     adminw=clause.userTypeName;
 
@@ -61,14 +56,14 @@ class UserListItemWidget extends StatelessWidget{
         Row(
                 children: [
                   Container(width:20),
-                  CircleAvatar(),
+                  const CircleAvatar(),
                   Container(width:5),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("$name"),
+                      Text(name),
                       Container(height:0),
-                      Container(padding: EdgeInsets.all(3), child:Text("$adminw", style: TextStyle(color: Colors.white),), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.circular(20)))
+                      Container(padding: const EdgeInsets.all(3), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.circular(20)), child:Text("$adminw"))
                       
                     ],
                   )

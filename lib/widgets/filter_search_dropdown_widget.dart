@@ -3,7 +3,7 @@ import "package:flutter/material.dart";
 class FilterSearchDropDown extends StatelessWidget {
   final List<String> items;
   final Function onChange;
-  FilterSearchDropDown({required this.items, required this.onChange, Key? key})
+  const FilterSearchDropDown({required this.items, required this.onChange, Key? key})
       : super(key: key);
 
   @override
@@ -23,7 +23,7 @@ class FilterSearchDropDown extends StatelessWidget {
           filled: true,
           hintStyle: TextStyle(color: Colors.grey[800]),
           hintText: "All",
-          fillColor: Color.fromRGBO(183, 223, 250, 1)),
+          fillColor: const Color.fromRGBO(183, 223, 250, 1)),
     );
   }
 }

@@ -1,5 +1,6 @@
+// ignore_for_file: must_be_immutable, prefer_const_constructors, type_init_formals
+
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
 import 'package:steno/widgets/order_list_item_widget.dart';
 import 'max_order_detail_screen.dart';
@@ -35,8 +36,7 @@ class ClauseListItem extends StatelessWidget {
         margin: EdgeInsets.only(bottom: 5),
         decoration: BoxDecoration(
             // borderRadius: BorderRadius.circular(20),
-            color: Colors.white,
-            boxShadow: [
+            boxShadow: const [
               BoxShadow(
                 color: Colors.grey,
                 spreadRadius: 1.0,

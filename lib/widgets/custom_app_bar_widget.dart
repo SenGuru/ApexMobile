@@ -12,12 +12,12 @@ PreferredSizeWidget customAppBar(
       elevation: 0,
       title: Text(
         label,
-        style: TextStyle(
-            color: Colors.white, fontWeight: FontWeight.bold, fontSize: 20),
+        style: const TextStyle(
+            fontWeight: FontWeight.bold, fontSize: 20),
       ),
       leading: isMainWindow
-          ? new IconButton(
-              icon: new Icon(Icons.notes),
+          ? IconButton(
+              icon: const Icon(Icons.notes),
               onPressed: () => {key.currentState!.openDrawer()},
             )
           : null,
@@ -33,12 +33,11 @@ PreferredSizeWidget customAppBar(
                 },
                 icon: Stack(
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.notifications_outlined,
-                      color: Colors.white,
                       size: 30,
                     ),
-                    new Positioned(
+                    Positioned(
                       // draw a red marble
                       top: 7,
                       left: 15,
@@ -48,7 +47,7 @@ PreferredSizeWidget customAppBar(
                         width: 10,
                         decoration: BoxDecoration(
                             color: Colors.red,
-                            border: Border.all(color: Colors.white, width: 2),
+                            border: Border.all(width: 2),
                             shape: BoxShape.circle),
                       ),
                     )

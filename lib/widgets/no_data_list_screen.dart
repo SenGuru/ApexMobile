@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class NoDataList extends StatelessWidget {
   final String label;
   const NoDataList({
-    required String this.label,
+    required this.label,
     Key? key,
   }) : super(key: key);
 
@@ -13,7 +13,7 @@ class NoDataList extends StatelessWidget {
         child: Column(
       children: [
      //   Image.asset('assets/images/nodata.png'),
-        SizedBox(
+        const SizedBox(
           height: 2,
         ),
         Text(label),

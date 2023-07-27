@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable, empty_catches, avoid_print
+
 import 'package:flutter/material.dart';
 import 'package:pagination_view/pagination_view.dart';
 import 'package:steno/api/apiservice.dart';
@@ -33,25 +35,16 @@ class _PrePaidClauseListWidgetState extends State<PrePaidClauseListWidget> {
           _isLoadMoreRunning == false &&
         scrollcontroller.position.extentAfter < 300) {
       setState(() {
-        _isLoadMoreRunning = true; // Display a progress indicator at the bottom
+        _isLoadMoreRunning = true; 
       });
-      page += 1; // Increase _page by 1
+      page += 1;
       try {
         var api = ApiService();
 
         var seeResult = await api.getMaxscribePrepaidMinuteTransactions(
             pageNumber: page, keyword: widget.keyword);
-    print("seeresult: $seeResult");
-
-        /*   if (seeResult.success) {
-          final List<ContractModel> fetchedPosts = seeResult.result!.model!;
-        } */
         final List<MaxscribePrepaidTransactionModel> fetchedPosts = seeResult.result!.model!;
-            print("in Load More 3");
-    print(fetchedPosts);
-
-        // return [];
-        if (fetchedPosts.length > 0) {
+        if (fetchedPosts.isNotEmpty) {
           setState(() {
             _clauses.addAll(fetchedPosts);
           });
@@ -63,7 +56,6 @@ class _PrePaidClauseListWidgetState extends State<PrePaidClauseListWidget> {
           });
         }
       } catch (err) {
-        print('Something went wrong!');
       }
 
       setState(() {
@@ -74,7 +66,6 @@ class _PrePaidClauseListWidgetState extends State<PrePaidClauseListWidget> {
 
   Future<void> doLoad() async {
     // showProgress();
-        print("in Do Load 1");
 
     isLoading = true;
     var api = ApiService();
@@ -83,26 +74,16 @@ class _PrePaidClauseListWidgetState extends State<PrePaidClauseListWidget> {
 
         
       var r = await api.getMaxscribePrepaidMinuteTransactions(keyword: widget.keyword);
-              print("in Do Load 2");
-              print(r.success);
       if (r.success) {
         setState(() {
           _clauses = r.result!.model!;
-                  print("clause:$_clauses");
-                          
-
-
-          if (_clauses.length == 0) {
+          if (_clauses.isEmpty) {
             emptyList = true;
           } else {
             emptyList = false;
-            print("The earth is flat");
           }
         });
       } else {
-        var a=r.errorMsg;
-        print("r.result: $a");
-        print("clause:$_clauses");
         setState(() {
           _clauses = [];
           emptyList = true;
@@ -110,9 +91,7 @@ class _PrePaidClauseListWidgetState extends State<PrePaidClauseListWidget> {
       }
         }
         catch(excep){
-                            print("in Do Load err");
 
-          print(excep);
         }
     } 
     
@@ -146,8 +125,8 @@ class _PrePaidClauseListWidgetState extends State<PrePaidClauseListWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
-        child: (_clauses.length == 0 && emptyList)
-            ? NoDataList(label: 'No Clauses Available')
+        child: (_clauses.isEmpty && emptyList)
+            ? const NoDataList(label: 'No Clauses Available')
             : Column(
                 children: [
                   Expanded(
@@ -170,24 +149,13 @@ class _PrePaidClauseListWidgetState extends State<PrePaidClauseListWidget> {
                     ),
                   )),
                   if (_isLoadMoreRunning == true)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10, bottom: 40),
+                    const Padding(
+                      padding: EdgeInsets.only(top: 10, bottom: 40),
                       child: Center(
                         child: CircularProgressIndicator(),
                       ),
                     ),
-
-                  // When nothing else to load
-                  if (_hasNextPage == false)
-                    Container(
-                        /*   padding: const EdgeInsets.only(
-                                      top: 30, bottom: 40),
-                                  color: Colors.amber,
-                                  child: Center(
-                                    child: Text(
-                                        'You have fetched all of the content'),
-                                  ), */
-                        ),
+                  
                 ],
               ));
   }

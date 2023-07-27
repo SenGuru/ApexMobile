@@ -1,35 +1,40 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:shimmer/shimmer.dart';
 
+// ignore: deprecated_member_use
+ var brightness = SchedulerBinding.instance.window.platformBrightness;
+ bool isDarkMode = brightness == Brightness.dark;
 class CustomShimmerWidget extends StatelessWidget {
   final double width;
   final double height;
   final ShapeBorder shapeBorder;
   const CustomShimmerWidget.rectangular(
-      {required this.width, required this.height})
+      {super.key, required this.width, required this.height})
       : this.shapeBorder = const RoundedRectangleBorder();
 
   const CustomShimmerWidget.circular(
-      {required this.width,
+      {super.key, required this.width,
       required this.height,
       this.shapeBorder = const CircleBorder()});
 
   @override
   Widget build(BuildContext context) {
+    print(brightness);
     return Shimmer.fromColors(
       child: Container(
         width: width,
         height: height,
         decoration: ShapeDecoration(
-          color: Colors.grey[400]!,
+          color: isDarkMode?Color.fromARGB(255, 177, 137, 137):Color.fromARGB(255, 193, 26, 26),
           shape: shapeBorder,
         ),
       ),
       // baseColor: Colors.red,
-      baseColor: Colors.grey.shade300,
+      baseColor: isDarkMode?Color.fromARGB(255, 174, 74, 38):Color.fromARGB(255, 35, 182, 96),
       // highlightColor: Colors.blue,
-      highlightColor: Colors.grey.shade100,
-      period: Duration(seconds: 3),
+      highlightColor: Colors.grey,
+      period: const Duration(seconds: 1),
     );
   }
 }

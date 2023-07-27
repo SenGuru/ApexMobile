@@ -1,9 +1,10 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
 import 'package:steno/pages/prepaid/prepaid_detail_screen.dart';
-import 'package:steno/widgets/order_list_item_widget.dart';
-import 'package:steno/widgets/prepaid_minutes.dart';
+import '../../widgets/prepaid_minutes_item_widget.dart';
 
 class PrePaidClauseListItem extends StatelessWidget {
   final MaxscribePrepaidTransactionModel clause;

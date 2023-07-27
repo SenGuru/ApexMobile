@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors, prefer_final_fields, avoid_init_to_null, avoid_print, type_init_formals
+
 import 'package:steno/api/apiservice.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +13,7 @@ import 'max_orders_list_item_widget.dart';
 
 class ClauseDetailScreen extends StatefulWidget {
   final num clauseId;
-  ClauseDetailScreen({required num this.clauseId, Key? key})
+  const ClauseDetailScreen({required num this.clauseId, Key? key})
       : super(key: key);
 
   @override
@@ -42,7 +44,6 @@ class _ClauseDetailScreenState extends State<ClauseDetailScreen>
         });
       }
     } finally {
-      // hideProgress();
       isLoading = false;
     }
   }
@@ -73,7 +74,7 @@ class _ClauseDetailScreenState extends State<ClauseDetailScreen>
   }
 
   getClauseWidget(MaxscribeJobOrderModel? clause) {
-    Widget spaceBelowListTile = SizedBox(
+    Widget spaceBelowListTile = const SizedBox(
       height: 15,
     );
     Icon otherIcons = Icon(
@@ -83,67 +84,62 @@ class _ClauseDetailScreenState extends State<ClauseDetailScreen>
     );
     return (clause == null)
         ? NoDataList(label: "Clause Details Not Implemented Yet")
-        : /* Container(
-            color: Theme.of(context).scaffoldBackgroundColor,
-            child: Text(clause.tenantClauseName)); */
+        :
         Scaffold(
             body: SingleChildScrollView(
               child: Column(
                 children: [
                   ClauseListItem(clause: clause),
-                  /* SizedBox(
-                        height: 10,
-                      ), */
                   DefaultTabController(
                       length: 8,
                       initialIndex: 0,
                       child: Column(
                         children: [
                           Container(
-                            color: Colors.white,
-                            child: new TabBar(
+                            
+                            child: TabBar(
                               controller: _controller,
                               labelColor: Theme.of(context).primaryColor,
                               indicatorColor: Theme.of(context).primaryColor,
                               unselectedLabelColor: Theme.of(context).paleBlue,
                               isScrollable: true,
                               tabs: [
-                                new Tab(
+                                Tab(
                                     child: Text('Info',
                                         style: Theme.of(context)
                                             .sectionTextStyle)),
-                                new Tab(
+                                Tab(
                                     child: Text('Document',
                                         style: Theme.of(context)
                                             .sectionTextStyle)),
-                                new Tab(
+                                Tab(
                                     child: Text('Templates',
                                         style: Theme.of(context)
                                             .sectionTextStyle)),
-                                new Tab(
+                                Tab(
                                     child: Text('Attributes',
                                         style: Theme.of(context)
                                             .sectionTextStyle)),
-                                new Tab(
+                                Tab(
                                     child: Text('Entities',
                                         style: Theme.of(context)
                                             .sectionTextStyle)),
-                                new Tab(
+                                Tab(
                                     child: Text('Contracts',
                                         style: Theme.of(context)
                                             .sectionTextStyle)),
-                                new Tab(
+                                Tab(
                                     child: Text('Revisions',
                                         style: Theme.of(context)
                                             .sectionTextStyle)),
-                                new Tab(
+                                Tab(
                                     child: Text('Activities',
                                         style: Theme.of(context)
                                             .sectionTextStyle)),
                               ],
                             ),
                           ),
-                          Container(
+                          SizedBox(
                             height: MediaQuery.of(context).size.height * 0.56,
                             child:
                                 TabBarView(controller: _controller, children: [
@@ -154,38 +150,6 @@ class _ClauseDetailScreenState extends State<ClauseDetailScreen>
                                     SizedBox(
                                       height: 10,
                                     ),
-                                    /*  Container(
-                                                margin: EdgeInsets.only(
-                                                    left: 15, ),
-                                                child: SectionTextLabel(
-                                                    'Associated Business Entities')), */
-                                    /* Container(
-                                              height: 100,
-                                              margin: EdgeInsets.symmetric(
-                                                  horizontal: 10),
-                                              child: ListView.builder(
-                                                itemBuilder: (context, index) =>
-                                                    Container(
-                                                  margin: EdgeInsets.only(
-                                                      bottom: 10),
-                                                  decoration: BoxDecoration(
-                                                      color: Color.fromRGBO(
-                                                          101, 115, 207, 0.2),
-                                                      border: Border.all(
-                                                          color: Theme.of(
-                                                                  context)
-                                                              .primaryColor)),
-                                                  child: ListTile(
-                                                    leading: Icon(Icons.group),
-                                                    title: Text(
-                                                        'Business Entity 1  Name in Full'),
-                                                    subtitle: Text(
-                                                        '987 Blaise Drive Suite 420'),
-                                                  ),
-                                                ),
-                                                itemCount: 2,
-                                              ),
-                                            ), */
                                     Container(
                                         margin: EdgeInsets.only(
                                             left: 15, bottom: 5),
@@ -193,38 +157,6 @@ class _ClauseDetailScreenState extends State<ClauseDetailScreen>
                                     CustomListTile(
                                         'View Clause', otherIcons, () {}),
                                     spaceBelowListTile,
-                                    /*  Container(
-                                        margin: EdgeInsets.only(
-                                            left: 15, bottom: 5),
-                                        child: SectionTextLabel('Others')),
-                                    CustomListTile(
-                                        'Attributes', otherIcons, () {}),
-                                    spaceBelowListTile,
-                                    CustomListTile(
-                                        'Associated Business Entities',
-                                        otherIcons,
-                                        () {}),
-                                    spaceBelowListTile,
-                                    CustomListTile(
-                                        'Templates', otherIcons, () {}),
-                                    spaceBelowListTile,
-                                    CustomListTile(
-                                        'Contracts', otherIcons, () {}),
-                                    spaceBelowListTile,
-                                    CustomListTile(
-                                        'Workflow', otherIcons, () {}),
-                                    spaceBelowListTile,
-                                    CustomListTile(
-                                        'Revisions', otherIcons, () {}),
-                                    spaceBelowListTile,
-                                    CustomListTile(
-                                        'Activities', otherIcons, () {}),
-                                    spaceBelowListTile,
-                                    spaceBelowListTile,
-                                    spaceBelowListTile, */
-                                    /*spaceBelowListTile,
-                                    spaceBelowListTile,
-                                    spaceBelowListTile, */
                                   ],
                                 ),
                               ),
@@ -242,10 +174,6 @@ class _ClauseDetailScreenState extends State<ClauseDetailScreen>
                 ],
               ),
             ),
-            /*  Align(
-                  alignment: Alignment.bottomCenter,
-                  child: ApproveAndRejectButton(() {}, () {}),
-                  ), */
             floatingActionButton: Align(
               alignment: Alignment.bottomCenter,
               child: null

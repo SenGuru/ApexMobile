@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable, prefer_initializing_formals, prefer_typing_uninitialized_variables
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
@@ -9,14 +11,14 @@ class OrdersListItemWidget extends StatelessWidget{
   num order=5;
   MaxscribeJobOrderModel? clause;
   
-  var jobName=null;
+  var jobName;
   var servicename;
   var productname;
   var apexReceivedDate;
   var customerPKC;
   var prepaidMinutes;
-  var formatDate=new DateFormat("MM/dd/yy").add_jm();
-  OrdersListItemWidget(MaxscribeJobOrderModel? clause){
+  var formatDate=DateFormat("MM/dd/yy").add_jm();
+  OrdersListItemWidget(MaxscribeJobOrderModel? clause, {super.key}){
     jobName=clause?.maxscribeJobName;
     servicename=clause?.maxscribeJobServiceName; //
     productname=clause?.maxscribeJobSourceTypeName; //
@@ -44,7 +46,6 @@ class OrdersListItemWidget extends StatelessWidget{
           width:400,
           child: ElevatedButton(
             style:ElevatedButton.styleFrom(
-              backgroundColor: Colors.white,
               shape:RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20)
               )
@@ -59,16 +60,16 @@ class OrdersListItemWidget extends StatelessWidget{
             child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(height:20),
+          const SizedBox(height:20),
           Column(
             
             crossAxisAlignment: CrossAxisAlignment.start, 
             children: [
               Row(
                 children: [
-              Container(
+              SizedBox(
                 width:300,
-                child: Text("${clause!.maxscribeJobName}",overflow: TextOverflow.ellipsis, textScaleFactor: 1.5 , style: TextStyle(fontWeight: FontWeight.w500, color:Colors.black),),
+                child: Text("${clause!.maxscribeJobName}",overflow: TextOverflow.ellipsis, textScaleFactor: 1.5 , style: const TextStyle(fontWeight: FontWeight.w500,),),
                 
               ),
 
@@ -80,42 +81,40 @@ class OrdersListItemWidget extends StatelessWidget{
                   
                   Container(width:0),
                   Container(
-                padding:EdgeInsets.all(5),
+                padding:const EdgeInsets.all(5),
                 decoration: BoxDecoration(
-                  color:Color.fromARGB(255, 0, 59, 118), 
+                  color:const Color.fromARGB(255, 0, 59, 118), 
                   borderRadius: BorderRadius.circular(12)
                 ),
-                child:Text("${servicename}", style:TextStyle(color:Colors.white))
+                child:Text("$servicename", style:TextStyle(color:Colors.white))
               ),
               Container(width:5),
               Container(
-                padding:EdgeInsets.all(4),
+                padding:const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color:Color.fromRGBO(9, 178, 137, 1), 
+                  color:const Color.fromRGBO(9, 178, 137, 1), 
                   borderRadius: BorderRadius.circular(12)
                 ),
-                child: Text("${productname}", style: TextStyle(color:Colors.white),),
+                child: Text("$productname", style:TextStyle(color:Colors.white)),
               ),
               Container(width:2),
-              Text("$formattedDate", style:TextStyle(color:Colors.grey), textScaleFactor: 1.3,)
+              Text(formattedDate, style:const TextStyle(color:Colors.grey), textScaleFactor: 1.3,)
                   
                 ],
               ),
-              Container(height:7),
               Row(
                 children: [
                   Container(width:254),
-                  Text("Time Left", style:TextStyle(color:Colors.grey), textScaleFactor: 1.1,),
+                  const Text("Time Left", style:TextStyle(color:Colors.grey), textScaleFactor: 1.1,),
                       
                 ],
               ),
 
-             
               Row(
                 children: [
-                  Text("PKC# $customerPKC", textScaleFactor: 1.3, style:TextStyle(color:Colors.black)),
-                  SizedBox(width:55),
-                  Text("$prepaidMins mins", textScaleFactor: 1.3, style:TextStyle(color:Colors.black))
+                  Text("PKC# $customerPKC", textScaleFactor: 1.3,),
+                  const SizedBox(width:55),
+                  Text("$prepaidMins mins", textScaleFactor: 1.3,)
                 ],
               )
             ]
@@ -126,7 +125,7 @@ class OrdersListItemWidget extends StatelessWidget{
       ),
           ),
         ),
-    SizedBox(height:30),
+    const SizedBox(height:30),
       ],
     );
   }

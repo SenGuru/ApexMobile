@@ -1,16 +1,12 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
 import 'package:steno/pages/home/home_screen.dart';
 import 'package:steno/pages/login/login_screen.dart';
 import 'package:steno/pages/max_order/max_orders_list_screen.dart';
 import 'package:steno/pages/prepaid/prepaid_list_screen.dart'; 
-import 'package:steno/pages/max_order/order_details_screen.dart';
-import 'package:steno/pages/prepaid/prepaid_details_screen.dart';
 import 'package:steno/pages/users/users_list_screen.dart';
-import 'package:steno/pages/users/users_screen.dart';
-import 'package:steno/test.dart';
-import "package:http/http.dart" as http;
 
 class ApiClient extends Swagger
 {
@@ -27,9 +23,16 @@ class AppThemeData {
       )
     );
   }
+
 }
 
-void main() => runApp(MaterialApp(home:LoginPage()));
+void main() => runApp(MaterialApp(
+  home:LoginPage(), 
+  theme: ThemeData.light(),
+  darkTheme: ThemeData.dark(useMaterial3: true).copyWith(
+    canvasColor: Colors.brown
+  ),
+  ));
 List mainScreens=[HomePage(), ClauseListScreen(), PrePaidClauseListScreen(), UserListScreen()];
 class AppsAreCool extends StatefulWidget{
   @override
@@ -62,7 +65,6 @@ class AppsAreCoolState extends State{
               height:50,
               width:20,
               child: ElevatedButton(onPressed: (){
-              
   Navigator.of(context).push(
     MaterialPageRoute(
       builder: (context) => LoginPage(),

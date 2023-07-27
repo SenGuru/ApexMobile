@@ -1,4 +1,6 @@
 
+// ignore_for_file: avoid_print
+
 import 'package:shared_preferences/shared_preferences.dart';
 import '../api/generated/code/swagger.swagger.dart';
 
@@ -11,15 +13,6 @@ class ConfigurationService {
   static String? tenantName = '';
 
   static init() async {
-   /* SharedPreferences prefs = await SharedPreferences.getInstance();
-    token = await prefs.getString('login_token');
-    userFirstName = await prefs.getString('first_name');
-    userLastName = await prefs.getString('last_name');
-    isWalkthroughOpened = await prefs.getBool('walk_through') ?? false;
-    tenantId = await prefs.getInt('tenant_id')!;
-    tenantName = await prefs.getString('tenant_name')!;
-    print('Completed Loading the Configuration');
-    */
   }
 
 
@@ -65,7 +58,6 @@ class ConfigurationService {
     /*SharedPreferences prefs = await SharedPreferences.getInstance();
     token = await prefs.getString('login_token');
     */
-    print(token);
     return token;
   }
   

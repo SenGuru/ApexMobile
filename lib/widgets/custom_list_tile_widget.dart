@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:flutter/material.dart';
 
 class CustomListTile extends StatelessWidget {
@@ -13,6 +15,6 @@ class CustomListTile extends StatelessWidget {
         leading: icon,
         title: Text(title),
         onTap: ontapFunction,
-        trailing: Icon(Icons.arrow_forward_ios));
+        trailing: const Icon(Icons.arrow_forward_ios));
   }
 }

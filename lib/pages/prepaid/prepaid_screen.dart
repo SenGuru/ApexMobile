@@ -1,34 +1,29 @@
 import "package:flutter/material.dart";
-import "package:flutter_tabler_icons/flutter_tabler_icons.dart";
-import 'package:steno/pages/home/home_screen.dart';
-import 'package:steno/pages/prepaid/prepaid_minutes_filter_screen.dart';
-import 'package:steno/widgets/prepaid_minutes.dart';
+import '../../widgets/custom_app_bars.dart';
 class PrePaidList extends StatelessWidget{
+  const PrePaidList({super.key});
+
+  @override
   Widget build(BuildContext context){
     return Scaffold(
       appBar:AppBar(
-        backgroundColor: Colors.white,
           automaticallyImplyLeading: false,
         title:customappbarfororderspage(pagename: "PrePaid Minutes",)
       ),
-      body:Container(
-        child: Column(
-          children: [
-             SizedBox(
-              height:703,
-              child: ListView(
-                padding:EdgeInsets.zero,
-                children: [
-                  Container(height:30),
-                  
-                  
-                ],
-              ),
-             )
-             
-          ],
-          crossAxisAlignment: CrossAxisAlignment.center,
-        ),
+      body:Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+           SizedBox(
+            height:703,
+            child: ListView(
+              padding:EdgeInsets.zero,
+              children: [
+                Container(height:30),
+              ],
+            ),
+           )
+           
+        ],
       )
     );
     

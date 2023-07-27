@@ -8,9 +8,9 @@ getLoginControlTextBox(
   return TextFormField(
     controller: controller,
     decoration: InputDecoration(
-      labelText: '$label',
+      labelText: label,
       floatingLabelBehavior: FloatingLabelBehavior.never,
-      labelStyle: TextStyle(
+      labelStyle: const TextStyle(
           color: Colors.blue,
   
     ),
@@ -25,11 +25,11 @@ showError(BuildContext context, String errorMsg) {
     desc: errorMsg,
     buttons: [
       DialogButton(
-        child: Text(
-          "Ok",
-        ),
         onPressed: () => Navigator.pop(context),
         width: 120,
+        child: const Text(
+          "Ok",
+        ),
       )
     ],
   ).show();

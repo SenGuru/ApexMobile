@@ -1,15 +1,14 @@
+// ignore_for_file: must_be_immutable, non_constant_identifier_names
+
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:steno/api/generated/code/swagger.swagger.dart';
-import 'package:steno/pages/prepaid/prepaid_detail_screen.dart';
 import 'package:steno/pages/users/users_screen.dart';
-import 'package:steno/widgets/order_list_item_widget.dart';
 class UserListItem extends StatelessWidget {
   final UserModel clause;
 
   bool? flag;
   UserListItem(
-      {required UserModel this.clause, bool this.flag=true, Key? key})
+      {required this.clause, bool this.flag=true, Key? key})
       : super(key: key);
   @override
   Widget build(BuildContext context) {
@@ -29,11 +28,9 @@ class UserListItem extends StatelessWidget {
 
   UserItemWidget(BuildContext context) {
     return Container(
-        padding: EdgeInsets.all(10),
-        margin: EdgeInsets.only(bottom: 5),
-        decoration: BoxDecoration(
-            // borderRadius: BorderRadius.circular(20),
-            color: Colors.white,
+        padding: const EdgeInsets.all(10),
+        margin: const EdgeInsets.only(bottom: 5),
+        decoration: const BoxDecoration(
             boxShadow: [
               BoxShadow(
                 color: Colors.grey,

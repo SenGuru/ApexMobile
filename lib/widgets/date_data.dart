@@ -12,15 +12,18 @@ class OnlyDateWithMonth extends StatelessWidget {
     var effectivedateStr = '';
     var expiryDateStr = '';
 
-    if (effectivedate != null)
+    if (effectivedate != null) {
       effectivedateStr = DateFormat.yMd().format(effectivedate!);
+    }
 
-    if (expiryDate != null)
+    if (expiryDate != null) {
       expiryDateStr = DateFormat.yMd().format(expiryDate!);
+    }
 
-    if (effectivedate != null && expiryDate != null)
-      expiryDateStr = ' - ' + expiryDateStr;
+    if (effectivedate != null && expiryDate != null) {
+      expiryDateStr = ' - $expiryDateStr';
+    }
 
-    return Text('${effectivedateStr}${expiryDateStr}');
+    return Text('$effectivedateStr$expiryDateStr');
   }
 }

@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable, prefer_initializing_formals, prefer_typing_uninitialized_variables
+
 import "package:flutter/material.dart";
 import "package:intl/intl.dart";
 import "package:steno/api/generated/code/swagger.swagger.dart";
@@ -10,11 +12,11 @@ class PrePaidOrderListItems extends StatelessWidget{
   String transactionQuantity=""; 
   String appliedQuantity="";
   String expiredQuantity="";
-  Color color=Color.fromRGBO(9, 178, 137, 1);
-  double width=70;
+  Color color=const Color.fromRGBO(9, 178, 137, 1);
+  double width=50;
   MaxscribePrepaidTransactionModel? clause;
-  var formatDate=new DateFormat("MM/dd/yy |").add_jm();
-  PrePaidOrderListItems(MaxscribePrepaidTransactionModel clause){
+  var formatDate=DateFormat("MM/dd/yy |").add_jm();
+  PrePaidOrderListItems(MaxscribePrepaidTransactionModel clause, {super.key}){
     customerPKC=clause.pkc;
     auto=clause.modifiedBy;
     apexReceivedDate=formatDate.format(clause.createdDate).toString();
@@ -26,7 +28,7 @@ class PrePaidOrderListItems extends StatelessWidget{
 
     if (autoExpiration){
       auto="Completed";
-      width=90;
+      width=80;
     }
     else{
       auto="Not Completed";
@@ -40,7 +42,6 @@ class PrePaidOrderListItems extends StatelessWidget{
           width:400,
           child: ElevatedButton(
             style:ElevatedButton.styleFrom(
-              backgroundColor: Colors.white,
               shape:RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
                 
@@ -57,35 +58,35 @@ class PrePaidOrderListItems extends StatelessWidget{
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Text("PKC#$customerPKC", textScaleFactor: 1.3, style:TextStyle(color:Colors.black)),
+                  Text("PKC#$customerPKC", textScaleFactor: 1.3,),
                   Container(width:width), 
-                  Container(child:Text("$auto", style:TextStyle(color:Colors.white), ), padding:EdgeInsets.all(5), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.circular(20) ))
+                  Container(padding:const EdgeInsets.all(5), decoration:BoxDecoration(color:color, borderRadius: BorderRadius.circular(20),), child:Text(auto, style: TextStyle(color:Colors.white),))
      
            ],
               ),
               Container(height:2),
-              Text("$apexReceivedDate", textScaleFactor: 1.25, style:TextStyle(color:Colors.grey)),
+              Text("$apexReceivedDate", textScaleFactor: 1.25, style:const TextStyle(color:Colors.grey)),
               Container(height:10),
               Row(
                 children: [
                   Column(
                     children: [
-                      Text("Transaction Qty:",style:TextStyle(color:Colors.black)),
-                      Text("$transactionQuantity mins", style:TextStyle(color:Colors.grey))
+                      const Text("Transaction Qty:"),
+                      Text("$transactionQuantity mins", style:const TextStyle(color:Colors.grey))
                     ],
                   ),
                   Container(width:20),
                   Column(
                     children: [
-                      Text("Consumed Qty:", style:TextStyle(color:Colors.black)),
-                      Text("$appliedQuantity mins", style:TextStyle(color:Colors.grey))
+                      const Text("Consumed Qty:"),
+                      Text("$appliedQuantity mins", style:const TextStyle(color:Colors.grey))
                     ],
                   ),
                   Container(width:20),
                   Column(
                     children: [
-                      Text("Expired Qty:", style:TextStyle(color:Colors.black)),
-                      Text("$expiredQuantity mins", style:TextStyle(color:Colors.grey))
+                      const Text("Expired Qty:",),
+                      Text("$expiredQuantity mins", style:const TextStyle(color:Colors.grey))
                     ],
                   )
                 ],

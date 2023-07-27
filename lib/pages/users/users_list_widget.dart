@@ -1,3 +1,4 @@
+// ignore_for_file: must_be_immutable, empty_catches, avoid_print
 import 'package:flutter/material.dart';
 import 'package:pagination_view/pagination_view.dart';
 import 'package:steno/api/apiservice.dart';
@@ -40,17 +41,14 @@ class _UserListWidgetState extends State<UserListWidget> {
 
         var seeResult = await api.getUserInformation(
             pageNumber: page, keyword: widget.keyword);
-    print("$seeResult");
 
         /*   if (seeResult.success) {
           final List<ContractModel> fetchedPosts = seeResult.result!.model!;
         } */
         final List<UserModel> fetchedPosts = seeResult.result!.model!;
-            print("in Load More 3");
-    print(fetchedPosts);
 
         // return [];
-        if (fetchedPosts.length > 0) {
+        if (fetchedPosts.isNotEmpty) {
           setState(() {
             _clauses.addAll(fetchedPosts);
           });
@@ -62,7 +60,6 @@ class _UserListWidgetState extends State<UserListWidget> {
           });
         }
       } catch (err) {
-        print('Something went wrong!');
       }
 
       setState(() {
@@ -73,7 +70,6 @@ class _UserListWidgetState extends State<UserListWidget> {
 
   Future<void> doLoad() async {
     // showProgress();
-        print("in Do Load 1");
 
     isLoading = true;
     var api = ApiService();
@@ -82,26 +78,19 @@ class _UserListWidgetState extends State<UserListWidget> {
 
         
       var r = await api.getUserInformation(keyword: widget.keyword);
-              print("in Do Load 2");
-              print(r.success);
       if (r.success) {
         setState(() {
           _clauses = r.result!.model!;
-                  print("THESE ARE THE CLAUSESSS$_clauses");
                           
 
 
-          if (_clauses.length == 0) {
+          if (_clauses.isEmpty) {
             emptyList = true;
           } else {
             emptyList = false;
-            print("The earth is flat");
           }
         });
       } else {
-        var a=r.errorMsg;
-        print("r.result: $a");
-        print("clause:$_clauses");
         setState(() {
           _clauses = [];
           emptyList = true;
@@ -109,9 +98,6 @@ class _UserListWidgetState extends State<UserListWidget> {
       }
         }
         catch(excep){
-                            print("in Do Load err");
-
-          print(excep);
         }
     } 
     
@@ -136,8 +122,6 @@ class _UserListWidgetState extends State<UserListWidget> {
 
   @override
   void dispose() {
-    // disposing states
-    // _scaffoldKey.currentState?.dispose();
     scrollcontroller.removeListener(_loadMore);
     super.dispose();
   }
@@ -146,13 +130,12 @@ class _UserListWidgetState extends State<UserListWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
-        child: (_clauses.length == 0 && emptyList)
-            ? NoDataList(label: 'No Clauses Available')
+        child: (_clauses.isEmpty && emptyList)
+            ? const NoDataList(label: 'No Clauses Available')
             : Column( 
                 children: [
                   Expanded(
                       child: Container(
-                    decoration: BoxDecoration(color: Colors.white),
                     child: ListView.builder(
                       itemBuilder: ((context, index) {
                         if (isLoading) {
@@ -169,8 +152,8 @@ class _UserListWidgetState extends State<UserListWidget> {
                     ),
                   )),
                   if (_isLoadMoreRunning == true)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10, bottom: 40),
+                    const Padding(
+                      padding: EdgeInsets.only(top: 10, bottom: 40),
                       child: Center(
                         child: CircularProgressIndicator(),
                       ),

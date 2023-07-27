@@ -7,7 +7,7 @@ class ResultModel<T> {
   static ResultModel<T> error<T>(String errorMsg) {
     return ResultModel<T>(false, null, errorMsg);
   }
-
+  
   static ResultModel<T> ok<T>(T data) {
     return ResultModel<T>(true, data, '');
   }

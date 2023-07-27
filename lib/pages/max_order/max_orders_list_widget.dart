@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable, empty_catches, avoid_print
+
 import 'package:flutter/material.dart';
 import 'package:pagination_view/pagination_view.dart';
 import 'package:steno/api/apiservice.dart';
@@ -40,17 +42,14 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
 
         var seeResult = await api.getMaxscribeJobOrders(
             pageNumber: page, keyword: widget.keyword);
-    print("$seeResult");
 
         /*   if (seeResult.success) {
           final List<ContractModel> fetchedPosts = seeResult.result!.model!;
         } */
         final List<MaxscribeJobOrderModel> fetchedPosts = seeResult.result!.model!;
-            print("in Load More 3");
-    print(fetchedPosts);
 
         // return [];
-        if (fetchedPosts.length > 0) {
+        if (fetchedPosts.isNotEmpty) {
           setState(() {
             _clauses.addAll(fetchedPosts);
           });
@@ -62,7 +61,6 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
           });
         }
       } catch (err) {
-        print('Something went wrong!');
       }
 
       setState(() {
@@ -73,7 +71,6 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
 
   Future<void> doLoad() async {
     // showProgress();
-        print("in Do Load 1");
 
     isLoading = true;
     var api = ApiService();
@@ -82,26 +79,19 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
 
         
       var r = await api.getMaxscribeJobOrders(keyword: widget.keyword);
-              print("in Do Load 2");
-              print(r.success);
       if (r.success) {
         setState(() {
           _clauses = r.result!.model!;
-                  print("in Do Load 3");
                           
 
 
-          if (_clauses.length == 0) {
+          if (_clauses.isEmpty) {
             emptyList = true;
           } else {
             emptyList = false;
-            print("The earth is flat");
           }
         });
       } else {
-        var a=r.errorMsg;
-        print("r.result: $a");
-        print("clause:$_clauses");
         setState(() {
           _clauses = [];
           emptyList = true;
@@ -141,13 +131,13 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
-        child: (_clauses.length == 0 && emptyList)
-            ? NoDataList(label: 'No Clauses Available')
+        child: (_clauses.isEmpty && emptyList)
+            ? const NoDataList(label: 'No Clauses Available')
             : Column( 
                 children: [
                   Expanded(
                       child: Container(
-                    decoration: BoxDecoration(color: Color.fromRGBO(229, 229, 229, 0.2)),
+                    decoration: const BoxDecoration(color: Color.fromRGBO(229, 229, 229, 0.2)),
                     child: ListView.builder(
                       itemBuilder: ((context, index) {
                         if (isLoading) {
@@ -164,8 +154,8 @@ class _ClauseListWidgetState extends State<ClauseListWidget> {
                     ),
                   )),
                   if (_isLoadMoreRunning == true)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10, bottom: 40),
+                    const Padding(
+                      padding: EdgeInsets.only(top: 10, bottom: 40),
                       child: Center(
                         child: CircularProgressIndicator(),
                       ),
